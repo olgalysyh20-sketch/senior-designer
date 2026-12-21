@@ -113,7 +113,7 @@
     const selection = readSelection(link.hash);
     if (!selection) return;
     event.preventDefault();
-    moveTo(selection.entry, selection.step, 'pushState', true);
+    moveTo(selection.entry, selection.step, 'pushState', !directory.contains(link));
     if (!directory.contains(link)) {
       heading.tabIndex = -1;
       heading.focus({preventScroll:true});

@@ -1,0 +1,88 @@
+(()=>{
+ const root=document.querySelector('#directory'),reader=document.querySelector('#reader')
+ if(!root||!reader)return
+ const project=location.pathname.split('/').pop().split('.')[0]
+ const groups={
+ Cloud:[
+ 'Поиск/Search:3|Информация/Information:3|Версии/Versions:2',
+ 'Доступ/Access:3|Управление/Management:4|Взаимодействие/Collaboration:2',
+ 'Создание/Creation:4|Действия/Actions:3|Корзина/Trash:3|Просмотр/Browsing:4|Метки/Labels:2|Настройки/Settings:4',
+ 'Архивы/Archives:2|Защита/Security:2',
+ 'Просмотр/Viewing:2|Редактирование/Editing:3',
+ 'Уведомления/Notifications:3|События/Events:2',
+ 'Файлы/Files:4|Управление/Management:3|Поиск/Search:3',
+ 'Файлы/Files:3|Действия/Actions:4|Поиск/Search:3|Информация/Information:3'],
+ VKS:['Календарь/Calendar:2|Адаптивы/Layouts:1','Подключение/Joining:3|Устройства и ошибки/Devices and errors:2','Встреча/Meeting:2|Общение/Communication:2','','','Планирование/Planning:4|Личный кабинет/Account:3|Помощь/Help:4'],
+ Store:['Поиск/Search:2|Результаты/Results:2','Установка/Installation:2|Удаление/Removal:1','Система/System:2|Ошибки/Errors:2','','Платформы/Platforms:1|Темы/Themes:2'],
+ ECM:['','','Поиск/Search:2|Действия/Actions:1','Отправка/Sending:2|Решение/Decision:3'],
+ Landing:['','Продукты/Products:2|Сервисы/Services:3','Компьютеры/Computers:2|Другие устройства/Other devices:2'],
+ Assistant:['Данные/Data:2|Организации/Organizations:1','','Поиск/Search:2|Импорт/Import:1']
+ }
+ const tr=s=>s.split('/')[document.documentElement.lang==='en'?1:0]
+ const button=(cls,txt)=>{const b=document.createElement('button');b.type='button';b.className=cls;b.textContent=txt;return b}
+ const sheet=document.createElement('dialog')
+ sheet.className='scenario-sheet'
+ document.body.append(sheet)
+ sheet.onclick=e=>{if(e.clientY<sheet.getBoundingClientRect().top)sheet.close()}
+ const fold=button('scenario-fold','')
+ fold.onclick=()=>{
+  const title=reader.closest('details').querySelector('summary')
+  title.click()
+  title.focus({preventScroll:true})
+  title.scrollIntoView({block:'center',behavior:'instant'})
+ }
+ const menus=[]
+ root.querySelectorAll('details').forEach((topic,index)=>{
+  const items=[...topic.querySelectorAll('a[href^="#case-"]')].filter(a=>!reader.contains(a)||a.closest('.roles'))
+  if(items.length<2)return
+  const list=items[0].parentElement
+  if(!items.every(a=>a.parentElement===list))return
+  const spec=groups[project]?.[index]
+  const cols=spec?spec.split('|').map(s=>s.split(':')):[['',''+items.length]]
+  if(cols.reduce((sum,c)=>sum+Number(c[1]),0)!==items.length)return
+  list.classList.add('scenario-grid')
+  list.style.setProperty('--cols',Math.min(3,cols.length===1?items.length:cols.length))
+  const pick=button('scenario-select','')
+  pick.setAttribute('aria-haspopup','dialog')
+  list.before(pick)
+  let start=0
+  const blocks=cols.map(([label,n],i)=>{
+   const section=document.createElement('div')
+   section.className='scenario-group'
+   const title=document.createElement('small')
+   if(label)section.append(title)
+   const links=items.slice(start,start+Number(n));start+=Number(n)
+   if(label){list.append(section);section.append(...links)}
+   return {title,label,links}
+  })
+  const current=()=>items.find(a=>a.matches('.active,[aria-current=true],[aria-current=page],[aria-current=step],[aria-current=location]'))||items[0]
+  pick.onclick=()=>{
+   const head=document.createElement('div'),close=button('sheet-close','×')
+   close.setAttribute('aria-label',tr('Закрыть/Close'));close.onclick=()=>sheet.close()
+   head.append(tr('Выбор сценария/Choose scenario'),close);sheet.replaceChildren(head)
+   for(const {label,links} of blocks){
+    if(label){let title=document.createElement('small');title.textContent=tr(label);sheet.append(title)}
+    for(const a of links){
+     const choice=button('sheet-choice',a.textContent)
+     choice.setAttribute('aria-current',String(current()===a))
+     choice.onclick=()=>{sheet.close();a.click();pick.focus({preventScroll:true})}
+     sheet.append(choice)
+    }
+   }
+   sheet.showModal();sheet.scrollTop=0
+  }
+  menus.push(()=>{for(const b of blocks)if(b.label)b.title.textContent=tr(b.label)
+   const name=current().textContent;if(pick.textContent!==name)pick.textContent=name})
+ })
+ function update(){
+  if(reader.closest('details')&&reader.nextElementSibling!==fold)reader.after(fold)
+  const name=tr('Свернуть  ↑/Collapse  ↑')
+  if(fold.textContent!==name)fold.textContent=name
+  menus.forEach(render=>render())
+ }
+ update()
+ const observer=new MutationObserver(update)
+ observer.observe(reader,{attributes:true,attributeFilter:['data-scene']})
+ observer.observe(root,{subtree:true,attributes:true,attributeFilter:['open','aria-current']})
+ observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+})()

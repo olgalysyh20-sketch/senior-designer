@@ -1,0 +1,38 @@
+:root{--sc-bg:#fff;--sc-text:#0a2145;--sc-muted:#435979;--sc-active:#07369a;--sc-border:#d8e2ef;--sc-fill:#eff5ff}
+:root[data-theme=dark]{--sc-bg:#081424;--sc-text:#f2f6ff;--sc-muted:#bacbe4;--sc-active:#94bfff;--sc-border:#344965;--sc-fill:#172e4b}
+#case #directory details .scenario-grid {
+ display:grid!important;grid-template-columns:repeat(var(--cols),minmax(0,1fr));gap:16px 24px;
+ margin:14px 0 20px!important;padding:0 0 20px!important;border-bottom:1px solid var(--sc-border);width:100%;overflow:visible;white-space:normal;
+}
+#case #directory .scenario-group{min-width:0}
+#case #directory .scenario-grid a{
+ display:block!important;width:100%;padding:7px 0!important;margin:0!important;white-space:normal!important;overflow-wrap:anywhere;line-height:1.45;border:0;text-align:left;color:var(--sc-muted)
+}
+#case #directory .scenario-grid a::after{display:none!important}
+#case #directory .scenario-grid a:is(.active,[aria-current=true],[aria-current=page],:hover){
+ color:var(--sc-active);text-decoration:underline;text-underline-offset:5px;text-decoration-thickness:2px;font-weight:700}
+.scenario-sheet small,#case .scenario-group small{display:block;color:var(--sc-muted);font:600 13px/1.45 Montserrat,sans-serif;margin:0 0 5px}
+#case #directory .scenario-select,#case #directory .scenario-fold,.scenario-sheet button{
+ cursor:pointer;color:var(--sc-text);background:none;border:none;padding:0;font:inherit;text-align:left;min-height:44px}
+#case #directory .scenario-fold{display:block;margin:20px auto;color:var(--sc-active);font-weight:600}
+#case #directory .scenario-select{display:none}
+@media(max-width:870px){
+ #case #directory details .scenario-grid{display:none!important}
+ #case #directory .scenario-select{display:flex;align-items:center;justify-content:space-between;gap:12px;width:100%;margin:12px 0 16px;padding:10px 14px;background:var(--sc-fill);border:1px solid var(--sc-border);border-radius:10px;overflow-wrap:anywhere}
+ #case #directory .scenario-select:after{content:'';width:8px;height:8px;border:solid currentColor;border-width:0 2px 2px 0;transform:rotate(45deg);flex:none;margin-bottom:4px}
+}
+html body dialog.scenario-sheet{
+ position:fixed;inset:auto 0 0;margin:auto auto 0;width:min(100%,520px);height:auto;max-width:100%;max-height:82dvh;background:var(--sc-bg);color:var(--sc-text);border:0;border-radius:22px 22px 0 0;padding:0 22px max(20px,env(safe-area-inset-bottom));overflow:auto;overscroll-behavior:contain;font:500 15px/1.45 Montserrat,sans-serif;transform:none}
+html body dialog.scenario-sheet:not([open]){display:none}
+html body dialog.scenario-sheet[open]{display:block}
+.scenario-sheet::backdrop{background:#03163380}
+html:has(.scenario-sheet[open]){overflow:hidden}
+body .scenario-sheet>div{position:sticky;top:0;background:var(--sc-bg);display:flex;justify-content:space-between;align-items:center;padding:10px 0;font-weight:700}
+body .scenario-sheet small{margin-top:16px}
+body .scenario-sheet button.sheet-close{position:static;font-size:26px;width:44px;text-align:right}
+body .scenario-sheet button.sheet-choice{position:static;width:100%;padding:10px 0;border-bottom:1px solid var(--sc-border);display:flex;justify-content:space-between;gap:8px}
+body .scenario-sheet button[aria-current=true]{font-weight:700;color:var(--sc-active)}
+body .scenario-sheet button[aria-current=true]::after{content:"✓"}
+#case #directory #reader figure:has(.scenario-controls) .scenario-controls{order:-5;flex-wrap:wrap}
+html body .scenario-sheet button.sheet-close{display:grid;place-items:center}
+#case #directory .scenario-grid a.active{text-decoration:underline!important;text-underline-offset:5px}
