@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Дизайн-система MOS 3.5 для продуктовых команд. Компоненты, цветовые токены, редполитика и совместное ревью.">
   <style>@view-transition{navigation:auto}#case .intro .computer{view-transition-name:work-System}@media(prefers-reduced-motion:reduce){@view-transition{navigation:none}}</style><link rel="stylesheet" href="cloud-story.css?v=compact8"><title>Дизайн-система MOS 3.5 — Ольга Лысых</title><script src="privacy-v1.js?v=brand92"></script>
-  <link rel="stylesheet" href="portfolio.css?v=clear31"><link rel="stylesheet" href="case.css?v=play18">
+  <link rel="stylesheet" href="portfolio.css?v=frames35"><link rel="stylesheet" href="case.css?v=play18">
   <style>
     #case.store-case #reader.tall-screen .viewport {
       display:block;
@@ -121,12 +121,15 @@ html,body,#case,#intro{padding-top:0!important;margin-top:0!important}#intro.por
    target.muted=true
    target.play().catch(()=>{})
   }
- },{rootMargin:'320px 0px'})
- previews.forEach(video=>watch.observe(video))
+ },{rootMargin:'950px 0px'})
+ previews.forEach(video=>{
+  video.style.background='center / contain no-repeat url("'+video.poster+'")'
+  watch.observe(video)
+ })
  reduced.addEventListener('change',()=>previews.forEach(img=>{watch.unobserve(img);watch.observe(img)}))
  choices.forEach((button,i)=>button.onclick=()=>{
   showcase.classList.toggle('show-dark',i===1)
   choices.forEach(item=>item.setAttribute('aria-pressed',String(item===button)))
  })
 }
-</script></body><script defer src="story-build.js?v=kit3"></script><script defer src="cloud-story.js?v=sticky5"></script><script defer src="component-gallery.js?v=docs139"></script></html>
+</script></body><script defer src="story-build.js?v=frames35"></script><script defer src="cloud-story.js?v=sticky5"></script><script defer src="component-gallery.js?v=docs139"></script></html>

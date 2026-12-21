@@ -354,3 +354,44 @@ html[data-theme=dark] body #case a[href*="figma.com"]{background-color:transpare
 
 html[data-theme=dark] body #case #catalog > a.prototype-link{background:none!important;box-shadow:none!important;border:0!important}
 #case #catalog #directory > details[open] > .cards{border-bottom:0!important;box-shadow:none!important}
+
+/* Keep the same screen slot in manual and automatic playback. */
+#case #catalog #directory #reader figure:not(.playing) > .viewport,
+#case #catalog #directory #reader figure.playing > #walk-loop{
+ display:flex!important;justify-content:center;align-items:flex-start;
+ width:100%!important;max-width:100%!important;height:var(--shot-height,56vw)!important;
+ min-height:0!important;max-height:none!important;flex:none;box-sizing:border-box;
+ margin:0 auto!important;padding:0!important;border:0!important;
+ background:transparent!important;box-shadow:none!important;border-radius:10px;overflow:hidden;
+}
+#case #catalog #directory #reader figure:not(.playing) > .viewport > img{
+ display:block;width:auto!important;height:auto!important;max-height:100%!important;max-width:100%!important;
+ aspect-ratio:auto!important;object-fit:contain!important;flex:none;margin:auto!important;
+}
+#case #catalog #directory #reader figure :is(.viewport,#walk-loop) img{
+ border:0!important;border-radius:10px!important;clip-path:inset(0 round 10px);
+ background:transparent!important;box-shadow:none!important
+}
+#case #catalog #directory #reader:is(.tall-screen,.adaptive) figure:not(.playing) > .viewport,
+#case #catalog #directory #reader figure.mobile:not(.playing) > .viewport{overflow-y:auto!important}
+#case #catalog #directory #reader:is(.tall-screen,.adaptive) figure:not(.playing) > .viewport > img,
+#case #catalog #directory #reader figure.mobile:not(.playing) > .viewport > img{max-height:none!important;width:100%!important;margin:0 auto!important}
+#case #catalog #directory #reader figure.mobile:not(.playing) > .viewport > img{max-width:360px!important}
+#case #catalog #directory #reader{padding-top:22px!important}
+#case .story-layout .story-tabs{margin-bottom:26px!important}
+#case #catalog #directory > details[open] > .cards{padding-bottom:10px!important}
+@media(max-width:760px){
+ #case #catalog #directory > details[open] > .cards{position:relative!important;top:auto!important;max-height:none!important;overflow:visible!important}
+ #case #catalog #directory #reader{scroll-margin-top:calc(76px + var(--catalog-height,44px) + var(--summary-height,0px) + var(--cards-height,0px))!important}
+}
+html[data-theme=dark] body :is(#case,#system-show,#ds-library,.ds-popup) :is(a.figma-link,a[href*="figma.com"],.ds-art,.story-shot,.library-link){
+ background:transparent!important;box-shadow:none!important;border:0!important
+}
+html[data-theme=dark] body #case #catalog .ds-art,
+html[data-theme=dark] body dialog.ds-popup .ds-state .ds-art{background:transparent!important;padding:0!important}
+html[data-theme=dark] body #case .ds-art img,html[data-theme=dark] body dialog.ds-popup .ds-art img{border-radius:8px!important;background:transparent!important}
+.ds-tile b::after{content:''!important;width:18px;height:18px;flex:none;background:currentColor;mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M2 18L18 2M4 2H18V16' fill='none' stroke='black' stroke-width='1.5'/%3E%3C/svg%3E") center/contain no-repeat}
+
+html[data-theme=dark] body #case #catalog .ds-tile .ds-art{min-height:150px}
+html[data-theme=dark] body #case #catalog .ds-tile .ds-art img{height:auto!important;max-height:180px}
+html[data-theme=dark] body :is(#case #catalog,.ds-popup) .ds-art img[src$="mosbutton0.png"]{height:auto!important;clip-path:inset(0 round 10% / 32%)}

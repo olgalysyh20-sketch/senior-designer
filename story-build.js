@@ -72,7 +72,7 @@
   const frame=example?data.frames[example.steps[0].frame]:null
   const label=example?example.title:scene[1]
   const shot=make('button','story-shot'),img=make('img','')
-  img.alt=label;img.src=frame?(data.assetPath||'assets/store/')+frame.file:frames[scene[4][0]]
+  img.loading='lazy';img.decoding='async';img.alt=label;img.src=frame?(data.assetPath||'assets/store/')+frame.file:frames[scene[4][0]]
   shot.append(img,make('span','','Увеличить ↗'))
   shot.onclick=()=>{zoom.src=img.src;zoom.alt=label;dlg.showModal();dlg.scrollTop=0}
   const link=make('a','','Смотреть по шагам →')

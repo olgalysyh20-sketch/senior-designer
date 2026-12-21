@@ -101,8 +101,9 @@ function initWalkthrough(){
           const aspect=image.naturalWidth/image.naturalHeight;
           const longPage=aspect<.35;
           const tall=aspect<1.1;
-          const width=longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/1.6);
-          const height=width*1.6/aspect;
+          const ratio=stage.clientWidth/stage.clientHeight || 1.6;
+          const width=longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/ratio);
+          const height=width*ratio/aspect;
           sheet.style.width=width*100+'%';
           sheet.style.height=height*100+'%';
           sheet.getAnimations().forEach(a=>a.cancel());
@@ -212,7 +213,7 @@ function initWalkthrough(){
         for(const offset of [-1,0,1]){
           const slide=new Image();
           slide.src=offset?seq[Math.max(0,Math.min(d.count-1,index+offset))][0]:img.currentSrc||img.src;
-          slide.style.cssText='flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
+          slide.style.cssText='clip-path:inset(0 round 10px);flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
           track.append(slide);
         }
         layer.append(track);
@@ -370,7 +371,34 @@ function initWalkthrough(){
       cap.style.setProperty('min-height',height+'px','important');
       measured=cap; key=next;
     }
-    new ResizeObserver(fitCaption).observe(figure);
+    function sizeScreens(){
+      if(figure.clientWidth)figure.style.setProperty('--shot-height',Math.round(figure.clientWidth*.64)+'px');
+    }
+    new ResizeObserver(()=>{sizeScreens();fitCaption()}).observe(figure);
+    let warmKey='';
+    function prepareScreens(img){
+      if(!img.closest('.viewport')){
+        const box=document.createElement('div');
+        box.className='viewport';
+        img.replaceWith(box);
+        box.append(img);
+      }
+      sizeScreens();
+      const index=Number(reader.dataset.step);
+      const key=scene+'/'+index;
+      if(key===warmKey || !figure.clientWidth)return;
+      warmKey=key;
+      const seq=screens(scene);
+      for(const i of [index+1,index-1]){
+        if(!seq[i])continue;
+        const adjacent=new Image();
+        adjacent.fetchPriority='low';
+        adjacent.src=seq[i][0];
+      }
+    }
+    document.addEventListener('toggle',e=>{
+      if(e.target.open && e.target.contains(reader))refresh();
+    },true);
     let touch;
     document.addEventListener('touchstart',e=>{
       const link=e.target.closest('#directory .cards a');
@@ -392,6 +420,7 @@ function initWalkthrough(){
       }
       updateToggle();
       const img = figure.querySelector('img');
+      prepareScreens(img);
       img.setAttribute('aria-label',en ? 'Next screen' : 'Следующий экран');
       if(picture !== img){
         if(copy && !figure.contains(copy)) figure.prepend(copy);
