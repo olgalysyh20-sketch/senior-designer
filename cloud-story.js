@@ -23,7 +23,7 @@
   const facts=[
    [value(0,2)+'%','задач выполнено успешно','of tasks completed successfully'],
    ['−'+Math.round(100*(1-value(1,2)/value(1,1)))+'%','время выполнения задачи','time on task'],
-   ['−'+(value(2,1)-value(2,2)),'доля ошибок, п. п.','error rate, percentage points']
+   [String(Math.round((value(2,2)-value(2,1))/value(2,1)*100)).replace('-', '−')+'%','доля ошибок','error rate']
   ]
   outcomes.replaceChildren()
   outcomes.classList.add('research-results')
