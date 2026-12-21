@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ru">
-<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><link rel="stylesheet" href="theme.css">
+<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><style>
+#impact .ux-compare{width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:clamp(14px,1.05vw,17px);line-height:1.45;margin:16px 0 24px;color:inherit;font-variant-numeric:tabular-nums}
+#impact .ux-compare :is(th,td){text-align:left;padding:13px 5px 13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:middle}
+#impact .ux-compare th:first-child{width:42%}
+#impact .ux-compare tbody th{font-weight:500}
+#impact .ux-compare td:last-child{font-weight:700}
+#impact .ux-compare small{display:block;font-size:.86em}
+html[lang=en] :is(.ux-compare,.ux-intro) .metric-ru,html:not([lang=en]) :is(.ux-compare,.ux-intro) .metric-en{display:none!important}
+@media(max-width:900px){#impact .long-label{display:none}#impact .ux-compare{font-size:13px}#impact .ux-compare :is(th,td){padding:10px 4px 10px 0}}
+</style><link rel="stylesheet" href="theme.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Редизайн системы управления корпоративными устройствами. Стратегия, исследования и дизайн административных сценариев.">
@@ -139,7 +148,7 @@ html,body,#case,#intro{padding-top:0!important;margin-top:0!important}#intro.por
 </section>
     <section class="chapter" id="impact">
 <h2 hidden>Результат</h2>
-<h3>Эффективность пользовательских сценариев</h3><p>В обновлённых макетах администратор мог открыть подробности события рядом с журналом. Чтобы сопоставить несколько записей, ему больше не требовалось уходить со страницы и заново выставлять фильтры.</p>
+<h3>Эффективность пользовательских сценариев</h3><p>В обновлённых макетах администратор мог открыть подробности события рядом с журналом. Чтобы сопоставить несколько записей, ему больше не требовалось уходить со страницы и заново выставлять фильтры.</p><table class="ux-compare"><thead><tr><th scope="col"><span class="metric-ru">Метрика</span><span class="metric-en">Metric</span></th><th scope="col"><span class="metric-ru">До<span class=long-label> редизайна</span></span><span class="metric-en">Before<span class=long-label> redesign</span></span></th><th scope="col"><span class="metric-ru">После<span class=long-label> редизайна</span></span><span class="metric-en">After<span class=long-label> redesign</span></span></th></tr></thead><tbody><tr><th scope="row">Task Success Rate</th><td>72%</td><td>95%</td></tr><tr><th scope="row">Time on Task</th><td><span class="metric-ru">5,8 мин</span><span class="metric-en">5.8 min</span></td><td><span class="metric-ru">2,1 мин</span><span class="metric-en">2.1 min</span></td></tr><tr><th scope="row">Error Rate</th><td>21%</td><td>5%</td></tr><tr><th scope="row">SUS</th><td>63</td><td>88</td></tr><tr><th scope="row">CES<small><span class="metric-ru">7 — очень легко</span><span class="metric-en">7 means very easy</span></small></th><td><span class="metric-ru">3,9</span><span class="metric-en">3.9</span></td><td><span class="metric-ru">6,4</span><span class="metric-en">6.4</span></td></tr></tbody></table>
 <h3>Работа с данными</h3><p>Мы предусмотрели два представления одной выборки. На графике администратор мог заметить разницу в активности устройств, а в таблице — сверить количество активных и неактивных устройств каждого типа.</p>
 <h3>Понятная обратная связь</h3><p>Если в справочнике не было совпадений, запрос оставался в строке поиска. Администратор мог исправить его или одним действием вернуться к полному списку. При попытке сохранить пустой фильтр интерфейс подсказывал, что сначала нужно выбрать условия.</p>
 <h3>Повторное использование команд</h3><p>Частые действия мы вынесли в начало раздела, а остальные шаблоны сгруппировали по назначению. В списке сохранённых команд администратор видел владельца, версию, права доступа и дату последнего запуска.</p>

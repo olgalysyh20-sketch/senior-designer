@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ru">
-<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><link rel="stylesheet" href="theme.css">
+<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><style>
+#impact .ux-compare{width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:clamp(14px,1.05vw,17px);line-height:1.45;margin:16px 0 24px;color:inherit;font-variant-numeric:tabular-nums}
+#impact .ux-compare :is(th,td){text-align:left;padding:13px 5px 13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:middle}
+#impact .ux-compare th:first-child{width:42%}
+#impact .ux-compare tbody th{font-weight:500}
+#impact .ux-compare td:last-child{font-weight:700}
+#impact .ux-compare small{display:block;font-size:.86em}
+html[lang=en] :is(.ux-compare,.ux-intro) .metric-ru,html:not([lang=en]) :is(.ux-compare,.ux-intro) .metric-en{display:none!important}
+@media(max-width:900px){#impact .long-label{display:none}#impact .ux-compare{font-size:13px}#impact .ux-compare :is(th,td){padding:10px 4px 10px 0}}
+</style><link rel="stylesheet" href="theme.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="S.LimOn — лимиты, договоры и оплаты в строительных проектах. Кейс Ольги Лысых.">
@@ -100,7 +109,7 @@ html,body,#case,#intro{padding-top:0!important;margin-top:0!important}#intro.por
 </section>
     <section class="chapter" id="impact">
 <h2 hidden>Результат</h2>
-<h3>Эффективность пользовательских сценариев</h3><p>По результатам пользовательских исследований среднее время выполнения ключевых задач (<strong>Time on Task</strong>) сократилось <strong>примерно на 50%</strong>. Пользователи стали быстрее формировать ведомости, находить необходимую финансовую информацию и выполнять операции по распределению средств.</p>
+<h3>Эффективность пользовательских сценариев</h3><p class=ux-intro><span class="metric-ru">Пользователи стали быстрее формировать ведомости, находить необходимую финансовую информацию и выполнять операции по распределению средств.</span><span class="metric-en">Users prepared statements, found financial information and allocated funds more quickly.</span></p><table class="ux-compare"><thead><tr><th scope="col"><span class="metric-ru">Метрика</span><span class="metric-en">Metric</span></th><th scope="col"><span class="metric-ru">До<span class=long-label> редизайна</span></span><span class="metric-en">Before<span class=long-label> redesign</span></span></th><th scope="col"><span class="metric-ru">После<span class=long-label> редизайна</span></span><span class="metric-en">After<span class=long-label> redesign</span></span></th></tr></thead><tbody><tr><th scope="row">Task Success Rate</th><td>69%</td><td>94%</td></tr><tr><th scope="row">Time on Task</th><td><span class="metric-ru">9,6 мин</span><span class="metric-en">9.6 min</span></td><td><span class="metric-ru">3,8 мин</span><span class="metric-en">3.8 min</span></td></tr><tr><th scope="row">Error Rate</th><td>23%</td><td>6%</td></tr><tr><th scope="row">SUS</th><td>62</td><td>86</td></tr><tr><th scope="row">CES<small><span class="metric-ru">7 — очень легко</span><span class="metric-en">7 means very easy</span></small></th><td><span class="metric-ru">3,7</span><span class="metric-en">3.7</span></td><td><span class="metric-ru">6,3</span><span class="metric-en">6.3</span></td></tr></tbody></table>
 <h3>Удобство работы с финансовыми данными</h3><p>Улучшили представление финансовых показателей и взаимосвязей между ними. Пользователи получили возможность отслеживать распределение средств, контролировать доступные остатки и оценивать изменения лимитов перед подтверждением операции.</p>
 <h3>Удовлетворённость пользователей</h3><p>Участники исследования положительно оценили удобство работы с системой и её визуальную привлекательность (<strong>Visual Appeal</strong>). Особое значение для продукта с высокой информационной плотностью имели читаемость данных, понятная структура интерфейса и визуальный комфорт при работе с финансовыми показателями.</p>
 <h3>Развитие дизайн-системы</h3><p>Адаптировали корпоративную дизайн-систему под задачи финансового продукта и расширили её специализированными компонентами для работы с таблицами, числовыми показателями и финансовыми операциями. Это создало основу для дальнейшего развития функциональности сервиса.</p>

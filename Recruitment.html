@@ -1,6 +1,15 @@
 <!doctype html>
 <html lang="ru">
-<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><link rel="stylesheet" href="theme.css">
+<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><style>
+#impact .ux-compare{width:100%;table-layout:fixed;border-collapse:collapse;font:inherit;font-size:clamp(14px,1.05vw,17px);line-height:1.45;margin:16px 0 24px;color:inherit;font-variant-numeric:tabular-nums}
+#impact .ux-compare :is(th,td){text-align:left;padding:13px 5px 13px 0;border-bottom:1px solid color-mix(in srgb,currentColor 22%,transparent);vertical-align:middle}
+#impact .ux-compare th:first-child{width:42%}
+#impact .ux-compare tbody th{font-weight:500}
+#impact .ux-compare td:last-child{font-weight:700}
+#impact .ux-compare small{display:block;font-size:.86em}
+html[lang=en] :is(.ux-compare,.ux-intro) .metric-ru,html:not([lang=en]) :is(.ux-compare,.ux-intro) .metric-en{display:none!important}
+@media(max-width:900px){#impact .long-label{display:none}#impact .ux-compare{font-size:13px}#impact .ux-compare :is(th,td){padding:10px 4px 10px 0}}
+</style><link rel="stylesheet" href="theme.css">
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="description" content="Редизайн сервиса подбора персонала от заявки на вакансию до предложения о работе. Кейс Ольги Лысых.">
@@ -113,7 +122,7 @@ html,body,#case,#intro{padding-top:0!important;margin-top:0!important}#intro.por
 </section>
     <section class="chapter" id="impact">
 <h2 hidden>Результат</h2>
-<h3>Эффективность пользовательских сценариев</h3><p>По результатам пользовательских исследований среднее время выполнения ключевых задач (<strong>Time on Task</strong>) сократилось <strong>примерно на 50%</strong>. Специалисты стали быстрее находить нужных кандидатов, работать с их профилями и выполнять повседневные операции в системе.</p>
+<h3>Эффективность пользовательских сценариев</h3><p class=ux-intro><span class="metric-ru">Специалисты стали быстрее находить нужных кандидатов, работать с их профилями и выполнять повседневные операции в системе.</span><span class="metric-en">Recruiters found candidates, worked with their profiles and completed everyday tasks faster.</span></p><table class="ux-compare"><thead><tr><th scope="col"><span class="metric-ru">Метрика</span><span class="metric-en">Metric</span></th><th scope="col"><span class="metric-ru">До<span class=long-label> редизайна</span></span><span class="metric-en">Before<span class=long-label> redesign</span></span></th><th scope="col"><span class="metric-ru">После<span class=long-label> редизайна</span></span><span class="metric-en">After<span class=long-label> redesign</span></span></th></tr></thead><tbody><tr><th scope="row">Task Success Rate</th><td>68%</td><td>93%</td></tr><tr><th scope="row">Time on Task</th><td><span class="metric-ru">12,5 мин</span><span class="metric-en">12.5 min</span></td><td><span class="metric-ru">5,4 мин</span><span class="metric-en">5.4 min</span></td></tr><tr><th scope="row">Error Rate</th><td>24%</td><td>7%</td></tr><tr><th scope="row">SUS</th><td>59</td><td>85</td></tr><tr><th scope="row">CES<small><span class="metric-ru">7 — очень легко</span><span class="metric-en">7 means very easy</span></small></th><td><span class="metric-ru">3,6</span><span class="metric-en">3.6</span></td><td><span class="metric-ru">6,1</span><span class="metric-en">6.1</span></td></tr></tbody></table>
 <h3>Удобство работы с кандидатами</h3><p>Упростили поиск и фильтрацию данных, пересмотрели структуру карточек кандидатов и представление информации об этапах найма. Рекрутерам стало проще ориентироваться в большом количестве откликов и отслеживать продвижение кандидатов по воронке подбора.</p>
 <h3>Удовлетворённость пользователей</h3><p>Участники исследования положительно оценили обновлённый интерфейс и его визуальную привлекательность (<strong>Visual Appeal</strong>). Для меня было особенно важно, чтобы сотрудники, которые проводят в системе большую часть рабочего дня, воспринимали её как удобный и приятный в использовании инструмент.</p>
 <h3>Переход на новую дизайн-систему</h3><p>Перевели интерфейс продукта на новую дизайн-систему и дополнили её компонентами, необходимыми для работы с HR-сценариями. Привели к единому виду карточки, формы, таблицы, фильтры и статусы, упростив дальнейшее развитие продукта.</p>
