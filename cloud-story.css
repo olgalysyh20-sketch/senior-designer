@@ -202,3 +202,10 @@ dialog.story-view button{position:fixed;top:14px;right:16px;background:#062957;c
 #case #catalog #directory details[open] > #reader.row {
   padding-top: 4px !important;
 }
+
+#case .story-layout:has(> .story-tabs) > article {
+  padding-top: 0 !important;
+}
+#case .story-layout:has(> article) > .story-tabs {
+  margin-bottom: clamp(16px, 1.8vw, 24px) !important;
+}
