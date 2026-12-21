@@ -21,7 +21,7 @@
    return parseFloat((cell.querySelector('.metric-en')||cell).textContent)
   }
   const facts=[
-   [value(0,2)+'%','задач выполнено успешно после редизайна','of tasks completed successfully after the redesign'],
+   [value(0,2)+'%','задач выполнено успешно','of tasks completed successfully'],
    ['−'+Math.round(100*(1-value(1,2)/value(1,1)))+'%','время выполнения задачи','time on task'],
    ['−'+(value(2,1)-value(2,2)),'доля ошибок, п. п.','error rate, percentage points']
   ]
