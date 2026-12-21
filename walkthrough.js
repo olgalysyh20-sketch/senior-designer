@@ -54,6 +54,7 @@ function initWalkthrough(){
       clearTimeout(timer);
       pending=null;
       paused=false;
+      figure.classList.remove('playing');
       stage.hidden=true;
       stage.replaceChildren();
       updateToggle();
@@ -76,6 +77,7 @@ function initWalkthrough(){
       if(!scene)return;
       const seq=screens(scene), token=++run;
       const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      figure.classList.add('playing');
       stage.hidden=false;
       updateToggle();
       const sheet=document.createElement('div');
@@ -91,7 +93,7 @@ function initWalkthrough(){
         pointer.hidden=true;
         pointer.getAnimations().forEach(a=>a.cancel());
         loopStep=i;
-        if (+reader.dataset.step !== i) figure.querySelector('.bar button:last-of-type').click();
+        if (+reader.dataset.step !== i) figure.querySelectorAll('.steps button')[i].click();
         const next=()=>i+1<seq.length?play(i+1):closeLoop();
         image.onerror=()=>{if(token===run)closeLoop()};
         image.onload=()=>{
@@ -135,12 +137,20 @@ function initWalkthrough(){
     dots.setAttribute('role','group');
     function stepBy(delta, zoom=false){
       if(!stage.hidden)closeLoop();
+      const target=Number(reader.dataset.step)+delta;
+      if(!zoom && figure.querySelectorAll('.steps button')[target]){
+        figure.querySelectorAll('.steps button')[target].click();
+        return;
+      }
       const direction=delta>0?'last':'first';
       const arrow=zoom?dialog.querySelector(delta>0?'.nextZoom':'.prevZoom'):figure.querySelector('.bar button:'+direction+'-of-type');
       for(let i=0;i<Math.abs(delta);i++)arrow?.click();
     }
     function syncDots(){
       const count=lengths[reader.dataset.scene]||0;
+      const index=Number(reader.dataset.step);
+      for(const button of [figure.querySelector('.bar button:first-of-type'),dialog.querySelector('.prevZoom')])if(button)button.disabled=index===0;
+      for(const button of [figure.querySelector('.bar button:last-of-type'),dialog.querySelector('.nextZoom')])if(button)button.disabled=index>=count-1;
       if(count<2){dots.remove();return}
       if(dots.parentNode!==figure)figure.append(dots);
       dots.setAttribute('aria-label',english()?'Screens':'Экраны');
@@ -201,7 +211,7 @@ function initWalkthrough(){
         const seq=screens(reader.dataset.scene),index=Number(reader.dataset.step);
         for(const offset of [-1,0,1]){
           const slide=new Image();
-          slide.src=offset?seq[(index+offset+d.count)%d.count][0]:img.currentSrc||img.src;
+          slide.src=offset?seq[Math.max(0,Math.min(d.count-1,index+offset))][0]:img.currentSrc||img.src;
           slide.style.cssText='flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
           track.append(slide);
         }
@@ -216,9 +226,11 @@ function initWalkthrough(){
           if(Math.hypot(dx,dy)<6)return;
           skipClick=true;
           if(Math.abs(dx)<Math.abs(dy)*1.25){drag=null;return}
+          const at=Number(reader.dataset.step);
+          if((dx>0 && at===0)||(dx<0 && at===drag.count-1)){drag=null;return}
           startSlide(drag);
         }
-        drag.dx=Math.max(-drag.width,Math.min(drag.width,dx));
+        drag.dx=Math.max(drag.index===drag.count-1?0:-drag.width,Math.min(drag.index===0?0:drag.width,dx));
         drag.track.style.transform='translate3d('+(drag.dx-drag.width)+'px,0,0)';
       },true);
       function release(e){

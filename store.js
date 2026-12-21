@@ -44,7 +44,7 @@
 
   function renderFrame(index) {
     const {steps:sequence} = active.example;
-    currentStep = (index + sequence.length) % sequence.length;
+    currentStep = Math.max(0, Math.min(index, sequence.length - 1));
     const frame = frames[sequence[currentStep].frame];
     picture.width = frame.width;
     picture.height = frame.height;

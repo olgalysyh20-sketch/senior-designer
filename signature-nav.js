@@ -315,7 +315,7 @@
  .theme-switch[aria-pressed=true] svg>g{opacity:1}
  @media(prefers-reduced-motion:no-preference){.theme-switch svg,.theme-switch svg>*{transition:transform .35s,opacity .22s}.theme-switch[aria-pressed=true] svg{transform:rotate(90deg)}}
  nav.night.on-light,nav.night{color:white!important}
- nav.night::before{background:#071526e8!important}
+ nav.night::before{background:#081323!important;backdrop-filter:none!important;-webkit-backdrop-filter:none!important}
  dialog.night{background:var(--twilight)}
  @media(max-width:1020px){nav button.theme-switch{margin:0 0 0 auto}nav button.language{margin-left:0;margin-right:8px}}
  @media(min-width:1021px) and (max-width:1230px){nav .tools{gap:14px}nav .cluster{gap:17px}}
@@ -345,3 +345,30 @@
  addEventListener('pageshow',()=>{try{set(localStorage.getItem('portfolio-theme'))}catch{}})
  update()
 })()
+
+// Keep mobile Figma previews in the browser, including links inside shadow roots.
+document.addEventListener('click',event=>{
+  if(!matchMedia('(pointer:coarse),(max-width:760px)').matches || event.metaKey || event.ctrlKey)return;
+  const link=event.composedPath().find(node=>node instanceof HTMLAnchorElement);
+  if(!link || link.closest('dialog')?.querySelector('iframe[title=Figma]') || !/^https:\/\/www\.figma\.com\/(design|proto|file)\//.test(link.href))return;
+  event.preventDefault();
+  event.stopImmediatePropagation();
+  const url=new URL(link.href);
+  url.hostname='embed.figma.com';
+  url.pathname=url.pathname.replace(/^\/file\//,'/design/').replace(/\/$/,'/Portfolio');
+  url.searchParams.set('embed-host','share');
+  const viewer=document.createElement('dialog');
+  const en=document.documentElement.lang==='en';
+  viewer.style.cssText='position:fixed;inset:0;margin:0;padding:0;width:100%;height:100dvh;max-width:none;max-height:none;border:0;background:#081323;color:white;display:flex;flex-direction:column';
+  viewer.innerHTML='<header style="display:flex;align-items:center;justify-content:space-between;padding:12px 16px;font:500 14px Montserrat,sans-serif"><a style="background:transparent!important;color:white!important;box-shadow:none!important;border:0!important;padding:8px 0!important" target="_blank" rel="noopener"></a><button type="button" style="border:0;background:none;color:white;padding:10px;font:inherit"></button></header><iframe title="Figma" allowfullscreen style="width:100%;flex:1;min-height:0;border:0"></iframe>';
+  const open=viewer.querySelector('a'),close=viewer.querySelector('button');
+  open.href=link.href;
+  open.textContent=en?'Open in Figma':'Открыть в Figma';
+  close.textContent=en?'Close ×':'Закрыть ×';
+  close.onclick=()=>viewer.close();
+  viewer.onclose=()=>viewer.remove();
+  document.body.append(viewer);
+  viewer.showModal();
+  close.focus();
+  viewer.querySelector('iframe').src=url.href;
+},true);

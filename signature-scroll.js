@@ -113,7 +113,7 @@ if(poster.naturalWidth)extendSky();
 let activeSource, request, blobURL;
 async function prepare(){
   const night=document.documentElement.dataset.theme==='dark';
-  const src=touchFrames ? 'assets/scroll-'+(night?'dark':'light')+'.bin' : night?'assets/hero-night.mp4?v=bezel152':video.dataset.src;
+  const src=touchFrames ? 'assets/hd-'+(night?'dark':'light')+'.bin' : night?'assets/hero-night.mp4?v=bezel152':video.dataset.src;
   if(activeSource===src)return;
   const switching=ready;
   activeSource=src;

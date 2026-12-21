@@ -336,3 +336,21 @@ body #learning :is(#lesson6,#lesson7,#process-reader) .part h2:has(+ p){margin-b
 #case #directory #reader{overflow-anchor:none}
 
 #case #directory #reader figure figcaption{display:flow-root!important}
+
+html[data-theme=dark] body #case #catalog a.figma-link,
+html[data-theme=dark] body #case a.prototype-link,
+html[data-theme=dark] body #case a[href*="figma.com"]{background-color:transparent!important;color:var(--ink)!important}
+#case #directory .cards{border-bottom:0!important;box-shadow:none!important}
+#case #directory .cards a,#case #reader .steps button,.story-tabs button,.projects .filters button,.lesson-switch button,.process-tabs a{transition:none!important;text-decoration:none!important}
+#case #directory .cards a::after,#case #reader .steps button::after,.story-tabs button::after,.lesson-switch button::after{transition:none!important}
+#case #directory .cards a:not(.active):not([aria-current=true])::after,
+#case #reader .steps button:not([aria-current=true])::after,
+.story-tabs button[aria-selected=false]::after,.lesson-switch button[aria-selected=false]::after{display:none!important}
+.projects .filters button:not([aria-pressed=true]),.process-tabs a:not([aria-current]),[role=tab][aria-selected=false]{--line-length:0%!important;background-image:none!important}
+#case #directory #reader figure.playing > :is(img,.viewport,.walk-point,.walk-note),
+#case #directory #reader figure > #walk-loop[hidden]{display:none!important}
+#case #directory #reader figure.playing > #walk-loop{margin:0!important}
+#case #directory #reader figure .bar button:disabled{opacity:.3;pointer-events:none}
+
+html[data-theme=dark] body #case #catalog > a.prototype-link{background:none!important;box-shadow:none!important;border:0!important}
+#case #catalog #directory > details[open] > .cards{border-bottom:0!important;box-shadow:none!important}
