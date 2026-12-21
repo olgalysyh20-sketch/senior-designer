@@ -34,7 +34,8 @@ dialog a:focus-visible,dialog button:focus-visible{outline:2px solid white;outli
 .list{counter-reset:rows}
 .list a{display:flex;align-items:center;min-height:clamp(48px,8.2dvh,92px);border-bottom:1px solid #ffffff42;letter-spacing:-.04em;font:600 clamp(26px,min(8.7vw,5dvh),50px)/1.2 Montserrat,sans-serif}
 .list a:before{counter-increment:rows;content:'0' counter(rows);font:500 12px Montserrat,sans-serif;letter-spacing:.03em;color:#bbd7ff;margin-right:5vw}
-.list a:not([href="#contact"]):after{content:'↗';margin-left:auto;font:400 .64em sans-serif}
+.list a::after{content:'';margin-left:auto;width:22px;height:22px;flex:none;background:center/contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='white' stroke-width='1.5' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M2 22L22 2M8 2H22V16'/%3E%3C/svg%3E")}
+@media(hover:none){dialog .cap button:focus:not(:active){outline:none}}
 .showcase{position:relative;height:clamp(123px,calc(59dvh - 190px),350px);display:grid;place-items:center;overflow:hidden}
 .showcase figure{position:absolute;inset:0;display:grid;place-items:center;margin:0;opacity:0;transform:translateY(12px) scale(.93);transition:opacity .4s,transform .52s}
 .showcase figure.active{opacity:1;transform:none}

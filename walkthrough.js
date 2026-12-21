@@ -326,6 +326,52 @@ function initWalkthrough(){
     };
 
     const zoomPoint = makePoint(dialog.querySelector('img'),dialog);
+    let measured, key;
+    function fitCaption(){
+      const cap=figure.querySelector('figcaption');
+      const width=cap.offsetWidth;
+      const next=[scene,width,english(),document.fonts.status].join('/');
+      if(!width || (measured===cap && next===key))return;
+      let rows;
+      if(guide.dataset.project==='Cloud') rows=flows[scene].map(a=>a.slice(2,4));
+      else if(guide.dataset.project==='VKS') rows=scenes[scene].slice(4).map(a=>a.slice(2,4));
+      else {
+        catalog ??= JSON.parse(document.getElementById('store-content').textContent);
+        rows=catalog.examples[scene].steps.map(s=>{
+          const f=catalog.frames[s.frame];
+          return [f.title,s.note??f.note];
+        });
+      }
+      const probe=cap.cloneNode(true);
+      probe.removeAttribute('aria-live');
+      probe.setAttribute('aria-hidden','true');
+      probe.style.cssText='position:absolute!important;visibility:hidden!important;pointer-events:none;top:0;left:0;min-height:0!important;width:'+width+'px!important';
+      figure.append(probe);
+      const local=(s='')=>english()?window.portfolioEnglish?.[s.trim().replace(/\s+/g,' ')]||s:s;
+      let height=0;
+      for(const [title,desc] of rows){
+        probe.querySelector('b').textContent=local(title);
+        probe.querySelector('div').textContent=local(desc);
+        height=Math.max(height,probe.offsetHeight);
+      }
+      probe.remove();
+      cap.style.setProperty('min-height',height+'px','important');
+      measured=cap; key=next;
+    }
+    new ResizeObserver(fitCaption).observe(figure);
+    let touch;
+    document.addEventListener('touchstart',e=>{
+      const link=e.target.closest('#directory .cards a');
+      touch=link && e.touches.length===1 ? {link,start:e.touches[0]} : null;
+    },{passive:true});
+    document.addEventListener('touchend',e=>{
+      if(!touch)return;
+      const {link,start}=touch,end=e.changedTouches[0];
+      touch=null;
+      if(!e.cancelable || Math.hypot(end.clientX-start.clientX,end.clientY-start.clientY)>9)return;
+      e.preventDefault();
+      link.click();
+    },{passive:false});
     function refresh(){
       const en = document.documentElement.lang === 'en';
       if(scene !== reader.dataset.scene || (!stage.hidden && +reader.dataset.step !== loopStep)){
@@ -336,6 +382,7 @@ function initWalkthrough(){
       const img = figure.querySelector('img');
       img.setAttribute('aria-label',en ? 'Next screen' : 'Следующий экран');
       if(picture !== img){
+        if(copy && !figure.contains(copy)) figure.prepend(copy);
         mainPoint?.destroy();
         picture = img;
         figure.querySelector('figcaption').after(note);
@@ -371,6 +418,7 @@ function initWalkthrough(){
       }
       if(link) link.textContent=en?'Designs in Figma':'Макеты в Figma';
 
+      fitCaption();
       syncDots();
       mainPoint(); zoomPoint();
       if(!img.complete) img.decode().then(mainPoint,()=>{});

@@ -312,3 +312,27 @@ body #learning :is(#lesson6,#lesson7,#process-reader) .part h2:has(+ p){margin-b
   text-decoration:none!important;
 }
 #case :is(#related a,.adaptLink,.story-return):hover{color:#165aff}
+
+@media(max-width:620px){
+ body.about #profile .profile-copy:before{height:clamp(128px,36vw,162px);width:32%;margin:0}
+ body.about #profile .portrait-card{width:min(24vw,98px);top:72px;right:4vw;margin:0}
+ body.about #profile .profile-copy .profile-name{width:67%;margin:0!important}
+ body.about #profile .profile-copy p:first-of-type{margin-top:12px!important;padding-top:0!important}
+ body.about #profile .profile-copy p+p{margin-top:0!important}
+ body.about #profile .profile-copy p{margin-bottom:8px!important}
+}
+@media(max-width:760px){
+ html #case .story-layout article [role=tabpanel] .chapter :is(h2,h3,h4,summary),
+ html #case #directory #reader figure figcaption>b{font-size:16px!important;line-height:1.35!important}
+}
+@media(hover:none),(pointer:coarse){
+ #case #catalog #directory .cards a{touch-action:manipulation;transition:none!important}
+ #case #catalog #directory .cards a::after{transition:none!important;pointer-events:none}
+ #case #catalog #directory .cards a:not(.active):not([aria-current=true]){color:var(--text-secondary,#425875)!important;background:none!important}
+ html[data-theme=dark] #case #catalog #directory .cards a:not(.active):not([aria-current=true]){color:#c6d4e9!important}
+ #case #catalog #directory .cards a:not(.active):not([aria-current=true])::after{scale:0 1!important}
+ #case #catalog #directory .cards a.active::after{scale:1 1!important}
+}
+#case #directory #reader{overflow-anchor:none}
+
+#case #directory #reader figure figcaption{display:flow-root!important}

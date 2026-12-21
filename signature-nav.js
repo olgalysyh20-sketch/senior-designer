@@ -2,7 +2,7 @@
  const root=menuRoot, nav=menuNav, logo=nav.querySelector('.home'), links=nav.querySelector('.menu-links')
  const small=matchMedia('(max-width:1020px)'),motion=matchMedia('(prefers-reduced-motion:no-preference)')
  const style=document.createElement('link')
- style.rel='stylesheet';style.href='signature-nav.css?v=lys84';root.append(style)
+ style.rel='stylesheet';style.href='signature-nav.css?v=touch28';root.append(style)
  if(location.pathname.endsWith('/signature-preview.html'))logo.href='signature-preview.html'
  const iconOnly=matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)')
  function menuLabel(){
@@ -314,7 +314,7 @@
  .theme-switch svg>g,.theme-switch[aria-pressed=true] svg>path{opacity:0}
  .theme-switch[aria-pressed=true] svg>g{opacity:1}
  @media(prefers-reduced-motion:no-preference){.theme-switch svg,.theme-switch svg>*{transition:transform .35s,opacity .22s}.theme-switch[aria-pressed=true] svg{transform:rotate(90deg)}}
- :host-context([data-theme=dark]) nav.on-light,nav.night{color:white!important}
+ nav.night.on-light,nav.night{color:white!important}
  nav.night::before{background:#071526e8!important}
  dialog.night{background:var(--twilight)}
  @media(max-width:1020px){nav button.theme-switch{margin:0 0 0 auto}nav button.language{margin-left:0;margin-right:8px}}

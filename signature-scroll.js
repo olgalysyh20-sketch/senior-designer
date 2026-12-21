@@ -1,6 +1,51 @@
 gsap.registerPlugin(ScrollTrigger);
 ScrollTrigger.config({ignoreMobileResize:true});
-const video = document.querySelector('.intro-media video');
+const player = document.querySelector('.intro-media video');
+const touchFrames = matchMedia('(max-width:1024px), (pointer:coarse)').matches;
+const video = touchFrames ? document.createElement('canvas') : player;
+if(touchFrames){
+  video.className='scroll-frames';
+  video.setAttribute('aria-hidden','true');
+  player.replaceWith(video);
+}
+let shots=[], paintTicket=0;
+function paintShot(){
+  const index=Math.round(playhead.progress*(shots.length-1));
+  if(index===requestedFrame)return;
+  requestedFrame=index;
+  const ticket=++paintTicket;
+  const img=new Image();
+  img.onload=()=>{
+    if(ticket!==paintTicket)return;
+    if(video.width!==img.naturalWidth){
+      video.width=img.naturalWidth;
+      video.height=img.naturalHeight;
+    }
+    video.getContext('2d').drawImage(img,0,0);
+    media.classList.add('decoded');
+  };
+  img.src=shots[index];
+}
+// Each mobile bundle contains length-prefixed WebP frames from the original clip.
+async function loadShots(src,signal){
+  const res=await fetch(src,{signal});
+  if(!res.ok)throw Error(res.status);
+  const bytes=await res.arrayBuffer(), view=new DataView(bytes);
+  if(signal.aborted)return;
+  const urls=[];
+  for(let offset=0;offset<bytes.byteLength;){
+    const size=view.getUint32(offset,true);
+    offset+=4;
+    urls.push(URL.createObjectURL(new Blob([new Uint8Array(bytes,offset,size)],{type:'image/webp'})));
+    offset+=size;
+  }
+  shots.forEach(url=>URL.revokeObjectURL(url));
+  shots=urls;
+  requestedFrame=-1;
+  ready=true;
+  followScroll();
+  renderFrame();
+}
 const media = video.closest('.intro-media');
 const poster = media.querySelector('.opening img');
 const fps = 48;
@@ -10,6 +55,7 @@ let ready = false, requestedFrame = -1;
 // This clip contains only independently decodable frames. Keep one seek in flight
 // and always use the latest scroll position when it finishes, including on reverse.
 function renderFrame(){
+  if(touchFrames)return ready && paintShot();
   if(!ready || video.seeking || video.readyState < 2)return;
   const last = Math.round(video.duration*fps)-1;
   const target = Math.round(playhead.progress*last);
@@ -34,7 +80,7 @@ function extendSky(){
   sky.setAttribute('aria-hidden','true');
   sky.style.cssText='position:absolute;inset:-8%;width:116%;height:116%;filter:blur(8px);pointer-events:none';
   sky.getContext('2d').drawImage(poster,0,0,sky.width,1,0,0,sky.width,1);
-  media.querySelector("canvas")?.remove();
+  media.querySelector("canvas:not(.scroll-frames)")?.remove();
   media.prepend(sky);
 }
 poster.addEventListener('load',extendSky);
@@ -43,7 +89,7 @@ if(poster.naturalWidth)extendSky();
 let activeSource, request, blobURL;
 async function prepare(){
   const night=document.documentElement.dataset.theme==='dark';
-  const src=night?'assets/hero-night.mp4?v=bezel152':video.dataset.src;
+  const src=touchFrames ? 'assets/scroll-'+(night?'dark':'light')+'.bin' : night?'assets/hero-night.mp4?v=bezel152':video.dataset.src;
   if(activeSource===src)return;
   const switching=ready;
   activeSource=src;
@@ -52,6 +98,16 @@ async function prepare(){
   const {signal}=request;
   const still=night?'assets/hero-night.png':'assets/hero-773.png';
   for(const image of openingImages)image.setAttribute('src',still);
+  if(touchFrames){
+    try{await loadShots(src,signal)}
+    catch(err){
+      if(signal.aborted)return;
+      activeSource=null;
+      window.addEventListener('online',prepare,{once:true});
+      console.warn('Scroll frames unavailable',err);
+    }
+    return;
+  }
   video.poster=still;
   let next;
   try{

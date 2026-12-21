@@ -4,9 +4,9 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olga Lysykh — Product Design Lead</title><script src="privacy-v1.js?v=brand92"></script>
-  <link rel="stylesheet" href="portfolio.css?v=spacing7">
+  <link rel="stylesheet" href="portfolio.css?v=touch28">
   <link rel="preload" href="assets/hero-773.png" as="image">
-  <link rel="preload" href="assets/hero-scroll-48.mp4?v=bezel152" as="fetch" crossorigin>
+  <link rel="preload" href="assets/hero-scroll-48.mp4?v=bezel152" as="fetch" media="(min-width: 1025px) and (pointer: fine)" crossorigin>
   <style>
     html {overflow-anchor:none}
     body { margin: 0; background: #000; }
@@ -23,11 +23,11 @@
     .intro-media{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--cover-navy)}
     .intro-media .opening::after {display:none}
     .opening {position:absolute;inset:0;pointer-events:none}
-    .intro-media > video,.opening img {
+    .intro-media > :is(video,.scroll-frames),.opening img {
       position:absolute;display:block;left:0;top:11%;width:100%;height:89%;
       object-fit:cover;object-position:50% 0%;
     }
-    .intro-media video{pointer-events:none;will-change:transform}
+    .intro-media :is(video,.scroll-frames){pointer-events:none;will-change:transform}
     .intro-media:not(.decoded) .opening {opacity:1!important;visibility:visible!important}
     .opening span {display:none}
     .scroll-cue {
@@ -62,7 +62,7 @@
     }
     @media(max-aspect-ratio:6/5) {.letter-layer{display:none}}
     @media(max-aspect-ratio: 6/5) {
-      .intro-media > video,.opening img {top:15%;height:85%;object-position:36% 0%}
+      .intro-media > :is(video,.scroll-frames),.opening img {top:15%;height:85%;object-position:36% 0%}
       .opening span {
         display:block;position:absolute;top:clamp(60px,8vh,92px);left:calc(var(--ribbon-x) + 4vw);right:2%;text-align:center;white-space:nowrap;
         font:900 min(calc((90vw - var(--ribbon-x)) * .134),10vh)/1 -apple-system,"Helvetica Neue",sans-serif;letter-spacing:-.065em;
@@ -228,8 +228,8 @@ portfolio-footer{display:block}
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script>if(location.hash==='#projects'){history.scrollRestoration='manual';document.documentElement.classList.add('open-projects')}</script>
-  <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=lys84"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=roles95"></script>
-  <script defer src="signature-scroll.js?v=bezel152"></script>
+  <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=lys84"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=touch28"></script>
+  <script defer src="signature-scroll.js?v=touch28"></script>
   <link rel="stylesheet" href="sections.css?v=copy10">
 <link rel="stylesheet" href="gallery.css?v=frames7">
 <link rel="stylesheet" href="cover-motion.css"><script defer src="cover-motion.js"></script><style>
@@ -244,7 +244,7 @@ portfolio-footer{display:block}
 </style><style>
 
 @media(max-aspect-ratio:6/5){
- .intro-media video,.opening img{mask-image:linear-gradient(#000c,#000 3%)}
+ .intro-media :is(video,.scroll-frames),.opening img{mask-image:linear-gradient(#000c,#000 3%)}
 }
 </style><style>
 .gallery-head{display:contents}
