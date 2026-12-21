@@ -148,7 +148,61 @@ if (backParent) {
   const mobileBack=document.createElement('style');
   mobileBack.textContent='@media(max-width:760px),(pointer:coarse) and (max-height:500px){:host{margin-top:'+(currentPage==='about.html'?'-24px':currentPage==='learning.html'?'-12px':'-14px')+'}}';
   root.append(mobileBack);
-  backParent.prepend(host);
+  const projects=[
+    ['Cloud','Облако','Cloud'],['VKS','ВКС','Video conferencing'],
+    ['Store','Магазин приложений','App store'],['System','Дизайн-система MOS 3.5','MOS 3.5 design system'],
+    ['Samolet','Дизайн-система «Самолёт»','Samolet design system'],['ECM','S.ECM','S.ECM'],
+    ['LimOn','S.LimOn','S.LimOn'],['Adaptation','Адаптация','Employee onboarding'],
+    ['Onboarding','Электронное оформление','Digital hiring'],['Recruitment','Подбор персонала','Recruitment'],
+    ['Assistant','Ассистент','Assistant'],['Landing','Лендинг об экосистеме','Ecosystem landing page']
+  ]
+  const index=projects.findIndex(([page])=>page+'.html'===currentPage)
+  if(projectCover && index>=0){
+    const previous=projects[(index+projects.length-1)%projects.length]
+    const next=projects[(index+1)%projects.length]
+    const arrow='<svg aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>'
+    root.innerHTML=`<style>
+      :host{display:block;position:relative;grid-column:1/-1;z-index:4;width:100%;margin-bottom:16px}
+      @media(min-width:901px){:host{width:86vw;margin-bottom:calc(16px - 3vw)}}
+      nav{display:grid;grid-template-columns:1fr auto 1fr;align-items:center;gap:12px;border-bottom:1px solid #ffffff55;padding-bottom:8px;color:white;font:600 14px/1.35 Montserrat,M,sans-serif}
+      a{display:flex;align-items:center;gap:10px;min-height:44px;text-decoration:none;color:inherit;width:fit-content}
+      a:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+      a:hover{color:#c4e0ff}
+      svg{flex:none}
+      [rel=prev] svg{rotate:180deg}
+      [rel=next]{justify-self:end;text-align:right}
+      .position{display:none}
+      @media(max-width:900px),(pointer:coarse) and (max-height:500px){
+        :host{margin-top:-10px}
+        nav{display:flex;gap:0;font-size:13px}
+        .all{order:-1;margin-right:auto}
+        span{display:none}
+        .position,[rel]{display:flex;align-items:center;justify-content:center;box-sizing:border-box;height:44px;border:1px solid #ffffff80}
+        .position{border-inline:0;min-width:52px;font-weight:500;font-variant-numeric:tabular-nums}
+        [rel]{width:44px}
+        [rel=prev]{border-right:0;border-radius:24px 0 0 24px}
+        [rel=next]{border-left:0;border-radius:0 24px 24px 0}
+      }
+    </style><nav translate="no"><a rel="prev" href="${previous[0]}.html">${arrow}<span></span></a>
+      <a class="all" href="index.html#projects"></a>
+      <div class="position">${String(index+1).padStart(2,'0')} / ${projects.length}</div>
+      <a rel="next" href="${next[0]}.html"><span></span>${arrow}</a></nav>`
+    function localizeProjects(){
+      const en=document.documentElement.lang==='en'
+      root.querySelector('nav').ariaLabel=en?'Project navigation':'Навигация по проектам'
+      root.querySelector('.all').textContent=en?'All projects':'Все проекты'
+      for(const [rel,entry,label] of [['prev',previous,en?'Previous project':'Предыдущий проект'],['next',next,en?'Next project':'Следующий проект']]){
+        const a=root.querySelector('[rel='+rel+']'),name=entry[en?2:1]
+        a.querySelector('span').textContent=name
+        a.setAttribute('aria-label',label+' — '+name)
+        a.title=name
+      }
+    }
+    localizeProjects()
+    new MutationObserver(localizeProjects).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+    backParent.closest('main').prepend(host)
+  }else backParent.prepend(host);
+
   if(currentPage==='about.html'){
     const mobileHeader=document.createElement('style');
     mobileHeader.textContent='@media(max-width:620px){nav:not(.on-light)::before{opacity:1;background:#021e50}nav.night:not(.on-light)::before{background:#081323!important}}';
