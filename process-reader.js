@@ -4,11 +4,6 @@
  const parts=[...root.querySelectorAll('.part')]
  const scene=document.querySelector('.scene')
  const motion=matchMedia('(prefers-reduced-motion:no-preference)').matches
- function expand(open){
-  toc.classList.toggle('collapsed',!open)
-  toggle.setAttribute('aria-expanded',String(open))
- }
- toggle.onclick=()=>expand(toc.classList.contains('collapsed'))
  const observer=new IntersectionObserver(entries=>{
   for(const entry of entries)if(entry.isIntersecting){
    observer.unobserve(entry.target)
@@ -22,36 +17,82 @@
   a.href='#'+part.id
   a.textContent=({branches:'Ветки процесса',metrics:'Метрики'})[part.id]||heading.textContent
   a.dataset.num=String(i+1).padStart(2,'0')
-  a.onclick=()=>expand(false)
+
   heading.textContent=a.textContent
   links.append(a)
  })
 
- const picker=document.createElement('select')
+ const picker=document.createElement('button')
+ picker.type='button'
  picker.className='chapter-picker'
  const caption=document.createElement('span')
  caption.className='chapter-label'
- caption.id=root.id+'-contents'
+ caption.id='contents-heading'
  caption.textContent=toggle.textContent
- picker.setAttribute('aria-labelledby',caption.id)
- for(const a of links.children){
-   const option=new Option(a.textContent,a.hash)
-   picker.add(option)
-   new MutationObserver(()=>{if(option.textContent!==a.textContent)option.textContent=a.textContent}).observe(a,{subtree:true,characterData:true,childList:true})
- }
+ picker.id='chapter-choice'
+ picker.setAttribute('aria-labelledby',caption.id+' '+picker.id)
+ links.id='chapter-options'
+ picker.setAttribute('aria-controls',links.id)
  toc.prepend(caption,picker)
- function syncChapter(){
-   const selected=[...links.children].find(a=>a.hash===location.hash)
-   if(selected)picker.value=selected.hash
+ toc.classList.remove('collapsed')
+ const mobile=matchMedia('(max-width:980px),(pointer:coarse) and (max-height:500px)')
+ let active=0
+ function label(){
+   const value=links.children[active].textContent
+   if(picker.textContent!==value)picker.textContent=value
  }
- syncChapter()
- addEventListener('hashchange',syncChapter)
- picker.onchange=()=>{
-   const section=document.getElementById(picker.value.slice(1))
-   if(!section)return
-   history.pushState(null,'',picker.value)
-   section.scrollIntoView({block:'start',behavior:'instant'})
+ new MutationObserver(label).observe(links,{characterData:true,childList:true,subtree:true})
+ function openList(open){
+   toc.classList.toggle('choosing',open)
+   picker.setAttribute('aria-expanded',String(open))
+   if(open){
+     const space=innerHeight-picker.getBoundingClientRect().bottom
+     if(space<160)toc.scrollIntoView({block:'start',behavior:'instant'})
+     links.style.setProperty('--room',Math.max(90,innerHeight-picker.getBoundingClientRect().bottom-18)+'px')
+     links.scrollTop=Math.max(0,links.children[active].offsetTop-50)
+   }
  }
+ openList(false)
+ picker.onclick=()=>openList(!toc.classList.contains('choosing'))
+ document.addEventListener('click',e=>{if(!toc.contains(e.target))openList(false)})
+ toc.addEventListener('focusout',e=>{if(e.relatedTarget&&!toc.contains(e.relatedTarget))openList(false)})
+ toc.addEventListener('keydown',e=>{
+   if(!mobile.matches)return
+   if(e.key==='Escape'){openList(false);picker.focus();return}
+   if(!['ArrowDown','ArrowUp','Home','End'].includes(e.key))return
+   e.preventDefault()
+   if(!toc.classList.contains('choosing'))openList(true)
+   const i=[...links.children].indexOf(e.target)
+   const next=e.key==='Home'?0:e.key==='End'?parts.length-1:i<0?active:i+(e.key==='ArrowDown'?1:-1)
+   links.children[(next+parts.length)%parts.length].focus()
+ })
+ links.addEventListener('click',e=>{
+   const a=e.target.closest('a')
+   if(!a||!mobile.matches)return
+   e.preventDefault()
+   openList(false)
+   active=[...links.children].indexOf(a)
+   label()
+   history.pushState(null,'',a.hash)
+   const part=parts[active]
+   part.tabIndex=-1
+   part.focus({preventScroll:true})
+   measure()
+   const offset=parseFloat(root.style.getPropertyValue('--reader-offset'))
+   window.scrollBy({top:part.getBoundingClientRect().top-offset,behavior:'instant'})
+ })
+ function measure(){
+   const nav=document.querySelector('portfolio-menu')
+   const header=nav?.shadowRoot?.querySelector('nav')?.offsetHeight||64
+   root.style.setProperty('--reader-top',header+'px')
+   root.style.setProperty('--reader-offset',(header+toc.offsetHeight+12)+'px')
+ }
+ const resize=new ResizeObserver(measure)
+ resize.observe(toc)
+ const bar=document.querySelector('portfolio-menu')?.shadowRoot?.querySelector('nav')
+ if(bar)resize.observe(bar)
+ window.addEventListener('resize',()=>{openList(false);measure()})
+ measure()
   for(const d of root.querySelectorAll('details')){
   d.classList.add('extra')
   if(!motion)continue
@@ -72,8 +113,9 @@
   })
  }
  function paint(){
-  const idx=parts.reduce((v,s,i)=>s.getBoundingClientRect().top<innerHeight*.38?i:v,0)
-  if(document.activeElement!==picker)picker.selectedIndex=idx
+  const limit=mobile.matches?toc.getBoundingClientRect().bottom+24:innerHeight*.38
+  const idx=parts.reduce((v,s,i)=>s.getBoundingClientRect().top<limit?i:v,0)
+  active=idx;label()
   Array.from(links.children).forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
   if(motion&&scrollY<innerHeight)scene.style.setProperty('--shiftY',scrollY*.06+'px')
  }

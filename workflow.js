@@ -89,7 +89,7 @@
  let current
  function show(i){
   if(i<0||!items[i].open)return
-  items[i].append(block)
+  if(block.parentNode!==items[i])items[i].append(block)
   block.querySelector('span').textContent=roles[i]
   const [x,y]=select.options[indices[i]].value.split(',').map(Number)
   const dist=t=>Math.hypot(t.x+t.width/2-x,t.y+t.height/2-y)
@@ -99,7 +99,7 @@
   const width=mini.clientWidth,height=mini.clientHeight
   if(!width||!height)return
   const scale=Math.min(1.45,(width-32)/324,Math.max(1,(width-36)/700))
-  mini.style.minHeight=Math.ceil(244*scale+64)+'px'
+  mini.style.minHeight=Math.ceil(160*scale+44)+'px'
   const availableHeight=mini.clientHeight
   const bounds=[task,...task.labels]
   const fit=parts=>{
@@ -117,17 +117,10 @@
   const [cx,cy,w,h]=fit(bounds)
   const to=cx-w/2,top=cy-h/2
   isolateStep(task,to,top,w,h)
-  // Centre the rendered fragment, including external labels and arrow paths.
+  // The fragment bounds are in diagram coordinates. Hidden SVG nodes can still
+  // report screen rectangles in WebKit, so use only the selected model bounds.
+  canvas.resized()
   canvas.viewbox({x:to,y:top,width:w,height:h})
-  const rect=mini.getBoundingClientRect()
-  const boxes=Array.from(mini.querySelectorAll('.djs-visual,.djs-visual text'),el=>el.getBoundingClientRect())
-    .filter(r=>r.width||r.height)
-  const mid=(a,b)=>(Math.min(...boxes.map(r=>r[a]))+Math.max(...boxes.map(r=>r[b])))/2
-  canvas.viewbox({
-   x:to+(mid('left','right')-rect.left-rect.width/2)/scale,
-   y:top+(mid('top','bottom')-rect.top-rect.height/2)/scale,
-   width:w,height:h
-  })
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
    mini.animate([{opacity:.4},{opacity:1}],{duration:280,easing:'ease-out'})
   const jump=block.querySelector('.jump-map')
@@ -143,5 +136,8 @@
  }
  items.forEach((item,i)=>item.addEventListener('toggle',()=>{if(item.open)show(i);else if(item.contains(block))show(items.findIndex(d=>d.open))}))
  show(items.findIndex(d=>d.open))
- window.addEventListener('resize',()=>show(items.indexOf(block.parentNode)))
+ const refresh=()=>requestAnimationFrame(()=>show(items.findIndex(d=>d.open)))
+ new ResizeObserver(refresh).observe(mini)
+ window.addEventListener('pageshow',refresh)
+ document.fonts.ready.then(refresh)
 })()
