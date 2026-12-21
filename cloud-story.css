@@ -245,3 +245,32 @@ html[lang=en] :is(.ux-compare,.ux-intro,.research-results) .metric-ru,html:not([
  #case #outcomes.research-results b{font-size:clamp(23px,7vw,34px)}
  #case #outcomes.research-results p{font-size:12px;line-height:1.4;overflow-wrap:anywhere}
 }
+
+/* Project descriptions in the three story tabs */
+#case .story-layout article [role=tabpanel] .chapter :is(h2,h3,h4):not(details *,figure *){
+ font-size:clamp(16px,1.2vw,17px)!important;
+ line-height:1.35!important;
+ font-weight:700;
+}
+#case .story-layout article [role=tabpanel] .chapter :is(h2,h3,h4):has(+ .case-points){
+ margin:0 0 8px!important;
+ padding-block:0!important;
+}
+#case .story-layout article [role=tabpanel] .chapter .case-points{margin:0}
+#case .story-layout article [role=tabpanel] .chapter :is(.lines,.risks):has(.case-points){
+ display:grid;gap:24px;margin:0;padding:0;
+}
+#case .story-layout article [role=tabpanel] .chapter :is(.lines,.risks)>div:has(>.case-points){
+ margin:0;padding-block:0;
+}
+#case .story-layout article [role=tabpanel] .chapter .case-points + :is(h2,h3,h4,.lines,.risks){
+ margin-top:24px!important;
+}
+#case .story-layout article [role=tabpanel] .chapter :is(.lines,.risks)>div:has(>.case-points){border-block:0}
+#case .story-layout article [role=tabpanel] .chapter:has(.case-points):has(+.chapter){margin-bottom:23px!important;padding-bottom:0!important}
+#case .story-layout article [role=tabpanel] .chapter+.chapter:has(.case-points){padding-top:0!important;margin-top:0!important}
+#case .story-layout article [role=tabpanel] .chapter .duo:has(.case-points){margin-block:24px;row-gap:24px}
+#case .story-layout article [role=tabpanel] .chapter .duo>div:has(>.case-points){margin-block:0}
+@media(max-width:760px){
+ #case .story-layout article [role=tabpanel] .chapter .duo>div:has(>.case-points)+div{margin-top:24px}
+}

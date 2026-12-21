@@ -81,7 +81,7 @@
   const groups=[cover.querySelector('main .copy'),...panels]
   const css=`
    ul.case-points{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;padding:0;margin:16px 0;min-width:0}
-   .copy ul.case-points>li>p{font-size:clamp(14px,1.1vw,16px)!important}
+   .copy ul.case-points>li>p{font-size:14px!important}
    .copy ul.case-points,.duo ul.case-points{margin:0}
    ul.case-points>li{display:block;list-style:none;margin:0!important;padding:0!important;min-width:0}
    ul.case-points>li::before{content:none!important}
