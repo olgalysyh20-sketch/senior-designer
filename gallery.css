@@ -1,0 +1,62 @@
+@view-transition{navigation:auto}
+::view-transition-group(*){animation-duration:.52s;animation-timing-function:cubic-bezier(.22,.7,.25,1)}
+.projects .cards{grid-auto-rows:auto;align-items:start;gap:clamp(42px,5vw,86px) clamp(28px,3.8vw,72px)}
+.projects .project figure.case-preview{position:relative;overflow:visible;aspect-ratio:1.55;border-radius:clamp(4px,.65vw,12px)}
+.projects .project .layer,.projects .system-preview{
+ position:absolute;display:block;overflow:hidden;border-radius:clamp(4px,.65vw,12px);
+ box-shadow:0 10px 24px -10px #001c5328,0 1px 5px #10295f18;
+ translate:0 calc(var(--shift,0px)*var(--speed,-.35));pointer-events:none
+}
+.projects .main-shot,.projects .system-preview{inset:0;aspect-ratio:auto}
+.projects .layer img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+.projects .phone{width:24%;height:82%;right:0;bottom:0;--speed:.65}
+.projects :is(.cloud,.landing,.vks) .main-shot{right:7%;bottom:7%}
+.projects .cloud .layer img{object-fit:contain;background:#f1f2f3}
+.projects .cloud .phone img{object-fit:cover}
+.projects .project h3{margin:clamp(15px,1.45vw,28px) 0 6px;padding-right:0}
+.projects .project p{max-width:64ch;min-block-size:0;text-wrap:pretty;padding:0}
+.projects a.project h3::after{transition:transform .45s cubic-bezier(.22,1,.36,1)}
+@media(hover:hover) and (prefers-reduced-motion:no-preference){
+ .projects a.project:is(:hover,:focus-visible) h3::after{transform:rotate(45deg)}
+}
+
+.projects .project h3,.projects .project p{-webkit-text-fill-color:currentColor}
+.projects a.project h3[data-sky-ink]::after{filter:none}
+.projects.portfolio-sky::before{
+ padding:0;height:calc(var(--page-start) + 39vw);min-height:calc(var(--page-start) + 39vw);
+ background:linear-gradient(#001e59,#00256c 19%,#003085 32%,#205fc0 48%,#7ba6f0 63%,#bbd0fa 77%,white)
+}
+@media(max-width:760px){
+ .projects .cards{grid-template-columns:1fr;gap:36px}
+ .projects.portfolio-sky::before{height:calc(190px + 68vw);min-height:calc(190px + 68vw)}
+ .projects .project h3{font-size:21px}
+}
+@media(prefers-reduced-motion:reduce){
+ @view-transition{navigation:none}
+ .projects a.project h3::after{transition:none}
+}
+.projects .filters button[data-sky-ink]{color:white;-webkit-text-fill-color:white;background-clip:border-box}
+
+.projects .vks .main-shot img{object-fit:contain;background:#f1f2f3}
+.projects .vks .phone{height:auto;aspect-ratio:360/898;width:21%}
+/* Each preview follows its native frame, with one clipped outline. */
+.projects .project:not(.landing) .main-shot{height:auto;bottom:auto;aspect-ratio:var(--shot-ratio)}
+.projects .cloud{--shot-ratio:1280/920}
+.projects .vks{--shot-ratio:1280/856}
+.projects .store{--shot-ratio:1440/910}
+.projects .assistant{--shot-ratio:1440/900}
+.projects .project .main-shot img{background:none}
+.projects .cloud .main-shot{right:11%}
+.projects .vks .main-shot{border-radius:1.55% / 2.34%}
+.projects .vks .phone{border-radius:5.6% / 2.25%}
+.projects .cloud .phone{height:auto;aspect-ratio:360/800}
+.projects .project p{font-size:clamp(14px,1.08vw,16px);line-height:1.5}
+
+.projects .recruitment .main-shot img{object-fit:contain}
+.projects .project .case-preview > :is(.kit-art,img){
+ border-radius:inherit;
+ overflow:hidden;
+ clip-path:inset(0 round clamp(4px,.65vw,12px));
+}
+.projects .project.ecm figure.case-preview{aspect-ratio:1440/1000;--shot-ratio:1440/1000}
+.projects .project .main-shot>img{border-radius:inherit}

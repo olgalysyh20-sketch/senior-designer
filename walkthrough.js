@@ -1,0 +1,392 @@
+function initWalkthrough(){
+    const reader = document.querySelector('#reader');
+    const guide = document.querySelector('#walkthrough');
+    const points = JSON.parse(guide.textContent);
+    const lengths = JSON.parse(guide.dataset.lengths);
+
+    const figure = reader.querySelector('figure');
+    const dialog = document.querySelector('#case dialog');
+    const copy = reader.querySelector('.copycase');
+    const toggle = document.createElement('button');
+    toggle.type='button';
+    toggle.className='walk-toggle';
+    toggle.setAttribute('aria-controls','walk-loop');
+    toggle.innerHTML='<svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true"><circle cx="10" cy="10" r="9" stroke="currentColor"/><path fill="currentColor" d="M8 6.3L14 10 8 13.7Z"/></svg><span></span>';
+    const stage = document.createElement('div');
+    stage.id='walk-loop';
+    stage.hidden=true;
+    stage.setAttribute('aria-hidden','true');
+    if(copy) figure.prepend(copy);
+
+    const english=()=>document.documentElement.lang==='en';
+    const arrow='<svg aria-hidden="true" width="24" height="28" viewBox="0 0 24 28"><path transform="translate(-2 -2)" d="M2 2L21 15L13 16L18 24L13 27L8 18L2 24Z" fill="#082d75" stroke="white" stroke-width="2" stroke-linejoin="round"/></svg>';
+    let catalog, timer, run=0;
+    function screens(id){
+      if(guide.dataset.project==='Cloud') return flows[id].map(a=>[assets[a[0]],a[2]]);
+      if(guide.dataset.project==='VKS') return scenes[id].slice(4).map(a=>[frames[a[0]],a[2]]);
+      catalog ??= JSON.parse(document.getElementById('store-content').textContent);
+      return catalog.examples[id].steps.map(({frame})=>{
+        const item=catalog.frames[frame];
+        return [(catalog.assetPath||'assets/store/')+item.file,item.title];
+      });
+    }
+    let paused=false, remaining=0, deadline=0, pending=null;
+    function updateToggle(){
+      const playing=!stage.hidden && !paused;
+      toggle.querySelector('span').textContent=stage.hidden ?
+        (english()?'Play walkthrough':'Смотреть сценарий') : paused ?
+        (english()?'Resume':'Продолжить') : (english()?'Pause':'Приостановить');
+      toggle.querySelector('path').setAttribute('d',playing?'M7 6H9V14H7Z M11 6H13V14H11Z':'M8 6.3L14 10 8 13.7Z');
+    }
+    function scheduleFrame(next,delay){
+      pending=next;
+      remaining=delay;
+      if(paused){
+        stage.getAnimations({subtree:true}).forEach(a=>a.pause());
+        return;
+      }
+      deadline=performance.now()+delay;
+      timer=setTimeout(()=>{pending=null;next()},delay);
+    }
+    let loopStep = -1;
+    function closeLoop(){
+      run++;
+      clearTimeout(timer);
+      pending=null;
+      paused=false;
+      stage.hidden=true;
+      stage.replaceChildren();
+      updateToggle();
+    }
+    toggle.onclick=()=>{
+      if(!stage.hidden){
+        paused=!paused;
+        if(paused){
+          clearTimeout(timer);
+          if(pending) remaining=Math.max(0,deadline-performance.now());
+        }else if(pending) scheduleFrame(pending,remaining);
+        for(const animation of stage.getAnimations({subtree:true})){
+          if(paused && animation.playState==='running') animation.pause();
+          else if(!paused && animation.playState==='paused') animation.play();
+        }
+        updateToggle();
+        return;
+      }
+      scene=reader.dataset.scene;
+      if(!scene)return;
+      const seq=screens(scene), token=++run;
+      const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
+      stage.hidden=false;
+      updateToggle();
+      const sheet=document.createElement('div');
+      const pointer=document.createElement('div');
+      pointer.className='walk-demo';
+      pointer.innerHTML=arrow;
+      const image=new Image();
+      image.alt='';
+      sheet.append(image,pointer);
+      stage.append(sheet);
+      function play(i){
+        if(token!==run)return;
+        pointer.hidden=true;
+        pointer.getAnimations().forEach(a=>a.cancel());
+        loopStep=i;
+        if (+reader.dataset.step !== i) figure.querySelector('.bar button:last-of-type').click();
+        const next=()=>i+1<seq.length?play(i+1):closeLoop();
+        image.onerror=()=>{if(token===run)closeLoop()};
+        image.onload=()=>{
+          if(token!==run)return;
+          const aspect=image.naturalWidth/image.naturalHeight;
+          const longPage=aspect<.35;
+          const tall=aspect<1.1;
+          const width=longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/1.6);
+          const height=width*1.6/aspect;
+          sheet.style.width=width*100+'%';
+          sheet.style.height=height*100+'%';
+          sheet.getAnimations().forEach(a=>a.cancel());
+          const point=points[scene]?.[i];
+          const target=point?.[0]!=null && i+1<seq.length;
+          const duration=longPage ? Math.min(29000,Math.max(4500,height*1450)) : tall?4500:2650;
+          const focus=target ? point[1]/100 : 1;
+          const offset=height>1 ? Math.min(1-1/height,Math.max(0,focus-.5/height))*100 : 0;
+          if(height>1)sheet.animate([{transform:'translateY(0)'},{transform:'translateY(-'+offset+'%)',offset:longPage ? 0.89 : 0.65},{transform:'translateY(-'+offset+'%)'}],{duration:reduced?0:duration,fill:'forwards',easing:longPage?'linear':'ease-in-out'});
+          if(target){
+            sheet.append(pointer);
+            const [x,y]=point;
+            pointer.style.left=x+'%';
+            pointer.style.top=y+'%';
+            pointer.querySelector('svg').style.rotate=(x>85?(y>80?180:90):y>80?-90:0)+'deg';
+            pointer.hidden=false;
+            if(!reduced)pointer.animate([{opacity:0,transform:'translate('+(x>50?-55:55)+'px,35px)'},{opacity:1,transform:'none'}],{duration:760,delay:duration-1990,fill:'backwards',easing:'ease-out'});
+          }
+          scheduleFrame(next,duration);
+        };
+        image.src=seq[i][0];
+      }
+      const start=Number(reader.dataset.step)||0;
+      play(start===seq.length-1 ? 0 : start);
+    };
+    const note = document.createElement('div');
+    note.className = 'walk-note';
+    let picture, mainPoint, scene;
+    const mobile=matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)');
+    const dots=document.createElement('div');
+    dots.className='frame-dots';
+    dots.setAttribute('role','group');
+    function stepBy(delta, zoom=false){
+      if(!stage.hidden)closeLoop();
+      const direction=delta>0?'last':'first';
+      const arrow=zoom?dialog.querySelector(delta>0?'.nextZoom':'.prevZoom'):figure.querySelector('.bar button:'+direction+'-of-type');
+      for(let i=0;i<Math.abs(delta);i++)arrow?.click();
+    }
+    function syncDots(){
+      const count=lengths[reader.dataset.scene]||0;
+      if(count<2){dots.remove();return}
+      if(dots.parentNode!==figure)figure.append(dots);
+      dots.setAttribute('aria-label',english()?'Screens':'Экраны');
+      if(dots.childElementCount!==count){
+        dots.replaceChildren();
+        for(let i=0;i<count;i++){
+          const dot=document.createElement('button');
+          dot.type='button';
+          dot.onclick=()=>stepBy(i-Number(reader.dataset.step));
+          dots.append(dot);
+        }
+      }
+      Array.from(dots.children).forEach((dot,i)=>{
+        dot.setAttribute('aria-label',english()?'Screen '+(i+1)+' of '+count:'Экран '+(i+1)+' из '+count);
+        dot.setAttribute('aria-current',String(i===Number(reader.dataset.step)));
+      });
+    }
+    mobile.addEventListener('change',syncDots);
+    // Share pointer tracking across touch and mouse input.
+    const reduceSwipe=matchMedia('(prefers-reduced-motion: reduce)');
+    for(const host of [figure,dialog]){
+      let drag, skipClick=false, settling;
+      const zoom=host===dialog;
+      const surface=e=>!host.classList.contains('large') &&
+        e.target.closest('img,.walk-point,#walk-loop,.viewport');
+      // Keep native vertical scrolling, but bypass older per-image swipe handlers.
+      for(const type of ['touchstart','touchend']){
+        host.addEventListener(type,e=>{if(surface(e))e.stopPropagation()},{capture:true,passive:true});
+      }
+      host.addEventListener('dragstart',e=>{if(surface(e))e.preventDefault()},true);
+      host.addEventListener('click',e=>{
+        if(skipClick && e.detail){
+          skipClick=false;
+          e.preventDefault();
+          e.stopImmediatePropagation();
+        }
+      },true);
+      host.addEventListener('pointerdown',e=>{
+        skipClick=false;
+        if(!e.isPrimary || e.button!==0 || !surface(e) || window.visualViewport?.scale>1)return;
+        settling?.finish();
+        const count=lengths[reader.dataset.scene];
+        if(!(count>1))return;
+        drag={id:e.pointerId,x:e.clientX,y:e.clientY,count};
+        e.target.setPointerCapture(e.pointerId);
+      },true);
+      function startSlide(d){
+        if(!stage.hidden)closeLoop();
+        const img=zoom?dialog.querySelector('img'):picture;
+        const box=img.getBoundingClientRect();
+        const layer=document.createElement('div');
+        layer.className='screen-slide';
+        layer.style.cssText='position:fixed;overflow:hidden;pointer-events:none;z-index:11;background:var(--night,white);'+
+          'left:'+box.left+'px;top:'+box.top+'px;width:'+box.width+'px;height:'+box.height+'px;border-radius:'+getComputedStyle(img).borderRadius;
+        layer.setAttribute('aria-hidden','true');
+        const track=document.createElement('div');
+        track.style.cssText='display:flex;width:100%;height:100%;will-change:transform';
+        const seq=screens(reader.dataset.scene),index=Number(reader.dataset.step);
+        for(const offset of [-1,0,1]){
+          const slide=new Image();
+          slide.src=offset?seq[(index+offset+d.count)%d.count][0]:img.currentSrc||img.src;
+          slide.style.cssText='flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
+          track.append(slide);
+        }
+        layer.append(track);
+        (zoom?dialog:document.body).append(layer);
+        Object.assign(d,{layer,track,width:box.width,index,scene:reader.dataset.scene});
+      }
+      host.addEventListener('pointermove',e=>{
+        if(!drag||drag.id!==e.pointerId)return;
+        const dx=e.clientX-drag.x,dy=e.clientY-drag.y;
+        if(!drag.track){
+          if(Math.hypot(dx,dy)<6)return;
+          skipClick=true;
+          if(Math.abs(dx)<Math.abs(dy)*1.25){drag=null;return}
+          startSlide(drag);
+        }
+        drag.dx=Math.max(-drag.width,Math.min(drag.width,dx));
+        drag.track.style.transform='translate3d('+(drag.dx-drag.width)+'px,0,0)';
+      },true);
+      function release(e){
+        if(!drag||drag.id!==e.pointerId)return;
+        const d=drag;
+        drag=null;
+        if(!d.track)return;
+        const step=e.type==='pointerup'&&Math.abs(d.dx)>=36?-Math.sign(d.dx):0;
+        const to='translate3d('+(-(1+step)*d.width)+'px,0,0)';
+        const anim=settling=d.track.animate([{transform:d.track.style.transform},{transform:to}],
+          {duration:reduceSwipe.matches?0:210,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
+        anim.onfinish=()=>{
+          if(settling===anim)settling=null;
+          d.layer.remove();
+          if(step && d.scene===reader.dataset.scene && d.index===Number(reader.dataset.step))stepBy(step,zoom);
+        };
+      }
+      for(const type of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(type,release,true);
+    }
+    function advanceScreen(event){
+      if(event.target!==picture || dialog.open || event.shiftKey) return;
+      if(event.type==='keydown' && !['Enter',' '].includes(event.key)) return;
+      event.preventDefault();
+      event.stopImmediatePropagation();
+      figure.querySelector('.bar button:last-of-type')?.click();
+    }
+    figure.addEventListener('click',advanceScreen,true);
+    figure.addEventListener('keydown',advanceScreen,true);
+    const makePoint = (img, host) => {
+      const button = document.createElement('button');
+      button.type = 'button';
+      button.className = 'walk-point';
+      button.style.display = 'none';
+      button.hidden = true;
+      button.innerHTML = arrow;
+      host.append(button);
+      button.onclick = () => {
+        const nextFrame = dialog.open ? dialog.querySelector('.nextZoom') : figure.querySelector('.bar button:last-of-type');
+        nextFrame.click();
+        const expected = img.src;
+        img.addEventListener('load', () => {
+          if (img.src !== expected) return;
+          update();
+          if (button.hidden) return;
+          const target = button;
+          const box = target.getBoundingClientRect();
+          if (box.top < 85 || box.bottom > innerHeight - 15) {
+            target.scrollIntoView({block:'center', inline:'nearest', behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'instant':'smooth'});
+          }
+        }, {once:true});
+      };
+      const update = () => {
+        const step = points[reader.dataset.scene]?.[+reader.dataset.step];
+        const en = document.documentElement.lang === 'en';
+        const last = +reader.dataset.step === lengths[reader.dataset.scene]-1;
+        const fallback = step?.[0] == null;
+        const hint = step?.[en ? 3 : 2];
+        if (img === picture) {
+
+          note.hidden = !hint;
+          const viewportBox = img.closest('.viewport')?.getBoundingClientRect();
+          const area = viewportBox?.height ? viewportBox : img.getBoundingClientRect();
+          figure.style.setProperty('--frame-center', (area.top - figure.getBoundingClientRect().top + area.height/2)+'px');
+          if (note.textContent !== (hint || '')) note.textContent = hint || '';
+        }
+        button.hidden = fallback || last || !img.complete || !img.naturalWidth || !img.clientWidth || !img.clientHeight;
+        if (button.hidden) return;
+        const frame = {width:img.naturalWidth,height:img.naturalHeight};
+        
+        const rect = img.getBoundingClientRect(), box = host.getBoundingClientRect();
+        const scale = Math.min(rect.width/frame.width,rect.height/frame.height);
+        const left = rect.left - box.left + host.scrollLeft - host.clientLeft;
+        const top = rect.top - box.top + host.scrollTop - host.clientTop;
+        const x = left + rect.width/2 + ((step[0]/100-.5)*frame.width*scale);
+        let y = top + rect.height/2 + ((step[1]/100-.5)*frame.height*scale);
+        const viewport = img.closest('.viewport');
+        if (viewport && viewport.clientHeight && viewport.scrollHeight > viewport.clientHeight) {
+          const start = viewport.getBoundingClientRect().top - box.top;
+          const end = start + viewport.clientHeight;
+
+          if ((y<start || y>end) && button.dataset.position!==scene+'-'+reader.dataset.step) {
+            viewport.scrollTop+=y-start-viewport.clientHeight/2;
+            requestAnimationFrame(update);
+          }
+          button.hidden = y < start || y > end;
+        }
+        button.dataset.position=scene+'-'+reader.dataset.step;
+        button.style.left = x+'px';
+        button.style.top = y+'px';
+        button.querySelector('svg').style.rotate = (x>left+rect.width-29?(y>top+rect.height-29?180:90):y>top+rect.height-29?-90:0)+'deg';
+        button.setAttribute('aria-label',en ? 'Next screen' : 'Следующий экран');
+      };
+      const sizes = new ResizeObserver(update);
+      sizes.observe(img);
+      sizes.observe(host);
+      const afterLayout = () => {
+        update();
+        requestAnimationFrame(() => requestAnimationFrame(update));
+      };
+      const observer = new MutationObserver(afterLayout);
+      observer.observe(img,{attributes:true,attributeFilter:['src','style','data-reviewed']});
+      img.addEventListener('load',afterLayout);
+      update.destroy = () => { sizes.disconnect(); observer.disconnect(); img.removeEventListener('load',afterLayout); button.remove(); };
+      return update;
+    };
+
+    const zoomPoint = makePoint(dialog.querySelector('img'),dialog);
+    function refresh(){
+      const en = document.documentElement.lang === 'en';
+      if(scene !== reader.dataset.scene || (!stage.hidden && +reader.dataset.step !== loopStep)){
+        scene = reader.dataset.scene;
+        closeLoop();
+      }
+      updateToggle();
+      const img = figure.querySelector('img');
+      img.setAttribute('aria-label',en ? 'Next screen' : 'Следующий экран');
+      if(picture !== img){
+        mainPoint?.destroy();
+        picture = img;
+        figure.querySelector('figcaption').after(note);
+        figure.append(stage);
+        mainPoint = makePoint(img,figure);
+      }
+      let controls = figure.querySelector('.scenario-controls');
+      if(!controls){
+        controls = document.createElement('div');
+        controls.className='scenario-controls';
+        figure.prepend(controls);
+      }
+      const bar = controls.querySelector('.bar');
+      if(bar) figure.append(bar);
+      if(guide.dataset.project!=='Samolet' && !document.getElementById("system-show") && !controls.contains(toggle)) controls.prepend(toggle);
+      const links = reader.querySelector('.flow-links');
+      if(links && !controls.contains(links)) controls.append(links);
+      if(!controls.querySelector('a')){
+        const source = (guide.dataset.project==='Samolet' ? document.querySelector('#intro')?.shadowRoot : document)?.querySelector('a[href*="figma.com/design"]');
+        if(source){
+          const link = document.createElement('a');
+          link.className='source-flow walk-source figma-link';
+          link.href=source.href;
+          link.target='_blank';
+          link.rel='noopener';
+          controls.append(link);
+        }
+      }
+      const link = controls.querySelector('.walk-source');
+      if(link && ['Samolet','Adaptation'].includes(guide.dataset.project)){
+        catalog ??= JSON.parse(document.getElementById('store-content').textContent);
+        link.href=catalog.examples[scene].figma;
+      }
+      if(link) link.textContent=en?'Designs in Figma':'Макеты в Figma';
+
+      syncDots();
+      mainPoint(); zoomPoint();
+      if(!img.complete) img.decode().then(mainPoint,()=>{});
+    }
+    new MutationObserver(()=>{
+      const point=figure.querySelector('.walk-point');
+      if(point)delete point.dataset.position;
+      refresh();
+    }).observe(reader,{attributes:true,attributeFilter:['data-scene','data-step']});
+    new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
+    new MutationObserver(zoomPoint).observe(dialog,{attributes:true,attributeFilter:['open','class']});
+    figure.addEventListener('scroll',()=>mainPoint(),true);
+    document.addEventListener('toggle',e=>{if(e.target.contains(reader)&&!e.target.open)closeLoop()},true);
+    window.addEventListener('resize',refresh);
+    document.fonts.ready.then(refresh);
+    refresh();
+}
+if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initWalkthrough);
+else initWalkthrough();

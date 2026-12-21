@@ -1,0 +1,314 @@
+@font-face {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/montserrat.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: Montserrat;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/montserrat-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+:root {
+  --portfolio-accent:#002b76;
+  --page-edge:max(7vw, (100vw - 1584px)/2);
+  --portfolio-text-weight: 400;
+  --title-text-gap:calc(2 * var(--heading-copy-gap));
+  --heading-copy-gap: clamp(4px, .375vw, 7px);
+  --copy-action-gap: clamp(26px, 2.5vw, 44px);
+  --portfolio-button-radius: 4px;
+  --cover-gutter: clamp(7px, .67vw, 13px);
+  --cover-navy: #001e59;
+  --cover-nav-height: calc(16px + max(34px, clamp(26.25px, 2.4375vw, 47.5px)));
+  /* The opening artwork begins below the navigation and scales with the cover. */
+  --sky-start: calc(2 * clamp(10px, 1vw, 20px) + var(--cover-nav-height) + 22px - var(--cover-gutter));
+  --sky-depth: max(calc((100vw - 2 * var(--cover-gutter)) * 1074 / 1916), calc(100dvh - var(--cover-gutter) - var(--sky-start)));
+  --sky-height: calc(var(--sky-start) + var(--sky-depth));
+  --sky-tail: clamp(38px, calc(var(--sky-depth) * .09), 105px);
+  /* Sampled from the unobstructed background of the opening portrait. */
+  --sky-gradient: linear-gradient(to bottom,
+    var(--cover-navy),
+    #00256c calc(.10 * var(--sky-depth)),
+    #003085 calc(.20 * var(--sky-depth)),
+    #0643a0 calc(.26 * var(--sky-depth)),
+    #205fc0 calc(.33 * var(--sky-depth)),
+    #5184e0 calc(.41 * var(--sky-depth)),
+    #7ba6f0 calc(.50 * var(--sky-depth)),
+    #96b7f5 calc(.56 * var(--sky-depth)),
+    #a4c0f7 calc(.63 * var(--sky-depth)),
+    #bbd0fa calc(.76 * var(--sky-depth)),
+    #cfddfa calc(.84 * var(--sky-depth)),
+    #e6edfc calc(.91 * var(--sky-depth)),
+    #f6f9ff calc(.97 * var(--sky-depth)),
+    #fcfdff calc(.995 * var(--sky-depth)), white);
+}
+@media (max-width: 1180px) {
+  :root { --cover-nav-height: 60px; }
+}
+@media (max-aspect-ratio: 6/5) {
+  :root {
+    --sky-depth: calc((100dvh - 2 * var(--cover-gutter)) * .74);
+    --sky-start: calc(100dvh - var(--cover-gutter) - var(--sky-depth));
+  }
+}
+@media (max-width: 600px) {
+  :root { --sky-tail: clamp(32px, calc(var(--sky-depth) * .065), 64px); }
+}
+
+.portfolio-sky { position: relative; isolation: isolate; }
+.portfolio-sky::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 auto;
+  z-index: -1;
+  pointer-events: none;
+  box-sizing: border-box;
+  height: var(--sky-height);
+  min-height: var(--sky-height);
+  padding-top: var(--sky-start);
+  background: var(--cover-navy) var(--sky-gradient) center / 100% 100% no-repeat content-box border-box;
+}
+
+/* Keep a single ink color throughout a paragraph on the blue-to-light transition. */
+[data-sky-ink^="light"] { -webkit-text-fill-color: white; }
+[data-sky-ink="black"] { -webkit-text-fill-color: #000; }
+@media (forced-colors: active) {
+  [data-sky-ink] { -webkit-text-fill-color: currentColor; text-shadow: none; }
+}
+
+@media(max-width:760px){:root{--page-edge:5vw}}
+
+/* Each window shows a detail from the original Figma documentation. */
+.system-preview{
+  display:block;
+  position:relative;
+  aspect-ratio:8/5;
+  background:#f1f2f3;
+  overflow:hidden;
+}
+.system-preview > span{
+  position:absolute;
+  background-repeat:no-repeat;
+  background-size:var(--scale) auto;
+}
+.system-preview .calendar{
+  inset:0 55% 0 0;
+  --scale:340%;
+  background-image:url(assets/system/8.png);
+  background-position:50% 74%;
+}
+.system-preview .modal{
+  inset:3% 2% 51% 45%;
+  --scale:205%;
+  background-image:url(assets/system/16.png);
+  background-position:50% 83%;
+}
+.system-preview .select{
+  inset:49% 24% 3% 42%;
+  --scale:278%;
+  background-image:url(assets/system/4.png);
+  background-position:50% 72%;
+}
+.system-preview .checks{
+  inset:49% 3% 3% 76%;
+  --scale:625%;
+  background-image:url(assets/system/6.png);
+  background-position:44.5% 89%;clip-path:inset(0 18%);
+}
+
+/* Keep short copy on one line when the column allows it. */
+:where(main, #case, .projects, .about header) :is(p, li, blockquote, figcaption div) {
+  text-wrap: pretty;
+  overflow-wrap: break-word;
+}
+
+.portfolio-sky:is(.about,.intro)::before{
+  padding-top:0;
+  --fade-end:var(--copy-top, 350px);
+  --sky-gradient:linear-gradient(to bottom,
+    var(--cover-navy),
+    #03245f calc(var(--fade-end) * .16),
+    #092d70 calc(var(--fade-end) * .30),
+    #143c89 calc(var(--fade-end) * .43),
+    #224fa4 calc(var(--fade-end) * .56),
+    #3565bf calc(var(--fade-end) * .69),
+    #497bd5 calc(var(--fade-end) * .82),
+    #5e8ee5 calc(var(--fade-end) * .94),
+    #719eef calc(var(--fade-end) * 1.07),
+    #8db2f5 calc(15% + var(--fade-end) * .85),
+    #bbd0fa calc(50% + var(--fade-end) * .5),
+    #e8effe calc(85% + var(--fade-end) * .15),white);
+}
+#case .intro .pitch p:not(.adaptation){color:#000;text-shadow:none}
+
+/* Underline text independently of arrows and divider rules. */
+#case .figma-link{--arrow-space:1.4em}
+#case :is(.contents a,.chapter a,.adaptLink,#related a),.editor a{--underline-y:bottom}
+#case :is(.intro .process-tabs a,.contents a,.chapter a,.adaptLink,#related a,.figma-link,.jump-map),
+.projects .filters button,.editor a,.about main a{
+ text-decoration:none!important;
+ background-image:linear-gradient(currentColor,currentColor)!important;
+ background-repeat:no-repeat!important;
+ background-position:left var(--underline-y,calc(50% + .85em))!important;
+ background-size:var(--line-length,0%) 1px!important;
+ transition:background-size .8s cubic-bezier(.33,0,.2,1),color .18s!important;
+}
+:is(a[aria-current],button[aria-pressed=true]){--line-length:33.333333%}
+:is(a,button):is(:hover,:focus-visible){--line-length:calc(100% - var(--arrow-space,0px))}
+#case #directory .cards a::after,#case #reader .steps button::after{
+ content:"";position:absolute;inset:auto 0 -1px!important;display:block;height:1px;
+ background:currentColor;transform-origin:left;scale:0 1;transition:scale .8s cubic-bezier(.33,0,.2,1);
+}
+#case #directory .cards a:is(.active,[aria-current=true])::after,
+#case #reader .steps button[aria-current=true]::after{scale:.33333333 1}
+#case #directory .cards a:is(:hover,:focus-visible)::after,
+#case #reader .steps button:is(:hover,:focus-visible)::after{scale:1 1}
+@media(prefers-reduced-motion:reduce){
+ :is(#case,.projects,.editor,.about) :is(a,button),
+ #case :is(.cards a,.steps button)::after{transition:none!important}
+}
+
+#case .intro .process-tabs a,.projects .filters button{--underline-y:calc(50% + .85em + 3px)}
+#case #directory .cards a,#case #reader .steps button{padding-bottom:14px}
+
+body.about header h1,body .editor h1,body .projects>h2,
+#case .intro .pitch h1,#case #design .pitch h1.long-title{line-height:1.08}
+
+/* Allow clearance between adjacent Cyrillic glyphs in Montserrat Bold. */
+body :is(h1,h2,h3,h4,h5,h6,summary,.graphic .figtitle){
+  letter-spacing:-.005em!important;
+  font-kerning:none;
+}
+body h1{letter-spacing:-.005em!important}
+body h2,body #case #catalog>h3{letter-spacing:-.005em!important}
+body .projects>h2{letter-spacing:-.005em!important}
+#case #intro .pitch h1.assistant-title{font-size:min(15.8cqi,138px)}
+@media(max-width:1000px){#case #intro .pitch h1.assistant-title{font-size:min(15.8cqi,80px)}}
+@media(min-width:1101px){
+ #case .chapter .lines>div{grid-template-columns:36% minmax(0,1fr)}
+}
+@media(max-width:1100px){
+ #case .chapter .lines>div{grid-template-columns:1fr;gap:var(--case-copy-gap)}
+}
+body .projects a.project h3,body #case #intro .pitch h1:not(.long-title),body #case:not(:has(#design)) #intro h1.long-title{letter-spacing:-.005em!important}
+
+/* Match the reading scale used in the project tabs. */
+:is(body.about,body.process,body.course,.projects){
+  --reading-copy:clamp(14px,1.08vw,15px);
+  --reading-subhead:clamp(16px,1.2vw,17px);
+  --reading-heading:clamp(18px,1.4vw,20px);
+}
+body.about #profile .profile-copy p,
+:is(body.process,body.course) #learning .journal-cover p{
+  font-size:clamp(14px,1.1vw,16px)!important;
+}
+body.about .line h2,
+:is(body.process,body.course) #learning :is(#process-reader,#lesson6,#lesson7) .part h2,
+.projects a.project h3{
+  font-size:var(--reading-heading)!important;
+  line-height:1.3;
+}
+body.about main h3,
+:is(body.process,body.course) #learning :is(#process-reader,#lesson6,#lesson7) :is(h3,summary,.insight){
+  font-size:var(--reading-subhead)!important;
+  line-height:1.4;
+}
+body.about :is(.approach,.job) :is(p,li),
+:is(body.process,body.course) #learning :is(#process-reader,#lesson6,#lesson7) :is(.reading,p,li,blockquote),
+.projects a.project p{
+  font-size:var(--reading-copy)!important;
+  line-height:1.55;
+}
+body.process #case #design #learning .process-tabs a,
+body.course #learning .lesson-switch button{
+  font-size:clamp(16px,1.3vw,19px)!important;
+}
+body.about .job aside span{font-size:var(--reading-copy)}
+body.about .job aside small{font-size:13px}
+body.about .line small{font-size:clamp(11px,1vw,13px)}
+body.about #profile .profile-name{font-size:clamp(15px,1.4vw,20px)}
+body.about #profile .profile-stats{font-size:clamp(12px,1vw,14px)}
+body.about #profile .profile-stats b{font-size:clamp(44px,3.6vw,56px)}
+body.about #profile .profile-copy h1{letter-spacing:-.012em!important}
+body.about #profile .profile-copy h1,
+body.course #learning .journal-cover h1,
+body.course #learning #materials-title,
+.projects #projects-title{
+  line-height:1.08!important;
+}
+
+
+@font-face {
+  font-family: PortfolioContact;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/montserrat.woff2) format("woff2");
+  unicode-range: U+0000-00FF,U+0131,U+0152-0153,U+02BB-02BC,U+02C6,U+02DA,U+02DC,U+0304,U+0308,U+0329,U+2000-206F,U+20AC,U+2122,U+2191,U+2193,U+2212,U+2215,U+FEFF,U+FFFD;
+}
+@font-face {
+  font-family: PortfolioContact;
+  font-weight: 400;
+  font-display: swap;
+  src: url(assets/montserrat-cyrillic.woff2) format("woff2");
+  unicode-range: U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116;
+}
+
+@font-face{font-family:PortfolioContact;font-weight:700;font-display:swap;src:url(assets/menu.ttf)}
+
+/* Keep short headings together and avoid isolated words in body copy. */
+:is(main, #case, #learning, .projects, #profile) :is(h1,h2,h3,h4,summary,.figtitle,summary small) {
+  text-wrap: balance;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+:is(main, #case, #learning, .projects, #profile) :is(p,li,blockquote,figcaption,td,th) {
+  text-wrap: pretty;
+  word-break: normal;
+  overflow-wrap: break-word;
+}
+:is(#case,#learning) summary > span {min-width:0}
+:is(#case,#learning) a {text-wrap:pretty}
+#learning .lesson-table {container-type:inline-size}
+@container (max-width: 555px) {
+  .lesson-table table, .lesson-table tbody, .lesson-table tr, .lesson-table td {
+    display:block;
+    width:100%;
+    min-width:0;
+    box-sizing:border-box;
+  }
+  .lesson-table thead {position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+  .lesson-table tbody tr {border:1px solid #c8d6ed;border-radius:12px;margin-bottom:16px}
+  .lesson-table tbody td {padding:12px 16px;overflow-wrap:anywhere}
+  .lesson-table td:first-child {background:#edf4ff;border-radius:11px 11px 0 0}
+  .lesson-table td:last-child {border-bottom:0}
+  .lesson-table td::before {content:attr(data-column);display:block;font-weight:700;color:#0c408b;margin-bottom:5px;text-wrap:balance}
+}
+#learning .lesson-art .figtitle {font-size:clamp(17px,6.45cqw,24px);line-height:1.16}
+@container (min-width: 573px) {
+  #learning .lesson-art .figtitle {font-size:clamp(24px,4.2cqw,54px)}
+}
+#learning .toc-links a {text-wrap:balance}
+nav:has(>a[href="#catalog"]) {flex-wrap:wrap}
+nav > a[href="#catalog"] {white-space:nowrap}
+
+/* Keep the section spacing above each heading unchanged. */
+body.about main .education .training ul{margin-top:10px}
+body.about main .education .training h4{margin-bottom:4px}
+body.about main .profile-content .job aside h3{margin-bottom:6px}
+@media(max-width:850px){body.about main .profile-content .job aside h3{margin-bottom:3px}}
+body .projects a.project h3:has(+ p){margin-bottom:3px}
+body #learning :is(#lesson6,#lesson7,#process-reader) .reading h3:has(+ :is(p,ul,ol)){margin-bottom:7.5px}
+body #learning :is(#lesson6,#lesson7,#process-reader) .part h2:has(+ p){margin-bottom:13px}
+#case #learning #process-reader .part h3:has(+ p){margin-bottom:6px}
+#case .story-layout article .chapter>h2:has(+ p){margin-bottom:8px}
+#case .story-layout article .chapter .duo h3:has(+ p){margin-bottom:6px}
+#case .chapter :is(h2,h3)+p{margin-top:8px}
+#case .story-layout article .chapter .duo h3+p{margin-top:0}
+#case :is(#reader a,#related a,.adaptLink,.story-return){
+  background-image:none!important;
+  text-decoration:none!important;
+}
+#case :is(#related a,.adaptLink,.story-return):hover{color:#165aff}

@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Контакты</title>
+<script>try{if(localStorage.getItem('portfolio-theme')==='dark')document.documentElement.dataset.theme='dark'}catch{}</script>
+<link rel="stylesheet" href="portfolio.css">
+<link rel="stylesheet" href="sections.css">
+<link rel="stylesheet" href="theme.css">
+<style>
+@view-transition{navigation:auto}
+body{margin:0;background:#043581}
+main.portfolio-sky::before{display:none}
+</style>
+<script defer src="menu.js?v=lys84"></script>
+<script defer src="signature-nav.js?v=badge85"></script>
+</head>
+<body>
+<portfolio-menu></portfolio-menu>
+<main class="portfolio-sky"><portfolio-footer></portfolio-footer></main>
+<script>
+document.addEventListener('DOMContentLoaded',()=>{
+ const root=document.querySelector('portfolio-footer').shadowRoot
+ const panel=root.querySelector('footer')
+ panel.setAttribute('role','presentation')
+ const title=panel.querySelector('h2')
+ title.setAttribute('role','heading')
+ title.setAttribute('aria-level','1')
+ const style=document.createElement('style')
+ style.textContent=`
+ footer{min-height:100vh;min-height:100dvh;display:grid;align-items:center;padding:calc(68px + clamp(18px,5dvh,60px)) var(--page-edge) max(38px,env(safe-area-inset-bottom))}
+ .intro{grid-template-columns:100%;width:100%;max-width:620px;margin:auto;gap:clamp(16px,5dvh,56px)}
+ h2{font-size:clamp(24px,8.4vw,52px)}
+ p{font-size:clamp(14px,3.95vw,18px);margin:clamp(16px,3dvh,28px) 0 0}
+ .row a{padding:clamp(13px,2.1dvh,22px) 0}
+ .row{font-size:clamp(15px,4.1vw,18px)}
+ `
+ root.append(style)
+})
+</script>
+</body></html>

@@ -1,0 +1,71 @@
+html[data-theme=dark] {
+ color-scheme:dark;
+ --night:#081323;--panel:#11233b;--ink:#f1f6ff;--copy:#c4d2e8;--accent:#8cbaff;
+ --twilight:linear-gradient(160deg,#06142c,#0b3270 50%,#102d56 76%,#081323);
+}
+html[data-theme=dark] body,html[data-theme=dark] body.about.portfolio-sky,html[data-theme=dark] body.about main,
+html[data-theme=dark] :is(#case,.projects,.materials-page,.profile-content,.editor,#related,#catalog,#reader,#outcomes){
+ background:var(--night)!important;color:var(--ink)!important;
+}
+html[data-theme=dark] body.about #profile,html[data-theme=dark] .projects.portfolio-sky::before,
+html[data-theme=dark] .course::before,html[data-theme=dark] .process .portfolio-sky::before{
+ background:linear-gradient(#041532,#0a3475 40%,#102d56 68%,var(--night))!important
+}
+html[data-theme=dark] :is(#case,.projects,.about main,.editor,.course-story,.process,.materials-page,.profile-content) :is(h1,h2,h3,h4,h5,h6,summary,strong,b,button,a,small,label,li,td,th,span,p,dt,dd,blockquote,figcaption,em,div):not(:where(#intro *,#profile *,.scene *,.scene,svg *, .graphic *, .illustration *, .layer *, .screen *, .sample *, .lesson-art *, .route *, .badge *, .art *, .visual *)){
+ color:var(--ink)!important;-webkit-text-fill-color:currentColor!important;border-color:#344967!important
+}
+html[data-theme=dark] body :is(#case,.projects,.about main,.editor,.process,.materials-page,.profile-content) :is(p,li,dd,small,figcaption,blockquote):not(:where(#intro *,#profile *,.scene *, .graphic *, .lesson-art *, .sample *)){color:var(--copy)!important}
+html[data-theme=dark] body :is(#case,.projects,.about main,.editor,.process,.materials-page,.profile-content) :is(a:hover,button:hover,[aria-current]:not([aria-current=false]),[aria-selected=true],[aria-pressed=true],.folio,.play-demo,.education h3):not(#intro *,#profile *){color:var(--accent)!important;border-color:var(--accent)!important}
+html[data-theme=dark] [data-sky-ink]{background-image:none!important;-webkit-text-fill-color:currentColor!important}
+html[data-theme=dark] #portfolio-pointer.navy{--ring-ink:#91bcff;filter:drop-shadow(0 0 1px #002653)}
+html[data-theme=dark] #case :is(.stage-map,.toc-toggle,.view-flow),html[data-theme=dark] .lesson-table th{background:var(--panel)!important}
+html[data-theme=dark] .about #work h2::before{background:none}
+html[data-theme=dark] body :is(.gallery-space,.display-plane,.profile-index,.chapters,.journal,.journal summary,.fold-body,#case nav,#case article,#case .source-flow,.toc-toggle,.lesson-table td){background:var(--night)!important}
+html[data-theme=dark] body :is(.insight,.journal nav a,.journal .toc-toggle){background:var(--panel)!important}
+html[data-theme=dark] body .graphic{background:linear-gradient(135deg,#102440,#19375c);color:var(--ink)!important}
+html[data-theme=dark] body .graphic :is(.unit span,.direction,.figtext,.figtitle,.tick,.expand-art,.caption),html[data-theme=dark] body :is(.expand-art,.caption,.figtitle,.figtext){color:var(--copy)!important}
+html[data-theme=dark] body .graphic svg{stroke:var(--accent)}
+html[data-theme=dark] body .projects .project .layer.main-shot:not(:has(> img[src="assets/onboarding/11.png"])){background:transparent!important}
+
+html[data-theme=dark] body #case #reader figure,html[data-theme=dark] body #case #reader .source-flow{background:transparent!important}
+html[data-theme=dark] body #case dialog{background:var(--panel)!important}
+
+html[data-theme=dark] body .journal-cover .course-story{background:none!important}
+html[data-theme=dark] body #case #reader .arrows button svg,html[data-theme=dark] body #case .walk-collapse svg{color:var(--accent)!important}
+html[data-theme=dark] #case #reader :is(.bar,.arrows) button::after{filter:brightness(0) invert(1)}
+html[data-theme=dark]:has(.display-plane){overflow-x:clip}
+html[data-theme=dark]{
+ --top-bg:#132e54ef;--top-ring:#8bbaff;--top-fg:#f2f7ff;
+}
+html[data-theme=dark] body #case .intro.portfolio-sky,
+html[data-theme=dark] body #learning .course-hero{background:var(--twilight)!important}
+html[data-theme=dark] body #profile .profile-links a:first-child,
+html[data-theme=dark] body #learning .actions a:first-child,
+html[data-theme=dark] body #case #design #learning .view-flow{
+ background:#1856b5!important;color:white!important;-webkit-text-fill-color:white!important
+}
+html[data-theme=dark] body #case :is(nav>a,.source-start.figma-link){background-color:transparent!important}
+html[data-theme=dark] body #case details>summary::after,
+html[data-theme=dark] body #case .arrows button::after{filter:brightness(0) invert(1)}
+html[data-theme=dark] body :is(.editor summary,.lesson-table td,.graphic .sequence>*,.graphic .pair>*)::before,
+html[data-theme=dark] body .editor summary::after{color:var(--accent)!important}
+html[data-theme=dark] body .graphic :is(.sample,.wire,.tick i,.unit span){background-color:#19375c!important;color:var(--ink)!important;border-color:var(--accent)!important}
+html[data-theme=dark] body .graphic .tick i::before{border-color:var(--accent)!important}
+html[data-theme=dark] body .scene :is(.ticket,.sheet,.route span){background:#142c50;color:var(--ink);border-color:#5174a8}
+html[data-theme=dark] body .scene .sheet{background:radial-gradient(#466188 .13cqw,transparent .17cqw) 0 0/2.5cqw 2.5cqw,#132b50}
+html[data-theme=dark] body .scene .route span:nth-child(3){background:#1856b5}
+html[data-theme=dark] body .scene :is(.ticket strong,.route i){color:var(--accent)}
+html[data-theme=dark] body .scene .progress{background:#37557e}
+html[data-theme=dark] body:is(.process,.course,.materials-page){--section-sky:var(--twilight)}
+html[data-theme=dark] #learning summary::after{filter:brightness(0) invert(1)}
+html[data-theme=dark] .scroll-cue{color:white;text-shadow:0 1px 5px #031535;filter:drop-shadow(0 1px 3px #031535)}
+html[data-theme=dark] body #case .request-routes a{background:var(--panel)!important}
+html[data-theme=dark] body #case .request-routes a:is(:hover,:focus-visible,[aria-current=true]){background:#204379!important}
+html[data-theme=dark] body .projects a.project h3::after{filter:brightness(0) invert(1)!important}
+
+html[data-theme=dark] .intro-media{background:#04122d}
+html[data-theme=dark] .badge .signature{stroke:#dbeaff;filter:drop-shadow(0 1px 3px #051735)}
+html[data-theme=dark] portfolio-footer{
+ --footer-base:linear-gradient(165deg,#081323,#071120 49%,#040c18);
+ --footer-glow:rgba(65,125,215,.13);
+}

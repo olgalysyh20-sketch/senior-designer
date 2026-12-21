@@ -1,0 +1,75 @@
+#case #design #learning .pitch h1{font-size:min(5.1vw,88px);line-height:1.06;letter-spacing:-.02em}
+#case #design #learning .pitch p{font:400 clamp(16px,1.2vw,19px)/1.55 Montserrat;margin-bottom:12px}
+#case #design #learning .pitch .adaptation{padding:10px 14px;margin:20px 0}
+#case #design #learning .actions{margin-top:28px}
+#case #design #learning .actions>*{font:600 14px Montserrat;margin:0;padding:0;min-height:0}
+#case #design #learning .view-flow{background:white;color:#032866;padding:17px 20px;border-radius:6px;transition:translate .3s}
+#case #design .view-flow:hover{translate:0 -3px}
+#case #design .process-tabs{display:flex;margin-bottom:42px}
+#case #design .process-tabs a{color:#073572;background:none;text-decoration:none;padding:10px 0}
+#case #design .process-tabs a[aria-current]{background:linear-gradient(currentColor,currentColor) left bottom/44px 1px no-repeat}
+#case #learning #process-reader{color:#061a3a}
+#case #learning #process-reader :is(.part,#catalog){scroll-margin-top:110px}
+#case #learning #process-reader .part h2{font:700 clamp(28px,3vw,42px)/1.15 Montserrat;letter-spacing:-.015em}
+#case #learning #process-reader .kicker{color:#3565c5}
+#case #learning #process-reader p{font:400 clamp(16px,1.27vw,18px)/1.62 Montserrat;color:#223858;margin:0 0 18px}
+#case #learning #process-reader .extra>p{margin:16px 22px}
+#case #learning #process-reader .extra{border:1px solid #bbd2f6;border-radius:12px;padding:0;overflow:hidden}
+#case #learning #process-reader summary{padding:18px;font:600 18px/1.4 Montserrat;text-align:left;justify-content:start}
+#case #learning #process-reader .template-row{align-items:center;gap:12px}
+#case #learning #process-reader .templates a{border:0}
+#case #learning #process-reader .template-row details{min-width:0}
+#case #learning .toc-links a{padding:9px 0;font-size:14px}
+#case #learning .chapters{scrollbar-width:thin}
+#case #learning .scene b{color:#062257}
+@media(max-width:900px){
+ #case #design #learning .pitch h1{font-size:min(10.3vw,68px)}
+ #case #learning #process-reader :is(.part,#catalog){scroll-margin-top:152px}
+ #case #design .process-tabs{gap:14px}
+ #case #design .process-tabs a{font-size:13px}
+}
+#case #design #learning :is(#process-reader,.process-tabs){margin-inline:var(--edge)}
+#case #design #learning #catalog{padding:0;border:none}
+#case #learning #metrics .target-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,290px),1fr));gap:26px;width:100%;margin:24px 0}
+#case #learning #metrics .target-grid>*{min-width:0;overflow-wrap:anywhere}
+#case #learning #metrics .target-grid h3{font:600 20px/1.3 Montserrat;margin:12px 0}
+#case #learning .route i{position:static;display:inline;font:500 3cqw Montserrat;width:auto;height:auto;background:none}
+#case #learning .toc-toggle{background:#fff;text-align:left;padding-left:0}
+@media(max-width:900px){#case #learning .toc-toggle{padding:16px;background:#edf4ff}}
+#case #design #learning .process-tabs a{
+ font:600 clamp(21px,1.8vw,30px)/1.3 Montserrat,sans-serif;
+ padding-block:12px;
+}
+#case #design #learning .process-tabs a[aria-current]{background-size:44px 2px}
+@media(max-width:600px){
+ #case #design #learning .process-tabs{gap:6px 12px}
+ #case #design #learning .process-tabs a{font-size:clamp(16px,4vw,21px)}
+}
+@media(min-width:901px){
+ #case #design #learning #process-reader > .journal{margin-top:42px;padding-top:0}
+}
+
+@media (max-width:760px), (pointer:coarse) and (max-height:500px) {
+  #case #design #learning .process-tabs {
+    position:sticky;
+    top:64px;
+    z-index:15;
+    background:var(--night,white);
+    padding-block:6px;
+  }
+}
+@media (max-width:760px), (pointer:coarse) and (max-height:500px) {
+  #case #design #learning #process-reader { isolation:isolate }
+  body.process #case #design #learning .process-tabs[role] a {
+    font-size:clamp(12px,4.05vw,16px)!important;
+  }
+}
+@media (max-width:760px), (pointer:coarse) and (max-height:500px) {
+  #case #design #learning .process-tabs {min-height:57px;box-sizing:border-box}
+  #case #learning #process-reader > .chapters {
+    position:sticky;top:121px;z-index:10;
+    max-height:calc(100dvh - 135px);overflow-y:auto;
+    padding-top:0;background:var(--night,white);
+  }
+  #case #learning #process-reader :is(.part,#catalog){scroll-margin-top:185px}
+}

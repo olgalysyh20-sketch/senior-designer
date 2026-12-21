@@ -1,0 +1,211 @@
+#case #reader figure {position:relative}
+#case button.walk-point {
+ position:absolute;z-index:3;display:grid!important;place-items:center;
+ transform:translate(-50%,-50%);width:44px;height:44px;
+ padding:0;margin:0;border:0;background:transparent;box-shadow:none;
+ border-radius:50%;touch-action:manipulation;cursor:pointer;
+}
+#case button.walk-point[hidden],#case .walk-note[hidden]{display:none!important}
+#case button.walk-point::before {
+ content:"";position:absolute;inset:10px;border:2px solid #165aff;border-radius:50%;
+ background:#337cff30;animation:walk-pulse 1.8s ease-out infinite;
+}
+#case button.walk-point::after {display:none}
+#case .walk-point svg {
+ width:24px;height:28px;position:absolute;top:50%;left:50%;pointer-events:none;
+ filter:drop-shadow(0 1px 2px #001c56aa);transform-origin:0 0;
+ animation:walk-click 1.8s ease-in-out infinite;
+}
+#case .walk-point:focus-visible {outline:3px solid #164aff;outline-offset:1px}
+#case .walk-point:hover svg{animation:none}
+#case #reader .walk-note {font-size:14px;line-height:1.5;color:#164690;margin:14px auto 0;width:var(--frame,100%);max-width:100%}
+@keyframes walk-pulse{0%,20%{transform:scale(.62);opacity:.95}88%,100%{transform:scale(1.35);opacity:0}}
+@keyframes walk-click{0%,32%,100%{transform:scale(1)}15%{transform:scale(.8)}}
+@media(max-width:600px){#case .walk-point svg{width:18px;height:21px}}
+@media(prefers-reduced-motion:reduce){#case button.walk-point::before,#case .walk-point svg{animation:none}}
+#case dialog button.walk-point{right:auto;bottom:auto}
+
+#case .walk-point .walk-action{display:none}
+#case .walk-control .walk-action{
+ display:block;position:absolute;right:5px;top:50%;transform:translateY(-50%);
+ padding:10px 29px 10px 14px;white-space:nowrap;line-height:1.35;
+ border-radius:20px;background:#082d75;color:white;font:600 13px/1.35 Montserrat,sans-serif;
+ box-shadow:0 2px 12px #06265633,0 0 0 1px #ffffffbb
+}
+#case button.walk-control::before{z-index:1;border-color:#76baff}
+#case button.walk-control svg{z-index:2}
+#case button.walk-control:hover .walk-action{background:#124db2}
+#case #directory #reader figure figcaption{order:-3;padding:0;margin:0 0 12px;min-height:0}
+#case #directory #reader figure .walk-note{order:-2;margin:0 0 14px;width:min(100%,820px)}
+#case #directory #reader figure .scenario-controls{order:-1}
+#case #directory #reader figure #walk-loop{order:-1}
+#case #directory #reader .spread>.copycase{margin-bottom:32px}
+#case #directory #reader .spread{display:block}
+#case #directory #reader figure{display:flex;flex-direction:column}
+#case #directory #reader .scenario-controls{justify-content:flex-start!important;align-items:center;gap:4px clamp(12px,1.6vw,24px);flex-wrap:wrap}
+#case #directory #reader .scenario-controls .bar{order:2;margin:0 0 0 auto;width:auto}
+#case #directory #reader .scenario-controls :is(.flow-links,.source-flow){margin:0;order:1;width:auto}
+#case #directory #reader .walk-source{font:700 14px/1.4 Montserrat,sans-serif;color:#082d75}
+@media(max-width:520px){
+#case #directory #reader .scenario-controls a{font-size:11px}
+#case #directory #reader .scenario-controls .bar{gap:5px}
+#case #directory #reader .scenario-controls .position{font-size:11px;min-width:0}
+}
+#case dialog.paths .walk-point{display:none!important}
+#case #directory #reader button.walk-toggle svg{flex:0 0 20px;width:20px;height:20px;margin:0;padding:0}
+#case #directory #reader button.walk-toggle span{flex:none;width:auto;margin:0;padding:0;white-space:nowrap}
+#case #directory #reader button.walk-toggle{display:flex;align-items:center;justify-content:flex-start;gap:6px;width:max-content;max-width:100%;text-align:left;white-space:nowrap;padding:0;margin:0 0 24px;min-height:40px;color:#082d75;background:none;border:0;cursor:pointer;font:600 14px/1.4 Montserrat,sans-serif}
+#case #reader .walk-toggle:hover{color:#165aff}
+#case #reader .walk-toggle::after,#case #reader .walk-toggle::before{display:none}
+#case #walk-loop{aspect-ratio:8/5;width:100%;margin-bottom:30px;border-radius:12px;overflow:hidden;background:#eff4fc;position:relative}
+#case #walk-loop:not([hidden]){display:flex;justify-content:center}
+#walk-loop>div{position:relative;flex:none;margin-block:auto}
+#case #reader #walk-loop img{display:block;width:100%;height:100%;max-height:none;object-fit:contain;cursor:default;border:0;margin:0}
+#case .walk-demo{position:absolute;width:0;height:0}
+#case .walk-demo svg{position:absolute;left:0;top:0;transform-origin:0 0;filter:drop-shadow(0 1px 2px #001c5666)}
+#case .walk-demo::before{opacity:0;content:'';position:absolute;inset:-14px;border:2px solid #165aff;border-radius:50%;animation:walk-pulse 1.8s ease-out infinite}
+#case .walk-point:not(.walk-control):is(:hover,:focus-visible){z-index:6}
+@media(max-width:600px){#case .walk-demo svg{width:18px;height:21px}}
+@media(prefers-reduced-motion:reduce){#case .walk-demo::before{animation:none;opacity:1}}
+
+#case :is(.walk-demo,.walk-point) svg{overflow:visible;pointer-events:none}
+#case #walk-loop .walk-advance{position:absolute;right:13px;bottom:14px;padding:9px 33px 9px 14px;border-radius:20px;background:#082d75;color:white;font:600 13px/18px Montserrat,sans-serif}
+#case #walk-loop .walk-demo{z-index:2}
+#case #walk-loop .walk-demo svg{max-width:none;max-height:none;width:24px;height:28px}
+@media(max-width:600px){#case #walk-loop .walk-demo svg{width:18px;height:21px}}
+
+#case #directory #reader figure figcaption{display:block;width:100%}
+#case #directory #reader figure figcaption>b{margin:0;padding:0;display:block}
+#case #directory #reader figure figcaption>div:not(.bar){margin:12px 0 0}
+#case #directory #reader figure .scenario-controls{align-items:center;width:100%;margin:0 0 18px}
+#case #directory #reader figure .scenario-controls button.walk-toggle{order:-2;margin:0}
+#case #directory #reader figure .scenario-controls > :is(a,.flow-links){margin:0;padding:0;min-height:40px;display:flex;align-items:center}
+#case #directory #reader figure .scenario-controls:has(.source-flow:not(.walk-source)) .walk-source{display:none}
+@media(max-width:600px){
+ #case #directory #reader figure .scenario-controls button.walk-toggle{font-size:12px}
+ #case #directory #reader figure .scenario-controls .bar button{width:32px;height:32px;min-width:32px}
+}
+@media(min-width:760px){
+ #case .story-layout article #challenge.cloud-points{display:grid!important;grid-template-columns:repeat(2,minmax(0,1fr))!important;gap:8px clamp(28px,5vw,80px);max-width:none;width:100%}
+ #case .story-layout article #challenge.cloud-points>*{margin:0;padding:0;align-self:start}
+ #case .story-layout article #challenge.cloud-points>:is(h2,h3){font-size:clamp(16px,1.4vw,20px)}
+ #case .story-layout article #challenge.cloud-points>:nth-child(3){grid-area:3/1}
+ #case .story-layout article #challenge.cloud-points>:nth-child(4){grid-area:4/1}
+ #case .story-layout article #challenge.cloud-points>:nth-child(5){grid-area:1/2}
+ #case .story-layout article #challenge.cloud-points>:nth-child(6){grid-area:2/2}
+ #case .story-layout article #challenge.cloud-points>:nth-child(7){grid-area:3/2}
+ #case .story-layout article #challenge.cloud-points>:nth-child(8){grid-area:4/2}
+ #case .story-layout article #challenge.cloud-points>:is(:nth-child(3),:nth-child(7)){margin-top:20px}
+}
+#case #directory #reader figure .scenario-controls .flow-links a{margin:0;padding:0;white-space:nowrap;font-size:14px}
+#case #directory #reader figure img{cursor:pointer}
+@media(max-width:600px){
+ #case #directory #reader figure .scenario-controls .flow-links a{font-size:11px}
+}
+
+#case #directory #reader .spread>figure figcaption{padding-top:0!important}
+#case #directory #reader .spread>.copycase:has(+figure){margin-bottom:clamp(20px,calc(6px + 1.5vw),30px)}
+#case nav:has(>.figma-link:only-child){border-top:0;display:flex;justify-content:flex-start}
+#case nav>.figma-link:only-child{margin-inline:0}
+#case #directory #reader figure .scenario-controls a.figma-link{
+ font:600 var(--figma-size)/1.45 Montserrat,sans-serif;
+ color:#000;-webkit-text-fill-color:currentColor;white-space:nowrap;gap:0;letter-spacing:normal;
+}
+/* The two filter exports include a uniform grey veil over the entire panel. */
+#case img:is([src$="/assistant/5.png"],[src$="/assistant/6.png"]){filter:brightness(.8) contrast(4.35)}
+
+/* Keep the actions between the step title and its description. */
+#case #directory #reader figure:has(.scenario-controls) figcaption{display:contents}
+#case #directory #reader figure figcaption>b{order:-6;width:100%;text-align:left}
+#case #directory #reader figure .scenario-controls{order:-5;justify-content:flex-start;margin:6px 0 8px;row-gap:4px}
+#case #directory #reader figure figcaption>div:not(.bar){order:-4;margin:0 0 14px;width:100%;text-align:left}
+#case #directory #reader figure figcaption>div:empty{display:none}
+
+@media (min-width: 960px) {
+ #case #directory #reader figure:has(.scenario-controls) {
+   display:grid;
+   grid-template-columns:fit-content(45%) minmax(0,1fr);
+   column-gap:22px;
+   align-items:center;
+ }
+ #case #directory #reader figure > :not(.scenario-controls,figcaption),
+ #case #directory #reader figure figcaption>div:not(.bar){grid-column:1/-1}
+ #case #directory #reader figure figcaption>b{grid-area:1/1;width:auto;margin:0 0 10px;overflow-wrap:anywhere}
+ #case #directory #reader figure .scenario-controls{grid-area:1/2;margin:0 0 10px;min-width:0}
+}
+@media (min-width:960px) {
+ #case #directory #reader figure .viewport > *,
+ #case #directory #reader figure .steps > * {grid-column:1/-1}
+}
+
+#case #directory details:has(.cards) > summary,
+#case details#adaptives > summary {
+  font-size:clamp(18px,1.4vw,20px)!important;
+}
+#case #directory #reader figure figcaption > b {
+  font-size:clamp(16px,1.22vw,19px)!important;
+}
+@media (max-width:760px), (pointer:coarse) and (max-height:500px) {
+  #case #directory #reader figure > .bar {display:none!important}
+  #case #directory #reader figure :is(img,.walk-point,#walk-loop){touch-action:pan-y pinch-zoom}
+}
+#case #directory #reader figure .frame-dots {
+    display:flex;order:10;justify-content:center;align-items:center;
+    width:100%;margin:4px 0 0;padding:0;gap:0;flex-wrap:wrap;
+  }
+  #case #directory #reader figure .frame-dots button {
+    display:grid;place-items:center;width:24px;min-width:0;height:36px;
+    padding:0;margin:0;border:0;background:none!important;
+  }
+  .frame-dots button::before{content:"";width:7px;height:7px;border-radius:50%;background:#aabbd4}
+  .frame-dots button[aria-current=true]::before{background:#104da9;transform:scale(1.25)}
+  html[data-theme=dark] .frame-dots button::before{background:#506484}
+  html[data-theme=dark] .frame-dots button[aria-current=true]::before{background:#a4cdff}
+
+#case #directory #reader figure:has(.scenario-controls) .scenario-controls {
+  order:-7;grid-area:auto / 1 / auto / -1;margin:0 0 8px;
+}
+#case #directory #reader figure:has(.scenario-controls) figcaption {
+  display:block;position:relative;order:-6;grid-column:1/-1;
+  width:100%;margin:0;padding:0;
+}
+#case #directory #reader figure:has(.scenario-controls) figcaption>b {
+  width:100%;margin:0 0 10px;padding-inline-start:0;
+}
+
+#case #directory #reader .copycase #solution {
+  font-weight:500!important;
+}
+#case #directory #reader figure figcaption > div:not(.bar),
+#case #directory #reader figure .walk-note {
+  font-weight:400!important;
+}
+#case #directory #reader figure > .copycase {
+  display:block;order:-6;grid-column:1/-1;width:100%;margin:0 0 20px;
+}
+#case #directory #reader figure > .copycase #solution {margin:0}
+#case #directory #reader figure:has(.scenario-controls) figcaption {order:-5}
+
+#case #directory #reader figure > .bar {
+  position:absolute;top:var(--frame-center);left:-48px;right:-48px;transform:translateY(-50%);
+  display:flex;justify-content:space-between;width:auto;margin:0;padding:0;
+  pointer-events:none;z-index:4;
+}
+#case #directory #reader figure > .bar .position,
+#case #directory #reader figure:not(:has(.frame-dots)) > .bar {display:none}
+#case #directory #reader figure > .bar button {
+  pointer-events:auto;width:36px;height:36px;margin:0;background-color:var(--surface,#fff);
+}
+html[data-theme=dark] #case #directory #reader figure > .bar button {background-color:#091423}
+@media (min-width:761px) {
+  #case #directory #reader figure:has(> .bar) {overflow:visible}
+}
+
+#case nav:has(> .prototype-link) {
+ display:flex;flex-wrap:wrap;justify-content:flex-start;align-items:center;gap:8px 24px;
+}
+#case nav:has(> .prototype-link) > a.figma-link {margin-inline:0;padding-inline:0;width:auto}
+#case #catalog > a.prototype-link {
+ display:flex;width:fit-content;margin:0 0 16px;padding:0;
+ max-width:100%;min-width:0;white-space:normal;text-align:left;
+}

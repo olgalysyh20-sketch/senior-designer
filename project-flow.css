@@ -1,0 +1,99 @@
+
+@font-face{font-family:Flow;src:url(assets/montserrat-semibold.ttf);font-weight:600}
+@font-face{font-family:Flow;src:url(assets/menu.ttf);font-weight:700}
+.flow-page :is(h1,h2,h3,a){font-family:Flow,Montserrat,sans-serif}
+.flow-page :is(h1,h2,h3){font-weight:700}
+body{background:#fff;color:#091c3a;margin:0}
+main.flow-page.portfolio-sky::before{content:none;min-height:0;padding:0}
+.flow-page,.flow-page *{box-sizing:border-box}
+main.flow-page,main.flow-page section,main.flow-page article{display:block;width:100%;min-width:0;height:auto;text-align:left}
+.flow-page .diagram{display:block;max-width:100%;overflow:auto}
+.flow-page nav{justify-content:flex-start}
+.flow-page a{display:inline-block}
+.flow-page{max-width:none;margin:auto;padding:calc(var(--menu-height,72px) + 32px) var(--page-edge) 8vw;font-family:Montserrat,sans-serif}
+.flow-page>a{font-size:14px}
+.flow-page a{color:#134998;text-decoration:none;font-weight:600}
+.flow-page a:hover{text-decoration:underline}
+.flow-page h1{font-size:clamp(26px,3.4vw,48px);letter-spacing:-.04em;margin:28px 0}
+.flow-page nav,.flow-page article div{display:flex;flex-wrap:wrap;gap:12px 25px;font-size:clamp(12px,1.1vw,15px)}
+.flow-page nav{position:sticky;top:var(--compact-header-height,64px);background:white;z-index:2;padding:18px 0}
+.flow-page section{scroll-margin-top:calc(var(--menu-height,70px) + 74px);margin-top:42px}
+.flow-page h2{font-size:clamp(21px,2.1vw,30px);margin:0 0 16px}
+.flow-page h3{font-size:clamp(16px,1.4vw,20px);margin:0}
+.flow-page p{max-width:800px;font-size:clamp(14px,1.05vw,16px);line-height:1.55}
+.flow-page img{display:block;width:100%;height:auto;border-radius:16px;margin:20px auto;cursor:zoom-in}
+.flow-page article{padding-bottom:36px;margin-bottom:32px}
+html[data-theme=dark] .flow-page,html[data-theme=dark] .flow-page nav{background:#091423;color:#f5f8ff}
+html[data-theme=dark] .flow-page a{color:#a7cdff}
+@media(max-width:500px){.flow-page nav{column-gap:14px}.flow-page .diagram{display:block;overflow:auto}.flow-page img{width:100%;margin:12px auto}}
+
+.flow-page .branch{display:block;overflow:hidden;border-radius:14px;margin:20px auto;background:#fff;border:1px solid #dfe6f2}
+.flow-page .branch svg{display:block;width:100%;height:auto;cursor:zoom-in}
+.flow-page .branch image{width:7152px;height:2944px}
+.flow-page .flow-lens,.flow-zoom button{font:inherit;font-weight:600;display:inline-flex;align-items:center;gap:6px;color:#134998;background:none;border:0;padding:0;cursor:pointer;min-height:36px}
+.flow-page .flow-lens{font-family:Flow,Montserrat,sans-serif}
+.flow-page article div{align-items:center}
+.flow-zoom{padding:0;border:0;border-radius:16px;background:white;width:94vw;max-width:94vw;max-height:92dvh}
+.flow-zoom::backdrop{background:#031637aa}
+.flow-zoom header{display:flex;padding:5px 12px}
+.flow-zoom button{font:26px Arial;width:44px;height:44px;justify-content:center}
+.flow-zoom button:last-child{margin-left:auto}
+.flow-zoom button:disabled{opacity:.35}
+.flow-zoom div{overflow:auto;max-height:calc(92dvh - 54px);overscroll-behavior:contain;cursor:grab;background:white}
+.flow-zoom div:active{cursor:grabbing}
+.flow-zoom div :is(img,svg){display:block;max-width:none;height:auto}
+html:has(.flow-zoom[open]){overflow:hidden}
+html[data-theme=dark] .flow-zoom{background:#091423}
+html[data-theme=dark] :is(.flow-zoom button,.flow-page .flow-lens){color:#a7cdff}
+
+/* Inline flow boards, including enlarged views. */
+body[data-inline-zoom] {
+  --board-paper:#fafbfd;
+  --board-dot:#c7cfdf;
+  --board-node:#fff;
+  --board-line:#a9bfdf;
+  --board-ink:#081d43;
+  --board-accent:#2159b6;
+}
+html[data-theme=dark] body[data-inline-zoom] {
+  --board-paper:#101e31;
+  --board-dot:#354962;
+  --board-node:#1b324f;
+  --board-line:#506f95;
+  --board-ink:#f4f8ff;
+  --board-accent:#a7cdff;
+}
+body[data-inline-zoom] :is(.flow-page .branch,.flow-zoom div) {
+  background:var(--board-paper);
+  border-color:var(--board-dot);
+}
+body[data-inline-zoom] :is(.branch,.flow-zoom div) svg rect {
+  fill:var(--board-node);
+  stroke:var(--board-line);
+  stroke-width:1.4;
+  filter:drop-shadow(0 3px 4px #0e326511);
+}
+body[data-inline-zoom] :is(.branch,.flow-zoom div) svg text {fill:var(--board-ink)}
+body[data-inline-zoom] :is(.branch,.flow-zoom div) svg rect + text {fill:var(--board-accent)}
+body[data-inline-zoom] :is(.branch,.flow-zoom div) svg path {stroke:var(--board-accent)}
+@media(max-width:600px){
+  body[data-inline-zoom] .flow-page .branch{padding-block:14px}
+}
+
+/* Continuous page grid, outside the diagrams. */
+body:has(> main.flow-page) {
+  --canvas-base:#fff;
+  --canvas-point:#d2ddeb;
+  --canvas-grid:radial-gradient(circle,var(--canvas-point) 1px,transparent 1.2px);
+  background:var(--canvas-grid) center top / 20px 20px var(--canvas-base) !important;
+}
+html[data-theme=dark] body:has(> main.flow-page) {
+  --canvas-base:#091423;
+  --canvas-point:#283b53;
+}
+html body main.flow-page.portfolio-sky {background:transparent}
+html body main.flow-page nav {background:var(--canvas-grid) center top / 20px 20px var(--canvas-base)}
+.flow-page .diagram {background:#fff;border-radius:16px;margin:20px auto}
+.flow-page .diagram img {margin:0 auto}
+
+body:has(> main.flow-page) {--compact-header-height:64px}

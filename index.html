@@ -1,0 +1,384 @@
+<!doctype html>
+<html lang="ru">
+<head><script>try{if(localStorage.getItem("portfolio-theme")==="dark")document.documentElement.dataset.theme="dark"}catch{}</script><link rel="stylesheet" href="theme.css?v=night7">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Olga Lysykh — Product Design Lead</title><script src="privacy-v1.js?v=brand92"></script>
+  <link rel="stylesheet" href="portfolio.css?v=spacing7">
+  <link rel="preload" href="assets/hero-773.png" as="image">
+  <link rel="preload" href="assets/hero-scroll-48.mp4?v=bezel152" as="fetch" crossorigin>
+  <style>
+    html {overflow-anchor:none}
+    body { margin: 0; background: #000; }
+    main {
+      --hero-gutter: var(--cover-gutter);
+      position: relative;
+      isolation: isolate;
+      overflow:visible;
+      width: calc(100vw - var(--hero-gutter) * 2);
+      height: calc(100dvh - var(--hero-gutter) * 2);
+      margin: var(--hero-gutter);
+      border-radius: clamp(18px,1.7vw,34px);
+    }
+    .intro-media{position:absolute;inset:0;overflow:hidden;border-radius:inherit;background:var(--cover-navy)}
+    .intro-media .opening::after {display:none}
+    .opening {position:absolute;inset:0;pointer-events:none}
+    .intro-media > video,.opening img {
+      position:absolute;display:block;left:0;top:11%;width:100%;height:89%;
+      object-fit:cover;object-position:50% 0%;
+    }
+    .intro-media video{pointer-events:none;will-change:transform}
+    .intro-media:not(.decoded) .opening {opacity:1!important;visibility:visible!important}
+    .opening span {display:none}
+    .scroll-cue {
+      position:absolute; left:calc(var(--page-edge) - var(--hero-gutter)); bottom:clamp(22px,4vh,52px);
+      display:flex;align-items:center;gap:12px;color:#102e58;pointer-events:none;
+      font:500 clamp(11px,.84vw,12px)/1.25 Montserrat,sans-serif;
+      letter-spacing:.1em;text-transform:uppercase;
+    }
+    .scroll-cue svg{display:block;width:11px;height:16px}
+    .cue-track{display:none}
+    @media(max-aspect-ratio:6/5),(max-width:760px){
+      .scroll-cue{flex-direction:column;gap:9px;font-size:11px}
+      .scroll-cue span{writing-mode:vertical-rl}
+      .scroll-cue .cue-more{display:none}
+      .cue-track{display:block;width:1px;height:clamp(25px,5vh,48px);background:#102e5840;overflow:hidden}
+      .cue-track::before{content:"";display:block;width:100%;height:100%;background:linear-gradient(transparent,currentColor);transform:translateY(-42%)}
+      .scroll-cue svg{margin-top:-6px}
+    }
+    @media(prefers-reduced-motion:no-preference){
+      .scroll-cue svg{animation:cue-down 2.5s cubic-bezier(.45,0,.25,1) infinite}
+      .cue-track::before{animation:cue-flow 2.5s ease-in-out infinite}
+      @keyframes cue-down{0%,24%,78%,100%{transform:translateY(0)}48%{transform:translateY(5px)}}
+      @keyframes cue-flow{0%{transform:translateY(-100%)}40%{transform:translateY(0)}66%,100%{transform:translateY(100%)}}
+    }
+    .letter-layer {
+      position:fixed;inset:var(--cover-gutter) 0 0;pointer-events:none;z-index:41;overflow:hidden;
+    }
+    .letter-layer .opening {
+      inset-inline:var(--cover-gutter);
+      clip-path:inset(0 61% 60% 0);
+      filter:url(#letter-cutout);
+    }
+    @media(max-aspect-ratio:6/5) {.letter-layer{display:none}}
+    @media(max-aspect-ratio: 6/5) {
+      .intro-media > video,.opening img {top:15%;height:85%;object-position:36% 0%}
+      .opening span {
+        display:block;position:absolute;top:clamp(60px,8vh,92px);left:calc(var(--ribbon-x) + 4vw);right:2%;text-align:center;white-space:nowrap;
+        font:900 min(calc((90vw - var(--ribbon-x)) * .134),10vh)/1 -apple-system,"Helvetica Neue",sans-serif;letter-spacing:-.065em;
+        background:linear-gradient(white,#84adfa);background-clip:text;color:transparent;
+      }
+    }
+    :root {--ribbon-x:max(16.5vw,calc(var(--page-edge) + max(130px,9vw)))}
+    .badge {
+      position:fixed; z-index:40; left:var(--ribbon-x); top:-4px;
+      width:min(20vw,38vh); translate:-50% 0; pointer-events:none;
+    }
+
+    .badge a {
+      display:block; transform-origin:50% 0; position:relative;
+      transition:scale .35s ease;
+      pointer-events:none;
+    }
+    .badge a::before {content:"";display:block;height:var(--extension,12vw)}
+    .badge .pass {display:block;width:100%;overflow:visible}
+    .badge a:focus-visible {filter:brightness(1.2)}
+
+    @keyframes sway {from{rotate:-1.6deg} to{rotate:1.6deg}}
+    @keyframes nudge {30%{transform:rotate(-1.5deg)}65%{transform:rotate(1deg)}}
+    @media(max-aspect-ratio:6/5){:root{--ribbon-x:max(20vw,calc(var(--page-edge) + clamp(106px,21vw,138px)))}.badge{width:min(27vw,26vh)}}
+    @media(prefers-reduced-motion:no-preference) {
+      .pendulum {transform-origin:50% 0;animation:sway 2.6s ease-in-out infinite alternate}
+      .pendulum:has(a:is(:hover,:focus-visible)) {animation-play-state:paused}
+      .badge a:is(:hover,:focus-visible) {animation:nudge 1.7s ease-in-out;scale:1.035}
+
+      .badge a:active {scale:.98}
+    }
+
+    html.open-projects .badge {visibility:hidden}
+    @media (max-width:760px), (pointer:coarse) and (max-height:500px) { .badge {display:none} }
+    .projects {
+      position:absolute; inset:0 calc(-1 * var(--hero-gutter)) auto; visibility:hidden;opacity:0;
+
+      box-sizing:border-box;min-height:100dvh;
+      font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",sans-serif;
+      font-weight:var(--portfolio-text-weight);
+      color:#fff;background:#fff;isolation:isolate;
+    }
+    .filters {
+      display:flex;
+      flex-wrap:wrap;
+      column-gap:clamp(24px, 2.2vw, 42px);
+      margin:1.02vw 0 2.45vw;
+    }
+    .filters button {
+      appearance:none;
+      min-height:44px;
+      padding:0;
+      border:0;
+      background:transparent;
+      color:#e4edff;
+      font:var(--portfolio-menu-font);
+      white-space:nowrap;
+      cursor:pointer;
+      text-decoration:none;
+      text-underline-offset:5px;
+      text-decoration-skip-ink:none;
+      transition:color .18s, text-decoration-color .18s;
+    }
+    .filters button:hover,
+    .filters button[aria-pressed="true"] {color:white}
+    .filters button[aria-pressed="true"] {background:linear-gradient(currentColor,currentColor) left calc(50% + .85em)/50% 1px no-repeat}
+    .cards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));grid-auto-rows:1fr;gap:2.25vw 1.85vw}
+    .project{color:#090909;text-decoration:none;min-width:0;position:relative}
+    .project figure{margin:0;overflow:hidden;border-radius:1.55vw;aspect-ratio:642/364}
+    .project svg{display:block;width:100%;height:100%}
+    .project figure.case-preview{aspect-ratio:1.6;border-radius:clamp(4px,.5vw,9px)}
+    .case-preview img{display:block;width:100%;height:100%;object-fit:cover;object-position:top}
+    .project h3{margin:.92vw 0 .22vw;font-size:clamp(21px,2.1vw,48px);line-height:1.1;letter-spacing:-.012em;font-weight:800}
+    .project p{margin:0;color:#282551;font-size:clamp(15px,1.45vw,32px);line-height:1.25;letter-spacing:-.005em}
+    .project h3,.project p{padding:0 4vw 0 .15vw}
+    a.project h3 {
+      display:flex;
+      align-items:center;
+      justify-content:space-between;
+      gap:12px;
+      padding-inline-end:clamp(4px, .75vw, 16px);
+    }
+    a.project h3::after {
+      content:"";
+      flex:none;
+      width:clamp(20px, 1.9vw, 30px);
+      aspect-ratio:1;
+      background:center / contain no-repeat url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M4 20 20 4M8 4h12v12' fill='none' stroke='%23090909' stroke-width='1.1' stroke-linecap='round' stroke-linejoin='round' vector-effect='non-scaling-stroke'/%3E%3C/svg%3E");
+      transition:transform .2s ease-out;
+    }
+    a.project:is(:hover,:focus-visible) h3::after {transform:translate(2px, -2px)}
+    a.project h3[data-sky-ink^="light"]::after{filter:invert(1)}
+    .project-heading{display:flex;align-items:baseline;justify-content:space-between;gap:12px;padding-right:clamp(4px,.75vw,16px)}
+    .project-heading h3{padding-right:0}
+    .project small{font-size:clamp(13px,1.1vw,22px);color:#545777}
+    .filters button:focus-visible,.project:focus-visible{outline:3px solid #ffbd3c;outline-offset:4px}
+    .gallery-space{pointer-events:none;background:white}
+
+    @media(max-width:760px){
+
+      .filters{column-gap:clamp(9px, 3vw, 22px);margin:8px 0 18px}
+      .cards{grid-template-columns:1fr;gap:26px}
+      .project figure{border-radius:4vw}
+      .project h3{margin:12px 0 4px;font-size:clamp(21px,5vw,28px)}
+      .project p{font-size:clamp(14px,3.65vw,18px)}
+      .project h3,.project p{padding:0 32px 0 0}
+      .project-heading h3{padding-right:0}
+      .project small{font-size:13px}
+    }
+    @media(max-width:350px){
+      .filters{justify-content:space-between;column-gap:4px}
+    }
+    @media(max-width:460px),(min-width:761px) and (max-width:860px){
+      .project p{min-block-size:2lh}
+    }
+    @media(prefers-reduced-motion:reduce){
+      .filters button,a.project h3::after{transition:none}
+      a.project:is(:hover,:focus-visible) h3::after{transform:none}
+    }
+    /* The fixed lettering lives outside main and can outlast video decoding. */
+    html.open-projects :is(.letter-layer,.intro-media),
+    body:has(.display-clip.live) .letter-layer { opacity:0!important }
+    html.open-projects .display-clip { visibility:visible }
+    html.open-projects .display-plane { overflow:visible }
+    html.open-projects .projects::before { inset-inline:0 }
+  @font-face{font-family:FooterText;src:url(assets/footer.ttf);font-weight:400;font-display:swap}
+portfolio-footer{display:block}
+.projects .case-preview{position:relative;overflow:hidden}
+
+
+
+.badge .signature{display:block;width:77%;margin:1vh auto 0;rotate:-9deg;fill:none;stroke:#002b76;stroke-width:3.3;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+@media(max-aspect-ratio:6/5){.badge .signature{width:64%;margin-left:7%}}
+@media(max-aspect-ratio:4/5){.badge .signature{stroke:white;width:84%;margin-left:8%}}
+@keyframes writeName{from{stroke-dashoffset:1}}
+@media(prefers-reduced-motion:no-preference){.signature path{stroke-dasharray:1;animation:writeName 1.65s .55s ease backwards}}
+
+@media (hover:hover) and (prefers-reduced-motion:no-preference){
+ .projects a.project{transition:scale .38s cubic-bezier(.2,.7,.25,1)}
+ .projects a.project:hover{scale:1.025;z-index:2}
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference), (hover:none) and (prefers-reduced-motion:no-preference){
+ .projects .case-preview{isolation:isolate}
+ .projects .case-preview::before{
+   content:"";position:absolute;inset:-7%;z-index:-1;pointer-events:none;border-radius:20%;
+   background:radial-gradient(ellipse at calc(50% + var(--dx,0)*42%) calc(50% + var(--dy,0)*42%),#91ceff80,transparent 82%);
+   filter:blur(clamp(26px,3vw,54px));opacity:0;transition:opacity .45s
+ }
+}
+@media (hover:hover) and (pointer:fine) and (prefers-reduced-motion:no-preference){
+ .projects .case-preview:hover::before{opacity:1}
+}
+@media (hover:none) and (prefers-reduced-motion:no-preference){
+ .projects .case-preview::before{
+   inset-inline:-5%;
+   /* The existing cover parallax reaches zero at the viewport center. */
+   --distance:max(var(--travel,1),calc(-1 * var(--travel,1)));
+   opacity:clamp(0,calc(1.25 - 3.8 * var(--distance)),1);
+   transition:opacity .16s ease-out;
+ }
+}
+</style>
+  <script defer src="vendor/gsap.min.js"></script>
+  <script defer src="vendor/ScrollTrigger.min.js"></script>
+  <script>if(location.hash==='#projects'){history.scrollRestoration='manual';document.documentElement.classList.add('open-projects')}</script>
+  <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=lys84"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=roles95"></script>
+  <script defer src="signature-scroll.js?v=bezel152"></script>
+  <link rel="stylesheet" href="sections.css?v=copy10">
+<link rel="stylesheet" href="gallery.css?v=frames7">
+<link rel="stylesheet" href="cover-motion.css"><script defer src="cover-motion.js"></script><style>
+.display-clip{position:absolute;inset:calc(-1 * var(--hero-gutter));overflow:clip;visibility:hidden;pointer-events:none}
+.display-plane{position:absolute;inset:0;transform-origin:0 0;background:white;overflow:hidden}
+.display-plane .projects{visibility:inherit;opacity:1;inset:0 auto auto 50%;width:100vw;translate:-50% 0}
+.display-plane .projects::before{inset-inline:-100vw}
+.display-clip.live{visibility:visible;pointer-events:auto;overflow:visible}
+.live .display-plane{overflow:visible}
+.live .projects::before{inset-inline:0}
+.display-clip.tracking{visibility:visible}
+</style><style>
+
+@media(max-aspect-ratio:6/5){
+ .intro-media video,.opening img{mask-image:linear-gradient(#000c,#000 3%)}
+}
+</style><style>
+.gallery-head{display:contents}
+@media(max-width:760px){.intro-media .opening span{left:calc(var(--page-edge) - var(--hero-gutter));right:auto;text-align:left}}
+@media(max-width:760px),(pointer:coarse) and (max-height:500px){
+ .projects .gallery-head{display:flow-root;position:sticky;top:calc(64px - var(--pin-end,0px));z-index:8;margin-inline:calc(-1 * var(--page-edge));padding-inline:var(--page-edge);margin-bottom:10px}
+ .gallery-head.pinned::before{content:"";position:absolute;inset:-1px 0 0;background:white;z-index:-1}
+ html[data-theme=dark] .gallery-head.pinned::before{background:var(--night)}
+ html:not([data-theme=dark]) .projects .gallery-head.pinned :is(h2,button){color:black!important;-webkit-text-fill-color:black!important}
+ .projects .gallery-head .filters{margin-bottom:8px}
+ .projects .gallery-head :is(h2,button){color:white!important;-webkit-text-fill-color:white!important}
+}
+</style></head>
+<body>
+  <portfolio-menu></portfolio-menu>
+  <div class="badge"><div class="pendulum"><a href="about.html" aria-label="Обо мне"><svg class="pass" viewBox="-56 -424 964 2096" role="img" aria-label="Olga Lysykh, Product Design Lead, Moscow, UX/UI">
+<defs>
+  <clipPath id="badge-outline">
+    <path clip-rule="evenodd" d="M365 280H484L486 349C522 357 506 427 457 447L451 455L454 466L485 598H705Q742 598 742 636V1611Q742 1649 705 1649H147Q109 1649 109 1611V636Q109 598 147 598H367L381 546L363 547C345 546 346 523 359 520L388 515L401 468L398 454L393 447C348 429 323 362 364 347Z
+    M365 367L367 375H485L487 368Q495 401 459 426L444 423V417Q426 405 407 416V424L393 428Q359 407 365 367Z
+    M391 598Q402 536 427 536Q452 533 466 598Z
+    M235 636H284A14 14 0 0 1 284 664H235A14 14 0 0 1 235 636Z
+    M569 636H616A14 14 0 0 1 616 664H569A14 14 0 0 1 569 636Z
+    M376 637C400 666 450 667 474 636Q490 635 490 651Q490 666 474 666H378C359 666 357 638 376 637Z"/>
+  </clipPath>
+  <image id="badge-art" href="assets/head-of-design.png" width="851" height="1848"/>
+  <pattern id="ribbon-weave" width="119" height="60" patternUnits="userSpaceOnUse" x="365" y="280" viewBox="0 0 119 60">
+    <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden"><use href="#badge-art"/></svg>
+    <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden" transform="translate(0 60) scale(1 -1)"><use href="#badge-art"/></svg>
+  </pattern>
+</defs>
+<path d="M365 -2200H484V282H365Z" fill="url(#ribbon-weave)" pointer-events="none"/>
+<g>
+  <use href="#badge-art" clip-path="url(#badge-outline)" pointer-events="visiblePainted"/>
+  <g pointer-events="none">
+    <path d="M176 1316H681V1378Q681 1394 665 1394H192Q176 1394 176 1378Z" fill="#111"/>
+    <text x="428.5" y="1368" text-anchor="middle" fill="white" style="font:700 39px Arial,sans-serif;letter-spacing:0" textLength="460" lengthAdjust="spacingAndGlyphs">PRODUCT DESIGN LEAD</text> 
+    <svg x="163" y="1410" width="523" height="184" viewBox="163 1404 523 16" preserveAspectRatio="none" overflow="hidden" aria-hidden="true"><use href="#badge-art"/></svg>
+    <g lang="en" fill="#111" style="font:400 33px Arial,sans-serif;letter-spacing:0">
+      <text x="178" y="1464">NAME</text><text x="362" y="1464" font-weight="700">OLGA LYSYKH</text>
+      <text x="178" y="1520">CITY</text><text x="362" y="1520" font-weight="700">MOSCOW</text>
+      <text x="178" y="1576">PROFILE</text><text x="362" y="1576" font-weight="700">UX/UI</text>
+    </g>
+  </g>
+</g>
+</svg></a></div><svg class="signature" viewBox="0 0 310 96" aria-hidden="true"><path pathLength="1" d="M56 26C49 3 6 46 12 68S73 50 71 20C70 4 41 28 40 42S66 54 85 32C113 -7 94 0 83 21S58 87 90 53C112 27 109 40 98 54S107 59 115 42C102 87 76 101 81 82Q84 73 121 54C148 20 123 38 119 51S130 56 137 42Q126 67 157 47 M177 38C221 -2 210 4 192 35Q178 65 159 68C190 52 207 72 222 48Q207 65 213 47L218 40Q195 93 187 86T229 50Q246 31 230 42Q224 47 233 51T222 61Q249 52 268 12Q272 3 254 30L241 60Q270 30 255 54L251 61Q278 44 274 40Q248 58 289 55L303 49"/></svg></div>
+  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
+    <defs>
+      <filter id="letter-cutout" color-interpolation-filters="sRGB" x="0%" y="0%" width="42%" height="40%">
+        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  10 0 0 0 -1.7"/>
+      </filter>
+    </defs>
+  </svg>
+  <div class="letter-layer" aria-hidden="true"><div class="opening"><img src="assets/hero-773.png" fetchpriority="high" alt=""></div></div>
+  <main>
+    <div class="intro-media">
+    <video muted playsinline preload="auto" poster="assets/hero-773.png"
+           data-src="assets/hero-scroll-48.mp4?v=bezel152" disablepictureinpicture></video>
+    <div class="opening"><img src="assets/hero-773.png" fetchpriority="high" alt=""><span>OLGA LYSYKH</span></div>
+    <div class="scroll-cue" lang="en"><span>Scroll<span class="cue-more"> to explore</span></span><i class="cue-track" aria-hidden="true"></i><svg aria-hidden="true" width=".8em" height="1.2em" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v21M2 16.5l6 6 6-6"/></svg></div>
+    </div>
+    <div class="display-clip"><div class="display-plane"><section class="projects portfolio-sky" aria-labelledby="projects-title">
+      <div class="gallery-head"><h2 id="projects-title">Проекты</h2>
+      <div class="filters" role="group" aria-label="Категории проектов">
+        <button type="button" data-filter="all" aria-pressed="true">Все</button>
+        <button type="button" data-filter="product" aria-pressed="false">Продукты</button>
+        <button type="button" data-filter="system" aria-pressed="false">Дизайн-системы</button>
+        
+      </div>
+      </div><div class="cards" aria-live="polite">
+        <a class="project cloud" href="Cloud.html" data-kind="product" data-study="Поиск договора и восстановление версии" aria-labelledby="cloud-title" aria-describedby="cloud-description">
+          <figure class="case-preview" style="view-transition-name:work-Cloud"><span class="layer main-shot"><img src="assets/cloud-adaptives/0.png" width="1440" height="920" alt="Раздел «Все файлы» в Облаке"></span><span class="layer phone" aria-hidden="true"><img src="assets/cloud-adaptives/2.png" alt="" loading="eager"></span></figure>
+          <h3 id="cloud-title">Облако</h3><p id="cloud-description">Руководила редизайном облачного хранилища. После обновления участники исследования справлялись с задачами примерно вдвое быстрее.</p>
+        </a>
+        <a class="project vks" href="VKS.html" data-kind="product" data-study="Проверка микрофона и поиск решений встречи" aria-labelledby="vks-title" aria-describedby="vks-description">
+          <figure class="case-preview" style="view-transition-name:work-VKS"><span class="layer main-shot"><img src="assets/vks/81.svg" width="1280" height="856" alt="Главная ВКС на компьютере"></span><span class="layer phone"><img src="assets/vks/84.svg" alt="Главная ВКС на телефоне"></span></figure>
+          <h3 id="vks-title">ВКС</h3><p id="vks-description">Определяла направление редизайна сервиса видеосвязи. Вместе с дизайнером упростила подключение к встречам и управление звонком.</p>
+        </a>
+        <a class="project store" href="Store.html" data-kind="product" data-study="UX-аудит каталога и поиск приложений" aria-labelledby="store-title" aria-describedby="store-description">
+          <figure class="case-preview" style="view-transition-name:work-Store"><span class="layer main-shot"><img src="assets/store/os-home.png" width="1440" height="910" alt="Категории и подборки в магазине приложений" loading="eager"></span></figure>
+          <h3 id="store-title">Магазин</h3><p id="store-description">Руководила редизайном магазина приложений для браузера и операционной системы. Проверяла, как сотрудники находили и устанавливали программы на обеих платформах.</p>
+        </a>
+        <a class="project system" href="System.html" data-kind="system" data-study="Как дизайнеры выбирают компоненты" aria-labelledby="system-title" aria-describedby="system-description">
+          <figure class="case-preview" style="view-transition-name:work-System"><svg class="kit-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 500" role="img" aria-label="Календарь, выбор города, флажки и курсор Olga">
+<defs>
+<linearGradient id="kit-sky" x2=".6" y2="1"><stop stop-color="#021843"/><stop offset=".46" stop-color="#073d8d"/><stop offset=".86" stop-color="#689cf1"/><stop offset="1" stop-color="#c7deff"/></linearGradient>
+<pattern id="kit-grid" width="19" height="19" patternUnits="userSpaceOnUse"><circle cx="9" cy="9" r="1.1" fill="#ffffff49"/></pattern>
+</defs>
+<rect width="800" height="500" fill="url(#kit-sky)"/><rect width="800" height="500" fill="url(#kit-grid)"/><clipPath id="crop8"><rect width="284.8" height="392.0" rx="16"/></clipPath>
+<g class="kit-layer" style="--depth:-11px"><g transform="translate(79 48) rotate(-5 142.4 196.0)"><g clip-path="url(#crop8)"><image href="assets/system/8.svg" width="1280.0" height="800.0" x="-497.6" y="-292.8"/></g></g></g><clipPath id="crop4"><rect width="355.0" height="244.95" rx="16"/></clipPath>
+<g class="kit-layer" style="--depth:14px"><g transform="translate(382 82) rotate(4 177.5 122.475)"><g clip-path="url(#crop4)"><image href="assets/system/4.svg" width="1420.0" height="887.5" x="-532.5" y="-436.65"/></g></g></g><clipPath id="crop6"><rect width="413.70000000000005" height="58.800000000000004" rx="12"/></clipPath>
+<g class="kit-layer" style="--depth:22px"><g transform="translate(302 358) rotate(0 206.85000000000002 29.400000000000002)"><g clip-path="url(#crop6)"><image href="assets/system/6.svg" width="840.0" height="525.0" x="-159.6" y="-333.90000000000003"/></g></g></g><g class="kit-layer" style="--depth:35px"><g transform="translate(508 210)" class="kit-marker"><g class="kit-float">
+<path d="M0 0 16 48 24 28 45 21Z" fill="#2458e6" stroke="white" stroke-width="3" stroke-linejoin="round"/>
+<rect x="28" y="34" width="112" height="54" rx="14" fill="#2458e6"/><text x="84" y="70" text-anchor="middle" fill="white" style="font:600 28px FooterText, sans-serif">Olga</text>
+</g></g></g></svg></figure>
+          <h3 id="system-title">Дизайн-система MOS 3.5</h3><p id="system-description">Руководила запуском дизайн-системы для нескольких продуктов. За год мы создали более 60 компонентов в Figma и коде.</p>
+        </a>
+        <a class="project system" href="Samolet.html" data-kind="system" aria-labelledby="sam-title" aria-describedby="sam-description"><figure class="case-preview" style="view-transition-name:work-Samolet"><svg class="kit-art" preserveAspectRatio="xMidYMid slice" viewBox="0 0 800 500" role="img" aria-label="Дизайн-система «Самолёт»">
+<rect width="800" height="500" fill="#edf1f6"/>
+<g fill="white">
+<rect x="50" y="46" width="348" height="408" rx="20"/>
+<rect x="420" y="46" width="330" height="218" rx="20"/>
+<rect x="420" y="286" width="330" height="168" rx="20"/></g><image href="assets/samolet/search2.png" x="78" y="86" width="292" height="71"/><image href="assets/samolet/timepicker1.png" x="78" y="218" width="292" height="69"/><image href="assets/samolet/range3.png" x="78" y="349" width="292" height="60"/><image href="assets/samolet/context4.png" x="444" y="72" width="282" height="38"/><image href="assets/samolet/context3.png" x="444" y="134" width="282" height="38"/><image href="assets/samolet/context7.png" x="444" y="191" width="282" height="46"/><image href="assets/samolet/steps2.png" x="444" y="344" width="141" height="51"/><image href="assets/samolet/steps1.png" x="585" y="344" width="141" height="51"/></svg></figure><h3 id="sam-title">Дизайн-система «Самолёт»</h3><p id="sam-description">Как руководитель и ревьюер участвовала в развитии дизайн-системы «Самолёта». В портфолио представила 15 компонентов из библиотеки, в которой их более 50.</p></a>
+        <a class="project ecm" href="ECM.html" data-kind="product" aria-labelledby="ecm-title" aria-describedby="ecm-description">
+          <figure class="case-preview" style="view-transition-name:work-ECM"><span class="layer main-shot"><img src="assets/ecm/q32-3.png" width="1440" height="1000" alt="История согласования документа в S.ECM" loading="eager"></span></figure>
+          <h3 id="ecm-title">S.ECM</h3><p id="ecm-description">Курировала редизайн системы документооборота. На ревью с дизайнером проверяла, как автор и подписант выбирали нужную версию договора.</p>
+        </a>
+        <a class="project limon" href="LimOn.html" data-kind="product" aria-labelledby="limon-title" aria-describedby="limon-description">
+          <figure class="case-preview" style="view-transition-name:work-LimOn"><span class="layer main-shot"><img style="aspect-ratio:1440/892;height:auto;object-fit:cover;object-position:top" src="assets/limon/limits-aligned.svg" width="1440" height="1208" alt="Лимиты проекта и ведомость работ в S.LimOn" loading="eager"></span></figure>
+          <h3 id="limon-title">S.LimOn</h3><p id="limon-description">Руководила редизайном сервиса управления бюджетом строительных проектов. Определяла, где сотрудникам нужно было сверить суммы и остатки до переноса средств.</p>
+        </a>
+        <a class="project adaptation" href="Adaptation.html" data-kind="product" aria-labelledby="adaptation-title" aria-describedby="adaptation-description">
+          <figure class="case-preview" style="view-transition-name:work-Adaptation"><span class="layer main-shot" style="--shot-ratio:1440/919;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/adaptation/188-55817.svg" width="1440" height="919" alt="Адаптация" loading="lazy"></span></figure>
+          <h3 id="adaptation-title">Адаптация</h3><p id="adaptation-description">Руководила созданием сервиса адаптации с нуля. Вместе с командой связала в одном плане задачи сотрудника, руководителя и сотрудника управления персоналом.</p></a>
+        <a class="project onboarding" href="Onboarding.html" data-kind="product" aria-labelledby="onboarding-title" aria-describedby="onboarding-description">
+          <figure class="case-preview" style="view-transition-name:work-Onboarding"><span class="layer main-shot" style="--shot-ratio:1440/864;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/onboarding/11.png" width="1440" height="1420" alt="Проверка кадровых документов" loading="lazy"></span></figure>
+          <h3 id="onboarding-title">Электронное оформление</h3><p id="onboarding-description">Курировала работу дизайнера над сервисом оформления сотрудников. Вместе мы объединили в одном процессе действия кандидата, кадрового администратора и подписанта.</p>
+        </a>
+        <a class="project recruitment" href="Recruitment.html" data-kind="product" aria-labelledby="recruitment-title" aria-describedby="recruitment-description">
+          <figure class="case-preview" style="view-transition-name:work-Recruitment"><span class="layer main-shot" style="--shot-ratio:1440/864"><img src="assets/recruitment/5-8.jpg" width="1440" height="864" alt="Заявки на подбор персонала" loading="lazy"></span></figure>
+          <h3 id="recruitment-title">Подбор персонала</h3><p id="recruitment-description">Руководила редизайном сервиса подбора персонала. Вместе с дизайнером пересмотрела путь руководителя и рекрутера от заявки на подбор до предложения о работе.</p>
+        </a>
+        <a class="project assistant" href="Assistant.html" data-kind="product" data-study="Как администратор разбирает инцидент" aria-labelledby="assistant-title" aria-describedby="assistant-description">
+          <figure class="case-preview" style="view-transition-name:work-Assistant"><span class="layer main-shot"><img src="assets/assistant/2.png" width="1440" height="900" alt="Статистика устройств в Ассистенте" loading="lazy"></span></figure>
+          <h3 id="assistant-title">Ассистент</h3><p id="assistant-description">Руководила редизайном сервиса управления устройствами. На ревью проверяла, как администратор переходил от общей статистики к разбору сбоя.</p>
+        </a>
+        <a class="project landing" href="Landing.html" data-kind="product" data-study="Как посетители выбирают продукт" aria-labelledby="landing-title" aria-describedby="landing-description">
+          <figure class="case-preview" style="view-transition-name:work-Landing"><span class="layer main-shot"><img src="assets/landing/0-public.svg" alt="Главная страница экосистемы" loading="lazy"></span><span class="layer phone" aria-hidden="true"><img src="assets/landing/2-public.svg" alt="" loading="lazy"></span></figure>
+          <h3 id="landing-title">Лендинг об экосистеме</h3><p id="landing-description">Отвечала за дизайн сайта экосистемы. Вместе с владельцами продуктов определяла, как помочь посетителям выбрать программы и оборудование для работы.</p>
+        </a>
+      </div>
+    </section></div></div>
+  </main>
+  <div class="gallery-space" aria-hidden="true"></div>
+  <portfolio-footer id="contact"></portfolio-footer>
+</body>
+</html>
