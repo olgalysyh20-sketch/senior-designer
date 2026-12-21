@@ -13,6 +13,31 @@
  title.id='project-goals'
  title.textContent='Цели и задачи проекта'
  document.querySelector('#system-show, #catalog').before(title,root)
+ const metrics=root.querySelector('#impact .ux-compare')
+ if(metrics){
+  const outcomes=document.querySelector('#outcomes')
+  const value=(row,col)=>{
+   const cell=metrics.tBodies[0].rows[row].cells[col]
+   return parseFloat((cell.querySelector('.metric-en')||cell).textContent)
+  }
+  const facts=[
+   [value(0,2)+'%','задач выполнено успешно после редизайна','of tasks completed successfully after the redesign'],
+   ['−'+Math.round(100*(1-value(1,2)/value(1,1)))+'%','время выполнения задачи','time on task'],
+   ['−'+(value(2,1)-value(2,2)),'доля ошибок, п. п.','error rate, percentage points']
+  ]
+  outcomes.replaceChildren()
+  outcomes.classList.add('research-results')
+  for(const [number,ru,en] of facts){
+   const item=document.createElement('div'),b=document.createElement('b'),label=document.createElement('p')
+   b.textContent=number
+   label.innerHTML='<span class="metric-ru">'+ru+'</span><span class="metric-en">'+en+'</span>'
+   item.append(b,label);outcomes.append(item)
+  }
+  const block=document.createElement('div')
+  block.id='ux-results'
+  block.append(metrics)
+  title.before(block)
+ }
  const names=['Задача','Моя роль','Результаты']
  const bar=document.createElement('div')
  bar.className='story-tabs'

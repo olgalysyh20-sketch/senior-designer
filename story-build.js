@@ -17,18 +17,13 @@
  const make=(tag,cls,txt)=>{const el=document.createElement(tag);el.className=cls;if(txt)el.textContent=txt;return el}
  const stats=make('section','');stats.id='outcomes';stats.setAttribute('aria-label','Проект в цифрах')
  const entries=data&&Object.values(data.examples).filter(example=>!example.supplement)
- const counts=data?[[entries.length,'Сценарии в демонстрации'],[entries.reduce((n,e)=>n+e.steps.length,0),'Шаги во всех сценариях'],[new Set(entries.flatMap(e=>e.steps.map(s=>s.frame))).size,'Уникальные макеты']]:[[16,'Основные сценарии'],[Object.values(JSON.parse(get('#walkthrough').dataset.lengths)).slice(0,16).reduce((a,b)=>a+b,0),'Шаги в основных сценариях']]
- const speed=[2,'быстрее участники исследования справлялись с задачами','≈ 2×']
- if(page==='Recruitment'||page==='VKS'){
-  if(page==='Recruitment'){counts[0][1]='Сценарии подбора персонала';counts.pop()}
-  counts.unshift(speed)
- }
- if(page==='Adaptation') counts.splice(0,3,[3,'Роли в сервисе'],[4,'Схемы пользовательских путей'],[entries.length,'Сценарии в кейсе'])
- if(page==='Onboarding') counts[0][1]='Роли в процессе оформления'
- if(page==='Landing') counts[0]=[9,'Страницы продуктов экосистемы']
- if(page==='Samolet') counts.splice(0,3,[40,'ИТ-продуктов','40+'],[50,'Компонентов в библиотеке','50+'])
- if(page==='System') counts.splice(0,3,[60,'Компонентов в Figma и коде','60+'],[1,'На создание дизайн-системы с нуля','≈ 1'],[10,'Компонентов в портфолио'])
- if(page==='Store') counts[2]=[2,'Платформы — браузер и операционная система']
+ const counts={
+  Adaptation:[[3,'Роли в сервисе'],[4,'Схемы пользовательских путей']],
+  Onboarding:[[entries?.length,'Роли в процессе оформления']],
+  Landing:[[9,'Страницы продуктов экосистемы']],
+  Samolet:[[40,'ИТ-продуктов','40+'],[50,'Компонентов в библиотеке','50+']],
+  System:[[60,'Компонентов в Figma и коде','60+'],[1,'На создание дизайн-системы с нуля','≈ 1'],[10,'Компонентов в портфолио']]
+ }[page]||[]
  for(const [num,label,display] of counts){
   const box=make('div',''),b=make('b','',display||String(num));b.dataset.count=num
   if(page==='System'&&num===1)b.insertAdjacentHTML('beforeend',' <span>год</span>')
