@@ -8,23 +8,40 @@ if(touchFrames){
   video.setAttribute('aria-hidden','true');
   player.replaceWith(video);
 }
-let shots=[], paintTicket=0;
-function paintShot(){
-  const index=Math.round(playhead.progress*(shots.length-1));
-  if(index===requestedFrame)return;
-  requestedFrame=index;
-  const ticket=++paintTicket;
-  const img=new Image();
-  img.onload=()=>{
-    if(ticket!==paintTicket)return;
+let shots=[], painted=-1;
+const buffer=new Map();
+function drawBuffered(){
+  // Show the furthest decoded frame in the scroll direction, even during a fast swipe.
+  const forward=requestedFrame>=painted;
+  for(let i=requestedFrame;i>=0 && (forward?i>painted:i<painted);i+=forward?-1:1){
+    const img=buffer.get(i);
+    if(!img?.naturalWidth || !img.complete)continue;
     if(video.width!==img.naturalWidth){
       video.width=img.naturalWidth;
       video.height=img.naturalHeight;
     }
     video.getContext('2d').drawImage(img,0,0);
+    painted=i;
     media.classList.add('decoded');
-  };
-  img.src=shots[index];
+    break;
+  }
+}
+function paintShot(){
+  const index=Math.max(0,Math.min(shots.length-1,Math.round(playhead.progress*(shots.length-1))));
+  if(index===requestedFrame)return;
+  requestedFrame=index;
+  for(const [i,img] of buffer){
+    if(Math.abs(i-index)>5){img.onload=null;buffer.delete(i)}
+  }
+  for(const offset of [0,1,2,3,4,5,-1,-2]){
+    const i=index+offset;
+    if(!shots[i] || buffer.has(i))continue;
+    const img=new Image();
+    buffer.set(i,img);
+    img.onload=drawBuffered;
+    img.src=shots[i];
+  }
+  drawBuffered();
 }
 // Each mobile bundle contains length-prefixed WebP frames from the original clip.
 async function loadShots(src,signal){
@@ -40,9 +57,16 @@ async function loadShots(src,signal){
     offset+=size;
   }
   shots.forEach(url=>URL.revokeObjectURL(url));
+  buffer.clear();
+  painted=-1;
   shots=urls;
   requestedFrame=-1;
   ready=true;
+  if(sequence.time()>0 && sequence.time()<projectsStart && camera.time()===0){
+    catchUp=0;
+    const progress={value:0};
+    gsap.to(progress,{value:1,duration:.45,onUpdate(){catchUp=progress.value;followScroll()}});
+  }
   followScroll();
   renderFrame();
 }
@@ -209,7 +233,7 @@ const sequence=gsap.timeline({
     start:0,
     end:()=>'+='+window.innerHeight*projectsVisible,
     pin:true,
-    scrub:.42,
+    scrub:touchFrames?true:.42,
     invalidateOnRefresh:true
   }
 })
