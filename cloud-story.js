@@ -73,13 +73,6 @@
   }
   panels[index].append(chapter)
  }
- const bullets=document.createElement('style')
- bullets.textContent=`
- #case .story-layout [role=tabpanel] .chapter p:not(:is(details,figure,blockquote,table,li,.bars,.numbers,.speed) p){
-  display:list-item;list-style:disc outside;margin-inline-start:1.35em;padding-inline-start:.2em
- }
- #case .story-layout [role=tabpanel] .chapter p::marker{color:currentColor;font-size:.95em}`
- document.head.append(bullets)
  function select(index,manual=false){
   panels.forEach((panel,i)=>{
    const button=bar.children[i]
