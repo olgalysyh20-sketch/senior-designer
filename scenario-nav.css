@@ -53,3 +53,12 @@ html[data-theme=dark] #case #directory details .scenario-divider{background:#506
  #case #catalog #directory details[open] .scenario-picker{top:calc(64px + var(--catalog-height,44px) + var(--summary-height,0px));z-index:11}
  #case #catalog #directory details[open]>summary{z-index:12}
 }
+
+@media(min-width:871px){
+ #case #directory details .scenario-grid:has(>.scenario-group){
+  grid-template-columns:repeat(var(--cols),minmax(0,250px));
+  justify-content:start;gap:12px 24px;
+ }
+ #case #directory .scenario-grid a{padding-block:4px!important;min-height:30px}
+ #case #directory .scenario-group small{margin-bottom:3px}
+}
