@@ -26,7 +26,33 @@
   heading.textContent=a.textContent
   links.append(a)
  })
- for(const d of root.querySelectorAll('details')){
+
+ const picker=document.createElement('select')
+ picker.className='chapter-picker'
+ const caption=document.createElement('span')
+ caption.className='chapter-label'
+ caption.id=root.id+'-contents'
+ caption.textContent=toggle.textContent
+ picker.setAttribute('aria-labelledby',caption.id)
+ for(const a of links.children){
+   const option=new Option(a.textContent,a.hash)
+   picker.add(option)
+   new MutationObserver(()=>{if(option.textContent!==a.textContent)option.textContent=a.textContent}).observe(a,{subtree:true,characterData:true,childList:true})
+ }
+ toc.prepend(caption,picker)
+ function syncChapter(){
+   const selected=[...links.children].find(a=>a.hash===location.hash)
+   if(selected)picker.value=selected.hash
+ }
+ syncChapter()
+ addEventListener('hashchange',syncChapter)
+ picker.onchange=()=>{
+   const section=document.getElementById(picker.value.slice(1))
+   if(!section)return
+   history.pushState(null,'',picker.value)
+   section.scrollIntoView({block:'start',behavior:'instant'})
+ }
+  for(const d of root.querySelectorAll('details')){
   d.classList.add('extra')
   if(!motion)continue
   d.querySelector('summary').addEventListener('click',e=>{
@@ -47,6 +73,7 @@
  }
  function paint(){
   const idx=parts.reduce((v,s,i)=>s.getBoundingClientRect().top<innerHeight*.38?i:v,0)
+  if(document.activeElement!==picker)picker.selectedIndex=idx
   Array.from(links.children).forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
   if(motion&&scrollY<innerHeight)scene.style.setProperty('--shiftY',scrollY*.06+'px')
  }

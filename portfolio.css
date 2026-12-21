@@ -395,3 +395,62 @@ html[data-theme=dark] body #case .ds-art img,html[data-theme=dark] body dialog.d
 html[data-theme=dark] body #case #catalog .ds-tile .ds-art{min-height:150px}
 html[data-theme=dark] body #case #catalog .ds-tile .ds-art img{height:auto!important;max-height:180px}
 html[data-theme=dark] body :is(#case #catalog,.ds-popup) .ds-art img[src$="mosbutton0.png"]{height:auto!important;clip-path:inset(0 round 10% / 32%)}
+
+/* Keep project captions together with the preview. */
+body .projects .cards{grid-auto-rows:auto!important;row-gap:clamp(48px,5vw,88px)!important}
+body .projects .cards a.project{align-self:start;row-gap:0!important}
+body .projects .cards a.project figure{margin-bottom:0!important}
+body .projects .cards a.project h3{margin:12px 0 5px!important;padding-top:0!important}
+body .projects .cards a.project p{margin-block:0!important}
+#case #catalog #directory #reader figure.size-comparison:not(.playing) > .viewport{
+ overflow:hidden!important;align-items:flex-start!important
+}
+#case #catalog #directory #reader figure.size-comparison:not(.playing) > .viewport > img{
+ max-width:100%!important;width:calc(100% * var(--layout-scale))!important;
+ max-height:100%!important;height:auto!important;object-fit:contain!important;
+ margin:0 auto!important;object-position:center top!important
+}
+#case #catalog #directory #reader figure .step-description{min-width:0}
+.chapters .chapter-picker,.chapters .chapter-label,body.process #process-reader .toc-toggle{display:none!important}
+body.process #case #learning #process-reader .chapters .toc-links{display:block!important;max-height:none;visibility:visible;opacity:1}
+body.process #case #learning #process-reader .chapter-label{display:block!important}
+.chapters .chapter-label{font:600 13px/1.4 Montserrat,sans-serif;letter-spacing:.06em;text-transform:uppercase;margin-bottom:12px}
+html[data-theme=dark] body :is(#case,#learning,.course-hero) .scene :is(b,small,strong,span,i){color:#f1f6ff!important}
+html[data-theme=dark] body #case .scene .ticket strong{color:#a5cdff!important}
+html[data-theme=dark] body dialog[aria-labelledby="illustration-title"] :is(header,header button,header span),
+html[data-theme=dark] body #case #map :is(header,header button){background:#122842!important;color:#f1f6ff!important}
+html[data-theme=dark] body :is(.lesson-art,.enlarged) :is(p,small,span,li,em,b,strong){background-color:transparent!important;color:#edf4ff!important}
+body .bjs-container{isolation:isolate}
+body .bjs-container .bjs-powered-by{z-index:1!important;background:#fff!important;color:#142744!important}
+body .bjs-powered-by svg{fill:#142744!important}
+@media(max-width:980px),(pointer:coarse) and (max-height:500px){
+ body #case #design #learning #process-reader > .chapters,body #learning .chapters{
+  display:block!important;position:static!important;max-height:none!important;margin:16px 0 28px!important;padding:0!important;width:100%;min-width:0;overflow:visible!important
+ }
+ body.process #case #design #learning #process-reader .chapters .toc-links,body #learning .chapters :is(.toc-toggle,.toc-links){display:none!important}
+ body #learning .chapters :is(.chapter-picker,.chapter-label){display:block!important}
+ body #learning .chapters .chapter-picker{
+  width:100%;max-width:100%;font:500 14px/1.45 Montserrat,sans-serif;padding:12px 10px;min-height:48px;
+  border:1px solid #879bb7;border-radius:10px;background:var(--night,white);color:inherit;text-overflow:ellipsis
+ }
+ html[data-theme=dark] body #learning .chapters .chapter-picker{color-scheme:dark;background:#122842;color:#f1f6ff}
+ body #case #design #learning #process-reader .part{scroll-margin-top:135px!important;padding-inline:0!important;width:100%!important}
+ body #case #design #learning #process-reader .journal{padding-inline:0!important;width:100%!important;margin-inline:0!important}
+ body #learning .part{scroll-margin-top:86px}
+}
+
+html[data-theme=dark] body :is(#learning,dialog[aria-labelledby="illustration-title"]) .graphic .unit span{background:none!important;color:#e5efff!important}
+body dialog[aria-labelledby="illustration-title"] header{gap:16px;align-items:center}
+body dialog[aria-labelledby="illustration-title"] header button{flex:none}
+body dialog[aria-labelledby="illustration-title"] header button:focus:not(:focus-visible){outline:none}
+@media(max-width:760px){
+ body .projects .cards a.project h3{margin-top:9px!important}
+ body .projects .cards a.project :is(.layer,.main-shot,.phone){translate:none!important;transform:none!important}
+}
+
+#case #catalog #directory #reader figure.mobile:not(.playing,.size-comparison) > .viewport > img{
+ width:auto!important;max-height:100%!important;max-width:100%!important;margin:0 auto!important;object-fit:contain!important
+}
+#case #catalog #directory #reader figure.size-comparison.long-layout:not(.playing) > .viewport{overflow-y:auto!important}
+#case #catalog #directory #reader figure.size-comparison.long-layout:not(.playing) > .viewport > img{max-height:none!important}
+dialog:has(iframe[title="Figma"]) > header button{position:static!important;margin:0!important;transform:none!important;color:white!important}

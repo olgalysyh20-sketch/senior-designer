@@ -2,6 +2,7 @@ function initWalkthrough(){
     const reader = document.querySelector('#reader');
     const guide = document.querySelector('#walkthrough');
     const points = JSON.parse(guide.textContent);
+    const targets=JSON.parse(guide.dataset.targets||'{}');
     const lengths = JSON.parse(guide.dataset.lengths);
 
     const figure = reader.querySelector('figure');
@@ -102,7 +103,8 @@ function initWalkthrough(){
           const longPage=aspect<.35;
           const tall=aspect<1.1;
           const ratio=stage.clientWidth/stage.clientHeight || 1.6;
-          const width=longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/ratio);
+          const scale=Number(figure.style.getPropertyValue('--layout-scale'));
+          const width=figure.classList.contains('size-comparison')&&!longPage?Math.min(scale,aspect/ratio):longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/ratio);
           const height=width*ratio/aspect;
           sheet.style.width=width*100+'%';
           sheet.style.height=height*100+'%';
@@ -201,7 +203,8 @@ function initWalkthrough(){
       function startSlide(d){
         if(!stage.hidden)closeLoop();
         const img=zoom?dialog.querySelector('img'):picture;
-        const box=img.getBoundingClientRect();
+        const view=zoom?null:img.closest('.viewport');
+        const box=(view||img).getBoundingClientRect();
         const layer=document.createElement('div');
         layer.className='screen-slide';
         layer.style.cssText='position:fixed;overflow:hidden;pointer-events:none;z-index:11;background:var(--night,white);'+
@@ -214,6 +217,14 @@ function initWalkthrough(){
           const slide=new Image();
           slide.src=offset?seq[Math.max(0,Math.min(d.count-1,index+offset))][0]:img.currentSrc||img.src;
           slide.style.cssText='clip-path:inset(0 round 10px);flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
+          if(view)slide.style.objectPosition='center';
+          if(view && figure.classList.contains('size-comparison')){
+            const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
+            const share=sizes[Math.max(0,Math.min(sizes.length-1,index+offset))]/Math.max(...sizes);
+            slide.style.boxSizing='border-box';
+            slide.style.paddingInline=(1-share)*box.width/2+'px';
+            slide.style.objectPosition='center top';
+          }
           track.append(slide);
         }
         layer.append(track);
@@ -342,7 +353,15 @@ function initWalkthrough(){
     let measured, key;
     function fitCaption(){
       const cap=figure.querySelector('figcaption');
-      const width=cap.offsetWidth;
+      let slot=cap.closest('.step-description');
+      if(!slot){
+        slot=document.createElement('div');
+        slot.className='step-description';
+        slot.style.cssText='display:flow-root;order:-5;grid-column:1/-1;width:100%;flex:none';
+        cap.before(slot);
+        slot.append(cap,note);
+      }
+      const width=slot.getBoundingClientRect().width;
       const next=[scene,width,english(),document.fonts.status].join('/');
       if(!width || (measured===cap && next===key))return;
       let rows;
@@ -355,20 +374,26 @@ function initWalkthrough(){
           return [f.title,s.note??f.note];
         });
       }
-      const probe=cap.cloneNode(true);
-      probe.removeAttribute('aria-live');
+      const probe=slot.cloneNode(true);
+      const hint=probe.querySelector('.walk-note');
+      const caption=probe.querySelector('figcaption');
+      caption.style.removeProperty('min-height');
+      caption.removeAttribute('aria-live');
       probe.setAttribute('aria-hidden','true');
       probe.style.cssText='position:absolute!important;visibility:hidden!important;pointer-events:none;top:0;left:0;min-height:0!important;width:'+width+'px!important';
       figure.append(probe);
-      const local=(s='')=>english()?window.portfolioEnglish?.[s.trim().replace(/\s+/g,' ')]||s:s;
+       const joinWord=/(?<=^|[\s(«“„"'—–])(?:а|и|но|да|или|либо|что|чтобы|как|если|когда|пока|хотя|зато|ведь|тоже|также|будто|словно|чем|поскольку|в|во|к|ко|с|со|о|об|обо|у|на|по|из|от|до|за|без|безо|для|при|про|под|подо|над|надо|перед|передо|после|между|через|из-за|из-под|вместо|около|вокруг|кроме|среди|вне|внутри|ради|помимо|вдоль|мимо|вопреки|благодаря|согласно|насчёт|сквозь|спустя|путём|and|or|but|nor|if|so|yet|as|when|while|than|that|because|though|unless|until|at|by|for|from|in|into|of|on|to|with|without|about|after|before|between|through|over|under|via|across|around|within|against|during|a|an|the) +(?=[^\s,.:;!?—–→↑↗])/giu;
+      const local=(s='')=>(english()?window.portfolioEnglish?.[s.trim().replace(/\s+/g,' ')]||s:s).replace(joinWord,w=>w.trimEnd()+' ');
       let height=0;
-      for(const [title,desc] of rows){
+      for(const [i,[title,desc]] of rows.entries()){
+        hint.textContent=local(points[scene]?.[i]?.[english()?3:2]||'');
+        hint.hidden=!hint.textContent;
         probe.querySelector('b').textContent=local(title);
-        probe.querySelector('div').textContent=local(desc);
-        height=Math.max(height,probe.offsetHeight);
+        caption.querySelector('div').textContent=local(desc);
+        height=Math.max(height,Math.ceil(probe.getBoundingClientRect().height));
       }
       probe.remove();
-      cap.style.setProperty('min-height',height+'px','important');
+      slot.style.setProperty('min-height',height+'px','important');
       measured=cap; key=next;
     }
     function sizeScreens(){
@@ -453,12 +478,38 @@ function initWalkthrough(){
         }
       }
       const link = controls.querySelector('.walk-source');
-      if(link && ['Samolet','Adaptation'].includes(guide.dataset.project)){
+      if(link){
+        const project=guide.dataset.project;
+        const index=Number(reader.dataset.step);
+        const ids=targets[scene];
+        if(ids){
+          const id=ids[index]||ids[0];
+          const prototype=project==='ECM' && ['tree','folder','version','compare','send','retry','sign','revise','reject'].includes(scene);
+          const path=prototype?'proto/pGOQBWSZt1WkBnuozvkpmj':'design/'+guide.dataset.key;
+          link.href='https://www.figma.com/'+path+'/Portfolio?node-id='+id.replace(':','-');
+        }else if(['Store','Assistant','Landing','Adaptation'].includes(project)){
+          catalog ??= JSON.parse(document.getElementById('store-content').textContent);
+          const example=catalog.examples[scene];
+          const frame=example.steps[index].frame;
+          const node=project==='Adaptation'?frame:catalog.frames[frame].node;
+          const url=new URL(example.figma||link.href);
+          url.searchParams.set('node-id',node.replace(':','-'));
+          link.href=url.href;
+        }
+      }
+      if(link && guide.dataset.project==='Samolet'){
         catalog ??= JSON.parse(document.getElementById('store-content').textContent);
         link.href=catalog.examples[scene].figma;
       }
       if(link) link.textContent=en?'Designs in Figma':'Макеты в Figma';
 
+      const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
+      const responsive=sizes.length>1&&sizes.every(n=>n>=320);
+      figure.classList.toggle('size-comparison',responsive);
+      figure.classList.toggle('long-layout',responsive && guide.dataset.project==='Landing');
+      if(responsive){
+        figure.style.setProperty('--layout-scale',Math.min(1,sizes[+reader.dataset.step]/Math.max(...sizes)));
+      }
       fitCaption();
       syncDots();
       mainPoint(); zoomPoint();
@@ -474,7 +525,8 @@ function initWalkthrough(){
     figure.addEventListener('scroll',()=>mainPoint(),true);
     document.addEventListener('toggle',e=>{if(e.target.contains(reader)&&!e.target.open)closeLoop()},true);
     window.addEventListener('resize',refresh);
-    document.fonts.ready.then(refresh);
+    document.fonts.ready.then(()=>{key=null;refresh()});
+    document.fonts.addEventListener('loadingdone',()=>{key=null;fitCaption()});
     refresh();
 }
 if(document.readyState==='loading') document.addEventListener('DOMContentLoaded',initWalkthrough);
