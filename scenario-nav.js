@@ -41,7 +41,7 @@
   const cols=spec?spec.split('|').map(s=>s.split(':')):[['',''+items.length]]
   if(cols.reduce((sum,c)=>sum+Number(c[1]),0)!==items.length)return
   list.classList.add('scenario-grid')
-  list.style.setProperty('--cols',Math.min(3,cols.length===1?items.length:cols.length))
+  list.style.setProperty('--cols',cols.length===4?4:Math.min(3,cols.length===1?items.length:cols.length))
   const pick=button('scenario-select','')
   pick.setAttribute('aria-haspopup','dialog')
   list.before(pick)

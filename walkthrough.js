@@ -510,8 +510,9 @@ function initWalkthrough(){
           preview.className='source-flow guest-prototype';
           preview.href=link.href.replace('/design/','/proto/');
           preview.target='_blank';preview.rel='noopener';
-          preview.textContent=en?'Guest prototype':'Прототип для гостей';
-          if(!guest)link.after(preview);
+          link.textContent=en?'Designs in Figma (sign in)':'Макеты в Figma (нужен вход)';
+          preview.textContent=en?'Figma prototype':'Прототип в Figma';
+          if(!guest)link.before(preview);
         }else guest?.remove();
       }
 
