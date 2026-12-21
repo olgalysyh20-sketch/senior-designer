@@ -73,6 +73,61 @@
   }
   panels[index].append(chapter)
  }
+ function formatProjectCopy(){
+  const data=document.getElementById('project-points')
+  const cover=document.querySelector('#intro')?.shadowRoot
+  if(!data||!cover)return
+  const copy=JSON.parse(data.textContent)
+  const groups=[cover.querySelector('main .copy'),...panels]
+  const css=`
+   ul.case-points{display:grid;grid-template-columns:minmax(0,1fr);gap:8px;list-style:none;padding:0;margin:16px 0;min-width:0}
+   .copy ul.case-points,.duo ul.case-points{margin:0}
+   ul.case-points>li{display:block;list-style:none;margin:0!important;padding:0!important;min-width:0}
+   ul.case-points>li::before{content:none!important}
+   ul.case-points>li>p{position:relative;box-sizing:border-box;padding-inline-start:15px!important;margin:0!important;overflow-wrap:anywhere}
+   ul.case-points>li>p::before{content:"";position:absolute;left:0;top:.76em;top:.5lh;transform:translateY(-50%);width:4px;height:4px;border-radius:50%;background:currentColor}
+  `
+  for(const container of [document.head,cover]){
+   const style=document.createElement('style')
+   style.textContent=css
+   container.append(style)
+  }
+  const lists=new Map()
+  groups.forEach((group,i)=>{
+   const paragraphs=[...group.querySelectorAll('p')].filter(p=>!p.closest('details,figure,li,blockquote,table,.bars,.numbers,.speed'))
+   if(paragraphs.length!==copy[i].length)return
+   paragraphs.forEach((p,j)=>{
+    let list=p.previousElementSibling
+    if(!lists.has(list)){
+     list=document.createElement('ul')
+     list.className='case-points'
+     list.setAttribute('role','list')
+     p.before(list)
+     lists.set(list,[])
+    }
+    lists.get(list).push({source:p,items:copy[i][j]})
+    p.remove()
+   })
+  })
+  function renderPoints(){
+   const lang=document.documentElement.lang==='en'?1:0
+   for(const [list,entries] of lists){
+    const fragment=document.createDocumentFragment()
+    for(const {source,items} of entries)for(const text of items[lang]){
+     const item=document.createElement('li'),p=source.cloneNode(false)
+     p.removeAttribute('id')
+     p.classList.remove('ux-intro')
+     p.textContent=text
+     item.append(p)
+     fragment.append(item)
+    }
+    list.replaceChildren(fragment)
+   }
+  }
+  renderPoints()
+  new MutationObserver(renderPoints).observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
+ }
+ formatProjectCopy()
  function select(index,manual=false){
   panels.forEach((panel,i)=>{
    const button=bar.children[i]

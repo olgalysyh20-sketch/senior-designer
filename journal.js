@@ -136,8 +136,24 @@ const tabs=document.querySelector('.lesson-switch');tabs.id='article-start'
 const pages=['lesson6','lesson7'].map(id=>build(document.getElementById(id)))
 document.body.classList.add('first-lesson')
 hero.querySelector('#materials-title').hidden=true
+const compactArticle=matchMedia('(max-width:980px),(pointer:coarse) and (max-height:500px)')
+const articleHeader=document.querySelector('portfolio-menu')?.shadowRoot?.querySelector('nav')
+function measureArticle(){
+ const header=articleHeader?.offsetHeight||64
+ const top=header+tabs.offsetHeight
+ const contents=pages.find(page=>!page.lesson.hidden)?.lesson.querySelector('.chapters')
+ const style=tabs.parentElement.style
+ style.setProperty('--article-header',header+'px')
+ style.setProperty('--article-toc',top+'px')
+ style.setProperty('--article-offset',top+(contents?.offsetHeight||0)+12+'px')
+}
+const articleResize=new ResizeObserver(measureArticle)
+for(const element of [articleHeader,tabs,...pages.map(p=>p.lesson.querySelector('.chapters'))]){
+ if(element)articleResize.observe(element)
+}
 function show(id){
  chooseLesson(id)
+ measureArticle()
  for(const {lesson,cover,paint} of pages){
   cover.hidden=lesson.hidden
   if(!lesson.hidden){
@@ -156,7 +172,7 @@ function route(){
 choices.forEach(b=>b.onclick=()=>{
  const id=b.getAttribute('aria-controls')
  history.replaceState(null,'','?topic='+id+'#article-start')
- show(id);tabs.scrollIntoView({behavior:'instant'})
+ show(id);(compactArticle.matches?document.getElementById(id):tabs).scrollIntoView({behavior:'instant'})
 })
 route();addEventListener('popstate',route)
 })()
