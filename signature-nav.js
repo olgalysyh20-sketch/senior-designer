@@ -268,7 +268,7 @@
    try{
     loading??=new Promise((resolve,reject)=>{
      const script=document.createElement('script')
-     script.src=/\/(Cloud|VKS|Store|ECM|Recruitment|Onboarding|LimOn)\.html$/.test(location.pathname)?'english.js?v=flow70':location.pathname.endsWith('/Landing.html')?'english.js?v=landing92':location.pathname.endsWith('/Assistant.html')?'english.js?v=access95':location.pathname.endsWith('/Recruitment.html')?'english.js?v=rec65':location.pathname.endsWith('/LimOn.html')?'english.js?v=limon64':location.pathname.endsWith('/ECM.html')?'english.js?v=ecm63':location.pathname.endsWith('/Store.html')?'english.js?v=store61':'english.js?v=ops67'
+     script.src=/\/(Cloud|VKS|Store|ECM|Recruitment|Onboarding|LimOn)\.html$/.test(location.pathname)?'english.js?v=flow70':location.pathname.endsWith('/Landing.html')?'english.js?v=landing92':location.pathname.endsWith('/Assistant.html')?'english.js?v=access95':location.pathname.endsWith('/Recruitment.html')?'english.js?v=rec65':location.pathname.endsWith('/LimOn.html')?'english.js?v=limon64':location.pathname.endsWith('/ECM.html')?'english.js?v=ecm63':location.pathname.endsWith('/Store.html')?'english.js?v=store61':'english.js?v=ops79'
      script.onload=resolve
      script.onerror=reject
      document.head.append(script)
