@@ -1,3 +1,11 @@
+  const portfolioProjects=[
+    ['Cloud','Облако','Cloud'],['VKS','ВКС','Video conferencing'],
+    ['Store','Магазин приложений','App store'],['System','Дизайн-система MOS 3.5','MOS 3.5 design system'],
+    ['Samolet','Дизайн-система «Самолёт»','Samolet design system'],['ECM','S.ECM','S.ECM'],
+    ['LimOn','S.LimOn','S.LimOn'],['Adaptation','Адаптация','Employee onboarding'],
+    ['Onboarding','Электронное оформление','Digital hiring'],['Recruitment','Подбор персонала','Recruitment'],
+    ['Assistant','Ассистент','Assistant'],['Landing','Лендинг об экосистеме','Ecosystem landing page']
+  ]
 document.documentElement.style.setProperty(
   '--portfolio-menu-font',
   '500 clamp(12px, .675vw, 13px)/1.25 -apple-system, BlinkMacSystemFont, "Helvetica Neue", sans-serif'
@@ -148,14 +156,7 @@ if (backParent) {
   const mobileBack=document.createElement('style');
   mobileBack.textContent='@media(max-width:760px),(pointer:coarse) and (max-height:500px){:host{margin-top:'+(currentPage==='about.html'?'-24px':currentPage==='learning.html'?'-12px':'-14px')+'}}';
   root.append(mobileBack);
-  const projects=[
-    ['Cloud','Облако','Cloud'],['VKS','ВКС','Video conferencing'],
-    ['Store','Магазин приложений','App store'],['System','Дизайн-система MOS 3.5','MOS 3.5 design system'],
-    ['Samolet','Дизайн-система «Самолёт»','Samolet design system'],['ECM','S.ECM','S.ECM'],
-    ['LimOn','S.LimOn','S.LimOn'],['Adaptation','Адаптация','Employee onboarding'],
-    ['Onboarding','Электронное оформление','Digital hiring'],['Recruitment','Подбор персонала','Recruitment'],
-    ['Assistant','Ассистент','Assistant'],['Landing','Лендинг об экосистеме','Ecosystem landing page']
-  ]
+  const projects=portfolioProjects
   const index=projects.findIndex(([page])=>page+'.html'===currentPage)
   if(projectCover && index>=0){
     const light=document.createElement('style')

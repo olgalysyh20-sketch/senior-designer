@@ -39,6 +39,54 @@
   a.onpointerleave=a.onblur=()=>{a.style.translate='';locate()}
  })
  new MutationObserver(()=>locate()).observe(links,{attributes:true,subtree:true,attributeFilter:['aria-current']})
+ function projectMenu(){
+  const trigger=items[1],panel=make('div','project-links',group)
+  trigger.after(panel)
+  panel.hidden=true
+  panel.id='project-links'
+  const css=make('style','',root)
+  css.textContent=`
+   nav .project-links:not([hidden]){position:absolute;display:grid;z-index:9;top:calc(50% + 15px);max-height:calc(100dvh - 90px);overflow:auto;overscroll-behavior:contain;background:#fff;color:#0a2145;border-radius:12px;box-shadow:0 8px 32px #051c4326;padding:8px;min-width:245px}
+   :host-context([data-theme=dark]) .project-links:not([hidden]),nav .project-links.night:not([hidden]){background:#122842;color:#edf4ff}
+   nav .menu-links .project-links a{box-sizing:border-box;width:100%;padding:9px 14px;border-radius:6px;font-size:14px}
+   nav .menu-links .project-links a:is(:hover,:focus-visible,[aria-current]){background:#7aabfa30!important}
+  `
+  let timer
+  function close(){clearTimeout(timer);panel.hidden=true;trigger.setAttribute('aria-expanded','false')}
+  function open(){
+   if(small.matches)return
+   clearTimeout(timer)
+   panel.classList.toggle('night',document.documentElement.dataset.theme==='dark')
+   panel.style.left=trigger.offsetLeft-22+'px'
+   panel.hidden=false
+   trigger.setAttribute('aria-expanded','true')
+  }
+  function render(){
+   const en=document.documentElement.lang==='en'
+   panel.replaceChildren()
+   for(const [page,ru,label] of [['index', 'Все проекты','All projects'],...portfolioProjects]){
+    const a=make('a','',panel)
+    a.href=page+'.html'+(page==='index'?'#projects':'')
+    a.textContent=en?label:ru
+    if(page+'.html'===currentPage&&page!=='index')a.setAttribute('aria-current','page')
+    a.onclick=close
+   }
+   close()
+  }
+  render()
+  new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']})
+  trigger.setAttribute('aria-controls',panel.id)
+  trigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()})
+  panel.onpointerenter=()=>clearTimeout(timer)
+  for(const el of [trigger,panel])el.addEventListener('pointerleave',()=>{timer=setTimeout(close,180)})
+  trigger.addEventListener('click',e=>{if(!small.matches&&!e.ctrlKey&&!e.metaKey){e.preventDefault();open()}})
+  trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!small.matches){e.preventDefault();open();panel.firstChild.focus()}})
+  root.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){close();trigger.focus()}})
+  document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(panel)&&!e.composedPath().includes(trigger))close()})
+  root.addEventListener('focusin',e=>{if(e.target!==trigger&&!panel.contains(e.target))close()})
+  window.addEventListener('resize',close)
+ }
+ projectMenu()
  const navObserver=new ResizeObserver(()=>locate())
  navObserver.observe(nav)
  navObserver.observe(group)

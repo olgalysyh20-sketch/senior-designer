@@ -138,11 +138,28 @@ document.body.classList.add('first-lesson')
 hero.querySelector('#materials-title').hidden=true
 const compactArticle=matchMedia('(max-width:980px),(pointer:coarse) and (max-height:500px)')
 const articleHeader=document.querySelector('portfolio-menu')?.shadowRoot?.querySelector('nav')
+const lessonBar=document.createElement('div')
+lessonBar.className='lesson-bar'
+tabs.before(lessonBar)
+lessonBar.append(tabs)
+for(const page of pages){
+ page.contents=page.lesson.querySelector('.chapters')
+ page.anchor=document.createComment('contents')
+ page.contents.before(page.anchor)
+}
+function placeContents(){
+ for(const page of pages){
+  if(compactArticle.matches&&!page.lesson.hidden)lessonBar.append(page.contents)
+  else page.anchor.after(page.contents)
+ }
+ measureArticle()
+}
+compactArticle.addEventListener('change',placeContents)
 function measureArticle(){
  const header=articleHeader?.offsetHeight||64
  const top=header+tabs.offsetHeight
- const contents=pages.find(page=>!page.lesson.hidden)?.lesson.querySelector('.chapters')
- const style=tabs.parentElement.style
+ const contents=pages.find(page=>!page.lesson.hidden)?.contents
+ const style=lessonBar.parentElement.style
  style.setProperty('--article-header',header+'px')
  style.setProperty('--article-toc',top+'px')
  style.setProperty('--article-offset',top+(contents?.offsetHeight||0)+12+'px')
@@ -153,7 +170,7 @@ for(const element of [articleHeader,tabs,...pages.map(p=>p.lesson.querySelector(
 }
 function show(id){
  chooseLesson(id)
- measureArticle()
+ placeContents()
  for(const {lesson,cover,paint} of pages){
   cover.hidden=lesson.hidden
   if(!lesson.hidden){
