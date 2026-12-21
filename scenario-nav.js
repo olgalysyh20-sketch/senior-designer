@@ -45,6 +45,9 @@
   const pick=button('scenario-select','')
   pick.setAttribute('aria-haspopup','dialog')
   list.before(pick)
+  const divider=document.createElement("div")
+  divider.className="scenario-divider"
+  list.after(divider)
   let start=0
   const blocks=cols.map(([label,n],i)=>{
    const section=document.createElement('div')
@@ -75,14 +78,15 @@
    const name=current().textContent;if(pick.textContent!==name)pick.textContent=name})
  })
  function update(){
-  if(reader.closest('details')&&reader.nextElementSibling!==fold)reader.after(fold)
+  const figure=reader.querySelector('figure')
+  if(figure&&fold.parentElement!==figure)figure.append(fold)
   const name=tr('Свернуть  ↑/Collapse  ↑')
   if(fold.textContent!==name)fold.textContent=name
   menus.forEach(render=>render())
  }
  update()
  const observer=new MutationObserver(update)
- observer.observe(reader,{attributes:true,attributeFilter:['data-scene']})
+ observer.observe(reader,{childList:true,subtree:true,attributes:true,attributeFilter:['data-scene']})
  observer.observe(root,{subtree:true,attributes:true,attributeFilter:['open','aria-current']})
  observer.observe(document.documentElement,{attributes:true,attributeFilter:['lang']})
 })()
