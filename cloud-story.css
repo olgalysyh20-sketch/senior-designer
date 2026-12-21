@@ -209,3 +209,17 @@ dialog.story-view button{position:fixed;top:14px;right:16px;background:#062957;c
 #case .story-layout:has(> article) > .story-tabs {
   margin-bottom: clamp(16px, 1.8vw, 24px) !important;
 }
+
+#case #reader #solution::before,
+#case #reader .step-description figcaption > b::before {
+  display: block;
+  margin-bottom: 6px;
+  font-size: 13px;
+  font-weight: 600;
+  line-height: 1.35;
+  color: inherit;
+}
+#case #reader #solution::before { content: "Задача"; }
+#case #reader .step-description figcaption > b::before { content: "Название макета"; }
+html:lang(en) #case #reader #solution::before { content: "Task"; }
+html:lang(en) #case #reader .step-description figcaption > b::before { content: "Layout name"; }
