@@ -485,7 +485,7 @@ function initWalkthrough(){
         if(ids){
           const id=ids[index]||ids[0];
           const prototype=project==='ECM' && (['route','tree','folder','version','compare','send','retry','sign','revise','reject'].includes(scene) || ["603:67695", "630:32178", "630:32095", "515:6753", "516:17250"].includes(id));
-          const path=prototype?'proto/pGOQBWSZt1WkBnuozvkpmj':'design/'+guide.dataset.key;
+          const path=prototype?'design/pGOQBWSZt1WkBnuozvkpmj':'design/'+guide.dataset.key;
           link.href='https://www.figma.com/'+path+'/Portfolio?node-id='+id.replace(':','-');
         }else if(['Store','Assistant','Landing','Adaptation'].includes(project)){
           catalog ??= JSON.parse(document.getElementById('store-content').textContent);
@@ -501,7 +501,19 @@ function initWalkthrough(){
         catalog ??= JSON.parse(document.getElementById('store-content').textContent);
         link.href=catalog.examples[scene].figma;
       }
-      if(link) link.textContent=en?'Designs in Figma':'Макеты в Figma';
+      if(link){
+        const audit=guide.dataset.project==='Store' && scene==='concept' && +reader.dataset.step===0;
+        link.textContent=audit?(en?'UX audit in Figma':'UX-аудит в Figma'):(en?'Designs in Figma':'Макеты в Figma');
+        const guest=controls.querySelector('.guest-prototype');
+        if(link.href.includes('/design/pGOQBWSZt1WkBnuozvkpmj/')){
+          const preview=guest||document.createElement('a');
+          preview.className='source-flow guest-prototype';
+          preview.href=link.href.replace('/design/','/proto/');
+          preview.target='_blank';preview.rel='noopener';
+          preview.textContent=en?'Guest prototype':'Прототип для гостей';
+          if(!guest)link.after(preview);
+        }else guest?.remove();
+      }
 
       const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
       const responsive=sizes.length>1&&sizes.every(n=>n>=320);
