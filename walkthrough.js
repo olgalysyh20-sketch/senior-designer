@@ -127,7 +127,7 @@ function initWalkthrough(){
             sheet.append(pointer);
       stage.append(sheet);
             const [x,y]=point;
-            for(const marker of ["comment-menu","expand-upload","collapse-upload"])pointer.classList.toggle(marker,point[4]===marker);
+            for(const marker of ["comment-menu","expand-upload"])pointer.classList.toggle(marker,point[4]===marker);
             pointer.style.left=x+'%';
             pointer.style.top=y+'%';
             pointer.querySelector('svg').style.rotate=(x>85?(y>80?180:90):y>80?-90:0)+'deg';
@@ -362,7 +362,7 @@ function initWalkthrough(){
         const step = points[reader.dataset.scene]?.[+reader.dataset.step];
         const en = document.documentElement.lang === 'en';
         const last = +reader.dataset.step === lengths[reader.dataset.scene]-1;
-        for(const marker of ["comment-menu","expand-upload","collapse-upload"])button.classList.toggle(marker,step?.[4]===marker);
+        for(const marker of ["comment-menu","expand-upload"])button.classList.toggle(marker,step?.[4]===marker);
         const fallback = step?.[0] == null;
         const hint = step?.[en ? 3 : 2];
         if (img === picture) {
