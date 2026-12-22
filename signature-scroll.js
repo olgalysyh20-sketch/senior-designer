@@ -27,7 +27,7 @@ function drawBuffered(){
   }
 }
 function paintShot(){
-  const index=Math.max(0,Math.min(shots.length-1,Math.round(playhead.progress*(shots.length-1))));
+  const index=Math.max(0,Math.min(shots.length-1,Math.round(playhead.progress*(activeSource?.includes("mobile98-")?60:shots.length-1))));
   if(index===requestedFrame)return;
   requestedFrame=index;
   for(const [i,img] of buffer){
@@ -48,6 +48,36 @@ function paintShot(){
 async function loadShots(src,signal){
   const res=await fetch(src,{signal});
   if(!res.ok)throw Error(res.status);
+  if(src.includes('mobile98-') && res.body?.getReader){
+    const reader=res.body.getReader();
+    const urls=[];
+    let tail=new Uint8Array();
+    while(true){
+      const {value,done}=await reader.read();
+      if(signal.aborted)return;
+      if(done)break;
+      const data=new Uint8Array(tail.length+value.length);
+      data.set(tail);data.set(value,tail.length);
+      const view=new DataView(data.buffer);
+      let offset=0;
+      while(offset+4<=data.length){
+        const size=view.getUint32(offset,true);
+        if(offset+4+size>data.length)break;
+        offset+=4;
+        urls.push(URL.createObjectURL(new Blob([data.subarray(offset,offset+size)],{type:'image/webp'})));
+        offset+=size;
+      }
+      tail=data.slice(offset);
+      if(!urls.length)continue;
+      if(shots!==urls){
+        shots.forEach(url=>URL.revokeObjectURL(url));
+        buffer.clear();painted=requestedFrame=-1;shots=urls;ready=true;
+      }
+      followScroll();renderFrame();
+    }
+    if(tail.length||!urls.length)throw Error('Incomplete frame bundle');
+    return;
+  }
   const bytes=await res.arrayBuffer(), view=new DataView(bytes);
   if(signal.aborted)return;
   const urls=[];
@@ -122,7 +152,7 @@ async function prepare(){
   request=new AbortController();
   const {signal}=request;
   const still=night?'assets/hero-night98.webp':'assets/hero-77398.webp';
-  for(const image of openingImages)image.setAttribute('src',still);
+  if(switching)for(const image of openingImages)image.setAttribute('src',still);
   if(touchFrames){
     try{await loadShots(src,signal)}
     catch(err){
@@ -225,7 +255,7 @@ refreshCamera();
 ScrollTrigger.addEventListener('refresh',refreshCamera);
 
 const projectsVisible = camera.duration();
-const projectsFade = .38;
+const projectsFade = touchFrames ? .10 : .38;
 const projectsStart = projectsVisible - projectsFade;
 const reveal = p => p*p*(3-2*p);
 const sequence=gsap.timeline({
@@ -269,6 +299,10 @@ const laptopDisplay=(()=>{
     }
     const p=(t-projectsStart)/projectsFade;
     clip.style.opacity=phase==='tracking'?String(reveal(p)):'';
+    if(touchFrames){
+      media.style.visibility=phase==='live'?'hidden':'';
+      if(phase==='tracking')clip.style.background=getComputedStyle(document.body).backgroundColor;
+    }
   }
   return {paint};
 })();
@@ -345,6 +379,22 @@ const gallery = document.querySelector('.projects');
 const space = document.querySelector('.gallery-space');
 function reserveGallerySpace() {
   space.style.height = Math.max(0, gallery.offsetHeight - hero.offsetHeight) + 'px';
+}
+if(touchFrames){
+  const syncMobile=()=>{
+    reserveGallerySpace();
+    const trigger=sequence.scrollTrigger;
+    if(trigger.end<=trigger.start)return;
+    const value=Math.min(1,Math.max(0,(scrollY-trigger.start)/(trigger.end-trigger.start)));
+    if(Math.abs(sequence.progress()-value)>.00001)sequence.progress(value);
+    laptopDisplay.paint();
+  };
+  window.addEventListener('pageshow',syncMobile);
+  ScrollTrigger.addEventListener('refresh',()=>requestAnimationFrame(syncMobile));
+  window.addEventListener('scroll',()=>{if(scrollY>=sequence.scrollTrigger.end-1 && sequence.progress()<1)requestAnimationFrame(syncMobile)},{passive:true});
+  window.addEventListener('scrollend',syncMobile);
+  document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(syncMobile)});
+  window.addEventListener('load',syncMobile);
 }
 new ResizeObserver(reserveGallerySpace).observe(gallery);
 reserveGallerySpace();

@@ -251,7 +251,7 @@ function initWalkthrough(){
             }
             if(long)slide.style.maxHeight='none';
             if(compare){
-              const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
+              const sizes=[...figure.querySelectorAll('.steps button')].map(b=>Number(b.textContent.trim().match(/^(?:EN\s+|RU\s+)?(\d{3,4})(?:\s*px)?$/i)?.[1]));
               slide.style.width=(100*sizes[at]/Math.max(...sizes))+'%';
             }
             if(!offset){
@@ -456,6 +456,7 @@ function initWalkthrough(){
       }
       figure.append(...probes);
       const height=Math.ceil(Math.max(0,...probes.map(el=>el.getBoundingClientRect().height)));
+      if(mobile.matches)slot.style.display='flex',slot.style.flexDirection='column',slot.style.justifyContent='flex-end';
       probes.forEach(el=>el.remove());
       slot.style.setProperty('min-height',height+'px','important');
       measured=cap; key=next;
@@ -636,7 +637,7 @@ function initWalkthrough(){
         }else guest?.remove();
       }
 
-      const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
+      const sizes=[...figure.querySelectorAll('.steps button')].map(b=>Number(b.textContent.trim().match(/^(?:EN\s+|RU\s+)?(\d{3,4})(?:\s*px)?$/i)?.[1]));
       const responsive=sizes.length>1&&sizes.every(n=>n>=320);
       figure.classList.toggle('size-comparison',responsive);
       figure.classList.toggle('long-layout',responsive && guide.dataset.project==='Landing');
@@ -653,6 +654,12 @@ function initWalkthrough(){
       const point=figure.querySelector('.walk-point');
       if(point)delete point.dataset.position;
       refresh();
+      if(mobile.matches && dialog.open===false && !figure.classList.contains('playing')){
+        const slot=figure.querySelector('.step-description');
+        const edge=Math.max(...[reader.closest('details')?.querySelector('summary'),reader.closest('details')?.querySelector('.cards'),reader.querySelector('.roles')].filter(el=>el&&el.offsetHeight&&getComputedStyle(el).position==='sticky').map(el=>el.getBoundingClientRect().bottom),64);
+        const top=slot?.getBoundingClientRect().top;
+        if(top<edge && top>0 && edge-top<slot.offsetHeight+80)window.scrollBy({top:top-edge-8,behavior:'instant'});
+      }
     }).observe(reader,{attributes:true,attributeFilter:['data-scene','data-step']});
     new MutationObserver(refresh).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
     new MutationObserver(zoomPoint).observe(dialog,{attributes:true,attributeFilter:['open','class']});
