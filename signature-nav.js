@@ -71,6 +71,12 @@
     if(page+'.html'===currentPage&&page!=='index')a.setAttribute('aria-current','page')
     a.onclick=close
    }
+   const creative=make('a','',panel)
+   creative.href='https://www.behance.net/jewel993e3ea'
+   creative.target='_blank'
+   creative.rel='noopener'
+   creative.textContent=en?'Creative work':'Творческие работы'
+   creative.onclick=close
    close()
   }
   render()
@@ -252,7 +258,9 @@
   const dict=window.portfolioEnglish
   const target=attr?el:el.parentElement
   const gallery=window.galleryEnglish && target?.closest('.ds-library,.ds-popup')
-  let text=(gallery && window.galleryEnglish[source]) || dict[source]
+  let text=target?.id==='creative-title'?'Creative work':
+   target?.id==='creative-description'?'Illustration, graphic design and web design on Behance.':
+   (gallery && window.galleryEnglish[source]) || dict[source]
   // BPMN splits words across tspans. Translate each label as a whole.
   if(!attr && el.parentElement?.localName==='tspan'){
    const parts=[...el.parentElement.parentElement.querySelectorAll('tspan')]

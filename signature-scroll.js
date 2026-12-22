@@ -283,7 +283,7 @@ menuRoot.getElementById('portfolio').onclick = event => {
 function settleProjects(offset = 0) {
   window.scrollTo({top:sequence.scrollTrigger.end + offset,behavior:'instant'});
   ScrollTrigger.update();
-  sequence.scrollTrigger.getTween()?.progress(1);
+  sequence.scrollTrigger.getTween()?.progress?.(1);
   sequence.progress(1);
   laptopDisplay.paint();
 }
@@ -338,7 +338,7 @@ const entries = Array.from(cards.children, card => ({
 }));
 cards.addEventListener('click', event => {
   const card = event.target.closest('a.project');
-  if (!card || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+  if (!card || card.target === "_blank" || event.defaultPrevented || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
   const galleryReturn = {
     url: entries.find(item => item.card === card).url,
     filter: gallery.querySelector('[data-filter][aria-pressed="true"]').dataset.filter,
