@@ -327,8 +327,9 @@ window.addEventListener('scroll', () => {
   }
 }, {passive:true});
 window.addEventListener('hashchange', openLinkedSection);
-window.addEventListener('pageshow', () => {
-  if (location.hash === '#projects') requestAnimationFrame(openLinkedSection);
+// The initial hash is handled below. Only restore again on a cache return.
+window.addEventListener('pageshow', event => {
+  if (event.persisted && location.hash === '#projects') requestAnimationFrame(openLinkedSection);
 });
 let previousEnd = sequence.scrollTrigger.end;
 ScrollTrigger.addEventListener('refresh', () => {
