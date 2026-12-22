@@ -61,6 +61,8 @@
  block.innerHTML='<div class="mini" inert></div><div class="mini-foot"><span></span><button type="button" class="jump-map">Открыть на схеме ↗</button></div>'
  items[0].append(block)
  const mini=block.firstChild
+ const strip=document.createElement('div')
+ strip.style.cssText='max-width:100%;min-width:0;overflow-x:auto'
  const viewer=new BpmnJS({container:mini})
  await viewer.importXML(document.querySelector('#model').textContent.trim())
  const canvas=viewer.get('canvas'),tasks=viewer.get('elementRegistry').filter(e=>!e.labelTarget && ['bpmn:UserTask','bpmn:SendTask','bpmn:SubProcess','bpmn:ExclusiveGateway'].includes(e.type))
@@ -96,6 +98,39 @@
   const task=tasks.find(t=>t.businessObject.name?.startsWith(names[i]))||tasks.sort((a,b)=>dist(a)-dist(b))[0]
   if(current)canvas.removeMarker(current,'active-step')
   current=task;canvas.addMarker(task,'active-step')
+  // Include the complete review loop, both outcomes and the incoming event.
+  if(['Activity_1qyfhxw','Activity_0b8p48l'].includes(task.id)){
+   const nodes=new Set([task]),parts=[]
+   for(const node of nodes){
+    parts.push(node,...node.labels)
+    for(const edge of [...node.incoming,...node.outgoing]){
+     if(edge.type!=='bpmn:SequenceFlow')continue
+     nodes.add(edge.source)
+     nodes.add(edge.target)
+     parts.push(...edge.waypoints,...edge.labels)
+    }
+   }
+   const x0=Math.min(...parts.map(p=>p.x)),y0=Math.min(...parts.map(p=>p.y))
+   const dx=Math.max(...parts.map(p=>p.x+(p.width||0)))-x0
+   const dy=Math.max(...parts.map(p=>p.y+(p.height||0)))-y0
+   if(!strip.contains(mini)){
+    mini.replaceWith(strip)
+    strip.append(mini)
+    strip.scrollLeft=0
+   }
+   const zoom=Math.max(.76,Math.min(1.45,(strip.clientWidth-40)/dx))
+   mini.style.width=Math.ceil(Math.max(strip.clientWidth,dx*zoom+40))+'px'
+   mini.style.minHeight=Math.ceil(dy*zoom+76)+'px'
+   const w=mini.clientWidth/zoom,h=mini.clientHeight/zoom
+   const left=x0+(dx-w)/2,top=y0+(dy-h)/2+16/zoom
+   isolateStep(task,left,top,w,h)
+   canvas.resized()
+   canvas.viewbox({x:left,y:top,width:w,height:h})
+  }else{
+  if(strip.contains(mini)){
+   strip.replaceWith(mini)
+   mini.style.width=''
+  }
   const width=mini.clientWidth,height=mini.clientHeight
   if(!width||!height)return
   const scale=Math.min(1.45,(width-32)/324,Math.max(1,(width-36)/700))
@@ -121,6 +156,7 @@
   // report screen rectangles in WebKit, so use only the selected model bounds.
   canvas.resized()
   canvas.viewbox({x:to,y:top,width:w,height:h})
+  }
   if(!matchMedia('(prefers-reduced-motion:reduce)').matches)
    mini.animate([{opacity:.4},{opacity:1}],{duration:280,easing:'ease-out'})
   const jump=block.querySelector('.jump-map')
@@ -137,7 +173,9 @@
  items.forEach((item,i)=>item.addEventListener('toggle',()=>{if(item.open)show(i);else if(item.contains(block))show(items.findIndex(d=>d.open))}))
  show(items.findIndex(d=>d.open))
  const refresh=()=>requestAnimationFrame(()=>show(items.findIndex(d=>d.open)))
- new ResizeObserver(refresh).observe(mini)
+ const observer=new ResizeObserver(refresh)
+ observer.observe(mini)
+ observer.observe(strip)
  window.addEventListener('pageshow',refresh)
  document.fonts.ready.then(refresh)
 })()
