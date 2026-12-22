@@ -85,9 +85,7 @@ function initWalkthrough(){
       const pointer=document.createElement('div');
       pointer.className='walk-demo';
       pointer.innerHTML=arrow;
-      const image=new Image();
-      image.alt='';
-      sheet.append(image,pointer);
+      sheet.append(pointer);
       stage.append(sheet);
       function play(i){
         if(token!==run)return;
@@ -96,15 +94,25 @@ function initWalkthrough(){
         loopStep=i;
         if (+reader.dataset.step !== i) figure.querySelectorAll('.steps button')[i].click();
         const next=()=>i+1<seq.length?play(i+1):closeLoop();
-        image.onerror=()=>{if(token===run)closeLoop()};
-        image.onload=()=>{
+        // Keep the previous frame at its own size while the next file decodes.
+        const image=new Image();
+        image.alt='';
+        image.style.setProperty('display','none','important');
+        const ready=()=>{
+          if(!image.complete||!image.naturalWidth||!image.hasAttribute('data-reviewed'))return;
+          review.disconnect();
+          image.onload=null;
           if(token!==run)return;
+          for(const old of sheet.querySelectorAll('img'))if(old!==image)old.remove();
+          image.style.removeProperty('display');
           const aspect=image.naturalWidth/image.naturalHeight;
           const longPage=aspect<.35;
           const tall=aspect<1.1;
           const ratio=stage.clientWidth/stage.clientHeight || 1.6;
           const scale=Number(figure.style.getPropertyValue('--layout-scale'));
-          const width=figure.classList.contains('size-comparison')&&!longPage?Math.min(scale,aspect/ratio):longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/ratio);
+          const width=figure.classList.contains('long-layout') ? scale :
+            figure.classList.contains('size-comparison') ? Math.min(scale,aspect/ratio) :
+            longPage ? Math.min(1,Math.max(.54,aspect*2.4)) : tall?Math.min(1,aspect*2.4):Math.min(1,aspect/ratio);
           const height=width*ratio/aspect;
           sheet.style.width=width*100+'%';
           sheet.style.height=height*100+'%';
@@ -117,6 +125,7 @@ function initWalkthrough(){
           if(height>1)sheet.animate([{transform:'translateY(0)'},{transform:'translateY(-'+offset+'%)',offset:longPage ? 0.89 : 0.65},{transform:'translateY(-'+offset+'%)'}],{duration:reduced?0:duration,fill:'forwards',easing:longPage?'linear':'ease-in-out'});
           if(target){
             sheet.append(pointer);
+      stage.append(sheet);
             const [x,y]=point;
             pointer.style.left=x+'%';
             pointer.style.top=y+'%';
@@ -126,7 +135,12 @@ function initWalkthrough(){
           }
           scheduleFrame(next,duration);
         };
+        const review=new MutationObserver(ready);
+        review.observe(image,{attributes:true,attributeFilter:['data-reviewed']});
+        image.onerror=()=>{review.disconnect();if(token===run)closeLoop()};
+        image.onload=ready;
         image.src=seq[i][0];
+        sheet.prepend(image);
       }
       const start=Number(reader.dataset.step)||0;
       play(start===seq.length-1 ? 0 : start);
@@ -214,18 +228,42 @@ function initWalkthrough(){
         track.style.cssText='display:flex;width:100%;height:100%;will-change:transform';
         const seq=screens(reader.dataset.scene),index=Number(reader.dataset.step);
         for(const offset of [-1,0,1]){
+          const at=Math.max(0,Math.min(d.count-1,index+offset));
+          const cell=document.createElement('div');
+          cell.style.cssText='display:flex;flex:0 0 100%;height:100%;overflow:hidden;justify-content:center;align-items:flex-start';
           const slide=new Image();
-          slide.src=offset?seq[Math.max(0,Math.min(d.count-1,index+offset))][0]:img.currentSrc||img.src;
-          slide.style.cssText='clip-path:inset(0 round 10px);flex:none;width:100%;height:100%;object-fit:contain;object-position:center top';
-          if(view)slide.style.objectPosition='center';
-          if(view && figure.classList.contains('size-comparison')){
-            const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
-            const share=sizes[Math.max(0,Math.min(sizes.length-1,index+offset))]/Math.max(...sizes);
-            slide.style.boxSizing='border-box';
-            slide.style.paddingInline=(1-share)*box.width/2+'px';
+          slide.src=offset?seq[at][0]:img.currentSrc||img.src;
+          slide.style.cssText='flex:none;width:auto;height:auto;max-width:100%;max-height:100%;object-fit:contain;clip-path:inset(0 round 10px);margin:auto';
+          // Match the resting layout, including scrollable, full-height pages.
+          const compare=figure.classList.contains('size-comparison');
+          const frame=catalog?.frames[catalog.examples[reader.dataset.scene].steps[at].frame];
+          const long=compare?figure.classList.contains('long-layout'):
+            frame?frame.height>frame.width*.95:reader.classList.contains('adaptive');
+          if(!view){
+            slide.style.width='100%';
+            slide.style.height='100%';
             slide.style.objectPosition='center top';
+          }else{
+            if(long||compare){
+              slide.style.width='100%';
+              slide.style.margin='0 auto';
+              slide.style.objectPosition='center top';
+            }
+            if(long)slide.style.maxHeight='none';
+            if(compare){
+              const sizes=[...figure.querySelectorAll('.steps button')].map(b=>parseInt(b.textContent,10));
+              slide.style.width=(100*sizes[at]/Math.max(...sizes))+'%';
+            }
+            if(!offset){
+              slide.style.width=img.clientWidth+'px';
+              slide.style.height=img.clientHeight+'px';
+              slide.style.maxHeight='none';
+              slide.style.margin='0 auto';
+              slide.style.transform='translateY('+(img.getBoundingClientRect().top-box.top)+'px)';
+            }
           }
-          track.append(slide);
+          cell.append(slide);
+          track.append(cell);
         }
         layer.append(track);
         (zoom?dialog:document.body).append(layer);
@@ -256,8 +294,15 @@ function initWalkthrough(){
           {duration:reduceSwipe.matches?0:210,easing:'cubic-bezier(.2,.7,.25,1)',fill:'forwards'});
         anim.onfinish=()=>{
           if(settling===anim)settling=null;
+          const advance=step && d.scene===reader.dataset.scene && d.index===Number(reader.dataset.step);
+          if(advance && !zoom){
+            const target=d.track.children[1+step].firstElementChild;
+            if(target.naturalWidth && target.hasAttribute('data-reviewed')){
+              rememberFrame(target,picture.closest('.viewport'));
+            }
+          }
           d.layer.remove();
-          if(step && d.scene===reader.dataset.scene && d.index===Number(reader.dataset.step))stepBy(step,zoom);
+          if(advance)stepBy(step,zoom);
         };
       }
       for(const type of ['pointerup','pointercancel','lostpointercapture'])host.addEventListener(type,release,true);
@@ -401,6 +446,49 @@ function initWalkthrough(){
       if(figure.clientWidth)figure.style.setProperty('--shot-height',Math.round(figure.clientWidth*.64)+'px');
     }
     new ResizeObserver(()=>{sizeScreens();fitCaption()}).observe(figure);
+    // A replacement may need both image decoding and the privacy overlay.
+    // Paint only a previously reviewed frame during that interval.
+    let lastFrame, pendingImage, pendingSrc, cancelFrame;
+    function rememberFrame(img,view){
+      const rect=img.getBoundingClientRect(),box=view.getBoundingClientRect();
+      if(rect.width && rect.height){
+        const url=img.style.content||'url("'+img.src+'")';
+        const pos=(rect.left-box.left)+'px '+(rect.top-box.top)+'px';
+        lastFrame={view,scene,paint:url+' '+pos+' / '+rect.width+'px '+rect.height+'px no-repeat'};
+      }
+    }
+    function holdFrame(img){
+      const view=img.closest('.viewport');
+      const src=img.src;
+      if(pendingImage===img && pendingSrc===src)return;
+      cancelFrame?.();
+      pendingImage=img;
+      pendingSrc=src;
+      if(lastFrame?.scene===scene && lastFrame.view===view && stage.hidden){
+        view.style.setProperty('background',lastFrame.paint,'important');
+      }
+      img.style.opacity='0';
+      function clear(){
+        observer.disconnect();
+        img.removeEventListener('load',finish);
+        img.removeEventListener('error',clear);
+        view.style.removeProperty('background');
+        img.style.removeProperty('opacity');
+        cancelFrame=null;
+      }
+      function finish(){
+        if(pendingImage!==img || img.src!==src || !img.complete || !img.naturalWidth ||
+           !img.hasAttribute('data-reviewed'))return;
+        clear();
+        rememberFrame(img,view);
+      }
+      const observer=new MutationObserver(finish);
+      cancelFrame=clear;
+      observer.observe(img,{attributes:true,attributeFilter:['data-reviewed']});
+      img.addEventListener('load',finish);
+      img.addEventListener('error',clear);
+      queueMicrotask(finish);
+    }
     let warmKey='';
     let nearReader=false;
     const warmObserver=new IntersectionObserver(([entry])=>{
@@ -530,6 +618,7 @@ function initWalkthrough(){
       if(responsive){
         figure.style.setProperty('--layout-scale',Math.min(1,sizes[+reader.dataset.step]/Math.max(...sizes)));
       }
+      holdFrame(img);
       fitCaption();
       syncDots();
       mainPoint(); zoomPoint();
