@@ -125,7 +125,10 @@ function paint(){
  if(lesson.hidden)return
  const idx=sections.reduce((v,s,i)=>s.getBoundingClientRect().top<innerHeight*.38?i:v,0)
  if(document.activeElement!==picker)picker.selectedIndex=idx
- Array.from(links.children).forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+ if(!links.children[idx]?.hasAttribute('aria-current')){
+    links.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    links.children[idx]?.setAttribute('aria-current','location')
+  }
  if(motion&&scrollY<innerHeight)scene.style.setProperty('--shiftY',scrollY*.06+'px')
 }
 addEventListener('scroll',paint,{passive:true});paint()

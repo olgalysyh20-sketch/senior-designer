@@ -4,17 +4,14 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Olga Lysykh — Product Design Lead</title><script src="privacy-v1.js?v=brand42"></script>
-  <link rel="stylesheet" href="portfolio.css?v=layout36">
+  <link rel="stylesheet" href="portfolio.css?v=perf98">
   <script>
-    if(matchMedia('(max-width:1024px), (pointer:coarse)').matches){
-      const preload=document.createElement('link');
-      preload.rel='preload';preload.as='fetch';preload.crossOrigin='anonymous';
-      preload.href='assets/hd-'+(document.documentElement.dataset.theme==='dark'?'dark':'light')+'.bin';
-      document.head.append(preload);
-    }
+    const darkCover=document.documentElement.dataset.theme==='dark';
+    const introPreload=document.createElement('link');
+    introPreload.rel='preload';introPreload.as='image';
+    introPreload.href=darkCover?'assets/hero-night98.webp':'assets/hero-77398.webp';
+    document.head.append(introPreload);
   </script>
-  <link rel="preload" href="assets/hero-773.png" as="image">
-  <link rel="preload" href="assets/hero-scroll-48.mp4?v=bezel152" as="fetch" media="(min-width: 1025px) and (pointer: fine)" crossorigin>
   <style>
     html {overflow-anchor:none}
     body { margin: 0; background: #000; }
@@ -206,7 +203,7 @@
     html.open-projects .display-clip { visibility:visible }
     html.open-projects .display-plane { overflow:visible }
     html.open-projects .projects::before { inset-inline:0 }
-  @font-face{font-family:FooterText;src:url(assets/footer.ttf);font-weight:400;font-display:swap}
+  @font-face{font-family:FooterText;src:url(assets/footer98.woff2);font-weight:400;font-display:swap}
 portfolio-footer{display:block}
 .projects .case-preview{position:relative;overflow:hidden}
 
@@ -246,9 +243,9 @@ portfolio-footer{display:block}
   <script defer src="vendor/gsap.min.js"></script>
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script>if(location.hash==='#projects'){history.scrollRestoration='manual';document.documentElement.classList.add('open-projects')}</script>
-  <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=nav82"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=creative93"></script>
-  <script defer src="signature-scroll.js?v=creative93"></script>
-  <link rel="stylesheet" href="sections.css?v=copy10">
+  <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=perf98"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=perf98"></script>
+  <script defer src="signature-scroll.js?v=perf98"></script>
+  <link rel="stylesheet" href="sections.css?v=perf98">
 <link rel="stylesheet" href="gallery.css?v=frames7">
 <link rel="stylesheet" href="cover-motion.css"><script defer src="cover-motion.js"></script><style>
 .display-clip{position:absolute;inset:calc(-1 * var(--hero-gutter));overflow:clip;visibility:hidden;pointer-events:none}
@@ -288,7 +285,7 @@ portfolio-footer{display:block}
     M569 636H616A14 14 0 0 1 616 664H569A14 14 0 0 1 569 636Z
     M376 637C400 666 450 667 474 636Q490 635 490 651Q490 666 474 666H378C359 666 357 638 376 637Z"/>
   </clipPath>
-  <image id="badge-art" href="assets/head-of-design.png" width="851" height="1848"/>
+  <image id="badge-art" href="assets/head-of-design98.webp" width="851" height="1848"/>
   <pattern id="ribbon-weave" width="119" height="60" patternUnits="userSpaceOnUse" x="365" y="280" viewBox="0 0 119 60">
     <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden"><use href="#badge-art"/></svg>
     <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden" transform="translate(0 60) scale(1 -1)"><use href="#badge-art"/></svg>
@@ -316,12 +313,12 @@ portfolio-footer{display:block}
       </filter>
     </defs>
   </svg>
-  <div class="letter-layer" aria-hidden="true"><div class="opening"><img src="assets/hero-773.png" fetchpriority="high" alt=""></div></div>
+  <div class="letter-layer" aria-hidden="true"><div class="opening"><img src="assets/hero-77398.webp" fetchpriority="high" alt=""></div></div>
   <main>
     <div class="intro-media">
-    <video muted playsinline preload="auto" poster="assets/hero-773.png"
-           data-src="assets/hero-scroll-48.mp4?v=bezel152" disablepictureinpicture></video>
-    <div class="opening"><img src="assets/hero-773.png" fetchpriority="high" alt=""><span>OLGA LYSYKH</span></div>
+    <video muted playsinline preload="auto" poster="assets/hero-77398.webp"
+           data-src="assets/hero-scroll-48-98.mp4" disablepictureinpicture></video>
+    <div class="opening"><img src="assets/hero-77398.webp" fetchpriority="high" alt=""><span>OLGA LYSYKH</span></div>
     <div class="scroll-cue" lang="en"><span>Scroll<span class="cue-more"> to explore</span><span class="cue-up"> up</span></span><i class="cue-track" aria-hidden="true"></i><svg aria-hidden="true" width=".8em" height="1.2em" viewBox="0 0 16 24" fill="none" stroke="currentColor" stroke-width="1.3" stroke-linecap="round" stroke-linejoin="round"><path d="M8 1.5v21M2 16.5l6 6 6-6"/></svg></div>
     </div>
     <div class="display-clip"><div class="display-plane"><section class="projects portfolio-sky" aria-labelledby="projects-title">
@@ -334,15 +331,15 @@ portfolio-footer{display:block}
       </div>
       </div><div class="cards" aria-live="polite">
         <a class="project cloud" href="Cloud.html" data-kind="product" data-study="Поиск договора и восстановление версии" aria-labelledby="cloud-title" aria-describedby="cloud-description">
-          <figure class="case-preview" style="view-transition-name:work-Cloud"><span class="layer main-shot"><img src="assets/cloud-adaptives/0.png" width="1440" height="920" alt="Раздел «Все файлы» в Облаке"></span><span class="layer phone" aria-hidden="true"><img src="assets/cloud-adaptives/2.png" alt="" loading="eager"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Cloud"><span class="layer main-shot"><img fetchpriority="low" decoding="async" src="assets/cover98-cloud-adaptives-0.webp" width="1440" height="920" alt="Раздел «Все файлы» в Облаке"></span><span class="layer phone" aria-hidden="true"><img src="assets/cover98-cloud-adaptives-2.webp" alt="" loading="eager"></span></figure>
           <h3 id="cloud-title">Облако</h3><p id="cloud-description">Руководила редизайном облачного хранилища. После обновления участники исследования справлялись с задачами примерно вдвое быстрее.</p>
         </a>
         <a class="project vks" href="VKS.html" data-kind="product" data-study="Проверка микрофона и поиск решений встречи" aria-labelledby="vks-title" aria-describedby="vks-description">
-          <figure class="case-preview" style="view-transition-name:work-VKS"><span class="layer main-shot"><img src="assets/vks/81.svg" width="1280" height="856" alt="Главная ВКС на компьютере"></span><span class="layer phone"><img src="assets/vks/84.svg" alt="Главная ВКС на телефоне"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-VKS"><span class="layer main-shot"><img fetchpriority="low" decoding="async" src="assets/cover98-vks-81.webp" width="1280" height="856" alt="Главная ВКС на компьютере"></span><span class="layer phone"><img fetchpriority="low" decoding="async" src="assets/cover98-vks-84.webp" alt="Главная ВКС на телефоне"></span></figure>
           <h3 id="vks-title">ВКС</h3><p id="vks-description">Определяла направление редизайна сервиса видеосвязи. Вместе с дизайнером упростила подключение к встречам и управление звонком.</p>
         </a>
         <a class="project store" href="Store.html" data-kind="product" data-study="UX-аудит каталога и поиск приложений" aria-labelledby="store-title" aria-describedby="store-description">
-          <figure class="case-preview" style="view-transition-name:work-Store"><span class="layer main-shot"><img src="assets/store/os-home.png" width="1440" height="910" alt="Категории и подборки в магазине приложений" loading="eager"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Store"><span class="layer main-shot"><img src="assets/cover98-store-os-home.webp" width="1440" height="910" alt="Категории и подборки в магазине приложений" loading="eager"></span></figure>
           <h3 id="store-title">Магазин</h3><p id="store-description">Руководила редизайном магазина приложений для браузера и операционной системы. Проверяла, как сотрудники находили и устанавливали программы на обеих платформах.</p>
         </a>
         <a class="project system" href="System.html" data-kind="system" data-study="Как дизайнеры выбирают компоненты" aria-labelledby="system-title" aria-describedby="system-description">
@@ -367,30 +364,30 @@ portfolio-footer{display:block}
 <rect x="420" y="46" width="330" height="218" rx="20"/>
 <rect x="420" y="286" width="330" height="168" rx="20"/></g><image href="assets/samolet/search2.png" x="78" y="86" width="292" height="71"/><image href="assets/samolet/timepicker1.png" x="78" y="218" width="292" height="69"/><image href="assets/samolet/range3.png" x="78" y="349" width="292" height="60"/><image href="assets/samolet/context4.png" x="444" y="72" width="282" height="38"/><image href="assets/samolet/context3.png" x="444" y="134" width="282" height="38"/><image href="assets/samolet/context7.png" x="444" y="191" width="282" height="46"/><image href="assets/samolet/steps2.png" x="444" y="344" width="141" height="51"/><image href="assets/samolet/steps1.png" x="585" y="344" width="141" height="51"/></svg></figure><h3 id="sam-title">Дизайн-система «Самолёт»</h3><p id="sam-description">Как руководитель и ревьюер участвовала в развитии дизайн-системы «Самолёта». В портфолио представила 15 компонентов из библиотеки, в которой их более 50.</p></a>
         <a class="project ecm" href="ECM.html" data-kind="product" aria-labelledby="ecm-title" aria-describedby="ecm-description">
-          <figure class="case-preview" style="view-transition-name:work-ECM"><span class="layer main-shot"><img src="assets/ecm/q32-3.png" width="1440" height="1000" alt="История согласования документа в S.ECM" loading="eager"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-ECM"><span class="layer main-shot"><img src="assets/cover98-ecm-q32-3.webp" width="1440" height="1000" alt="История согласования документа в S.ECM" loading="eager"></span></figure>
           <h3 id="ecm-title">S.ECM</h3><p id="ecm-description">Курировала редизайн системы документооборота. На ревью с дизайнером проверяла, как автор и подписант выбирали нужную версию договора.</p>
         </a>
         <a class="project limon" href="LimOn.html" data-kind="product" aria-labelledby="limon-title" aria-describedby="limon-description">
-          <figure class="case-preview" style="view-transition-name:work-LimOn"><span class="layer main-shot"><img style="aspect-ratio:1440/892;height:auto;object-fit:cover;object-position:top" src="assets/limon/limits-aligned.svg" width="1440" height="1208" alt="Лимиты проекта и ведомость работ в S.LimOn" loading="eager"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-LimOn"><span class="layer main-shot"><img style="aspect-ratio:1440/892;height:auto;object-fit:cover;object-position:top" src="assets/cover98-limon-limits-aligned.webp" width="1440" height="1208" alt="Лимиты проекта и ведомость работ в S.LimOn" loading="eager"></span></figure>
           <h3 id="limon-title">S.LimOn</h3><p id="limon-description">Руководила редизайном сервиса управления бюджетом строительных проектов. Определяла, где сотрудникам нужно было сверить суммы и остатки до переноса средств.</p>
         </a>
         <a class="project adaptation" href="Adaptation.html" data-kind="product" aria-labelledby="adaptation-title" aria-describedby="adaptation-description">
-          <figure class="case-preview" style="view-transition-name:work-Adaptation"><span class="layer main-shot" style="--shot-ratio:1440/919;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/adaptation/188-55817.svg" width="1440" height="919" alt="Адаптация" loading="lazy"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Adaptation"><span class="layer main-shot" style="--shot-ratio:1440/919;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/cover98-adaptation-188-55817.webp" width="1440" height="919" alt="Адаптация" fetchpriority="low"></span></figure>
           <h3 id="adaptation-title">Адаптация</h3><p id="adaptation-description">Руководила созданием сервиса адаптации с нуля. Вместе с командой связала в одном плане задачи сотрудника, руководителя и сотрудника управления персоналом.</p></a>
         <a class="project onboarding" href="Onboarding.html" data-kind="product" aria-labelledby="onboarding-title" aria-describedby="onboarding-description">
-          <figure class="case-preview" style="view-transition-name:work-Onboarding"><span class="layer main-shot" style="--shot-ratio:1440/864;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/onboarding/11.png" width="1440" height="1420" alt="Проверка кадровых документов" loading="lazy"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Onboarding"><span class="layer main-shot" style="--shot-ratio:1440/864;background:#edf1f7"><img style="height:100%;object-fit:cover;object-position:center top" src="assets/cover98-onboarding-11.webp" width="1440" height="1420" alt="Проверка кадровых документов" fetchpriority="low"></span></figure>
           <h3 id="onboarding-title">Электронное оформление</h3><p id="onboarding-description">Курировала работу дизайнера над сервисом оформления сотрудников. Вместе мы объединили в одном процессе действия кандидата, кадрового администратора и подписанта.</p>
         </a>
         <a class="project recruitment" href="Recruitment.html" data-kind="product" aria-labelledby="recruitment-title" aria-describedby="recruitment-description">
-          <figure class="case-preview" style="view-transition-name:work-Recruitment"><span class="layer main-shot" style="--shot-ratio:1440/864"><img src="assets/recruitment/5-8.jpg" width="1440" height="864" alt="Заявки на подбор персонала" loading="lazy"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Recruitment"><span class="layer main-shot" style="--shot-ratio:1440/864"><img src="assets/cover98-recruitment-5-8.webp" width="1440" height="864" alt="Заявки на подбор персонала" fetchpriority="low"></span></figure>
           <h3 id="recruitment-title">Подбор персонала</h3><p id="recruitment-description">Руководила редизайном сервиса подбора персонала. Вместе с дизайнером пересмотрела путь руководителя и рекрутера от заявки на подбор до предложения о работе.</p>
         </a>
         <a class="project assistant" href="Assistant.html" data-kind="product" data-study="Как администратор разбирает инцидент" aria-labelledby="assistant-title" aria-describedby="assistant-description">
-          <figure class="case-preview" style="view-transition-name:work-Assistant"><span class="layer main-shot"><img src="assets/assistant/2.png" width="1440" height="900" alt="Статистика устройств в Ассистенте" loading="lazy"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Assistant"><span class="layer main-shot"><img src="assets/cover98-assistant-2.webp" width="1440" height="900" alt="Статистика устройств в Ассистенте" fetchpriority="low"></span></figure>
           <h3 id="assistant-title">Ассистент</h3><p id="assistant-description">Руководила редизайном сервиса управления устройствами. На ревью проверяла, как администратор переходил от общей статистики к разбору сбоя.</p>
         </a>
         <a class="project landing" href="Landing.html" data-kind="product" data-study="Как посетители выбирают продукт" aria-labelledby="landing-title" aria-describedby="landing-description">
-          <figure class="case-preview" style="view-transition-name:work-Landing"><span class="layer main-shot"><img src="assets/landing/0-public.svg" alt="Главная страница экосистемы" loading="lazy"></span><span class="layer phone" aria-hidden="true"><img src="assets/landing/2-public.svg" alt="" loading="lazy"></span></figure>
+          <figure class="case-preview" style="view-transition-name:work-Landing"><span class="layer main-shot"><img src="assets/landing-preview98-0.webp" alt="Главная страница экосистемы" fetchpriority="low"></span><span class="layer phone" aria-hidden="true"><img src="assets/landing-preview98-2.webp" alt="" fetchpriority="low"></span></figure>
           <h3 id="landing-title">Лендинг об экосистеме</h3><p id="landing-description">Отвечала за дизайн сайта экосистемы. Вместе с владельцами продуктов определяла, как помочь посетителям выбрать программы и оборудование для работы.</p>
         </a>
         <a class="project creative" href="https://www.behance.net/jewel993e3ea" target="_blank" rel="noopener" data-kind="creative" aria-labelledby="creative-title" aria-describedby="creative-description">

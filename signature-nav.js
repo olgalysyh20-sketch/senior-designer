@@ -29,7 +29,6 @@
   ink.style.transform='translateX('+el.offsetLeft+'px)'
  }
  items.forEach((a,i)=>{
-  if(motion.matches&&!small.matches&&location.hash!=='#projects')a.animate([{opacity:0,clipPath:'inset(0 0 100%)',transform:'translateY(12px)'},{opacity:1,clipPath:'inset(0)',transform:'none'}],{duration:570,delay:80+i*55,easing:ease,fill:'backwards'})
   a.onpointerenter=a.onfocus=()=>locate(a)
   a.onpointermove=e=>{
    if(!motion.matches||e.pointerType!=='mouse')return
@@ -101,7 +100,7 @@
  style.onload=()=>{locate();if(typeof sizeRibbon==="function")sizeRibbon();measureSky()}
  const panel=make('dialog','drawer',root)
  panel.id='mobile-nav';panel.ariaLabel='Навигация';menuButton.setAttribute('aria-controls',panel.id)
- panel.innerHTML='<div class="cap"><button autofocus>Закрыть '+svg('M3 3l14 14M17 3 3 17')+'</button></div><div class="list"></div><div class="showcase" aria-hidden="true"><figure><img class="idcard" alt="" src="assets/head-of-design.png"></figure><figure><img src="assets/cloud-adaptives/0.png" alt=""><img class="mini" src="assets/vks/81.png" alt=""></figure><figure><div class="route"><b>Бриф</b>→<b>Макет</b>→<b>Ревью</b></div></figure><figure><div class="sheet">Проектирование<i></i><i></i><i></i></div><div class="sheet">Гипотезы<i></i><i></i><i></i></div></figure></div><div class="tabs"></div><div class="bottom"><span></span><a download>Скачать резюме '+down+'</a></div>'
+ panel.innerHTML='<div class="cap"><button autofocus>Закрыть '+svg('M3 3l14 14M17 3 3 17')+'</button></div><div class="list"></div><div class="showcase" aria-hidden="true"><figure><span class="idcard"></span></figure><figure><img data-src="assets/cloud-adaptives/0.png" alt=""><img class="mini" data-src="assets/vks/81.png" alt=""></figure><figure><div class="route"><b>Бриф</b>→<b>Макет</b>→<b>Ревью</b></div></figure><figure><div class="sheet">Проектирование<i></i><i></i><i></i></div><div class="sheet">Гипотезы<i></i><i></i><i></i></div></figure></div><div class="tabs"></div><div class="bottom"><span></span><a download>Скачать резюме '+down+'</a></div>'
  const template=document.createElement('template')
  template.innerHTML=`<svg class="pass" viewBox="-56 -424 964 2096" role="img" aria-label="Olga Lysykh, Product Design Lead, Moscow, UX/UI">
 <defs>
@@ -113,7 +112,7 @@
     M569 636H616A14 14 0 0 1 616 664H569A14 14 0 0 1 569 636Z
     M376 637C400 666 450 667 474 636Q490 635 490 651Q490 666 474 666H378C359 666 357 638 376 637Z"/>
   </clipPath>
-  <image id="badge-art" href="assets/head-of-design.png" width="851" height="1848"/>
+  <image id="badge-art" data-src="assets/head-of-design98.webp" width="851" height="1848"/>
   <pattern id="ribbon-weave" width="119" height="60" patternUnits="userSpaceOnUse" x="365" y="280" viewBox="0 0 119 60">
     <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden"><use href="#badge-art"/></svg>
     <svg width="119" height="30" viewBox="365 280 119 30" overflow="hidden" transform="translate(0 60) scale(1 -1)"><use href="#badge-art"/></svg>
@@ -190,6 +189,10 @@
  panel.querySelector('.cap button').onclick=()=>close()
  menuButton.onclick=()=>{
   if(panel.open)return
+  for(const image of panel.querySelectorAll('.showcase [data-src]')){
+   image.setAttribute(image.localName==='image'?'href':'src',image.dataset.src)
+   delete image.dataset.src
+  }
   previousOverflow=document.documentElement.style.overflow
   document.documentElement.style.overflow='hidden';panel.showModal()
   menuButton.setAttribute('aria-expanded','true');preview(0)

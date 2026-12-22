@@ -33,12 +33,13 @@ function paintShot(){
   for(const [i,img] of buffer){
     if(Math.abs(i-index)>5){img.onload=null;buffer.delete(i)}
   }
-  for(const offset of [0,1,2,3,4,5,-1,-2]){
+  for(const offset of [0,1,-1,2]){
     const i=index+offset;
     if(!shots[i] || buffer.has(i))continue;
     const img=new Image();
     buffer.set(i,img);
-    img.onload=drawBuffered;
+    img.decoding='async';
+    img.onload=()=>{if(buffer.get(i)===img && painted!==requestedFrame)drawBuffered()};
     img.src=shots[i];
   }
   drawBuffered();
@@ -113,14 +114,14 @@ if(poster.naturalWidth)extendSky();
 let activeSource, request, blobURL;
 async function prepare(){
   const night=document.documentElement.dataset.theme==='dark';
-  const src=touchFrames ? 'assets/hd-'+(night?'dark':'light')+'.bin' : night?'assets/hero-night.mp4?v=bezel152':video.dataset.src;
+  const src=touchFrames ? (innerWidth<=600?'assets/mobile98-':'assets/hd-')+(night?'dark':'light')+'.bin' : night?'assets/hero-night-98.mp4':video.dataset.src;
   if(activeSource===src)return;
   const switching=ready;
   activeSource=src;
   request?.abort();
   request=new AbortController();
   const {signal}=request;
-  const still=night?'assets/hero-night.png':'assets/hero-773.png';
+  const still=night?'assets/hero-night98.webp':'assets/hero-77398.webp';
   for(const image of openingImages)image.setAttribute('src',still);
   if(touchFrames){
     try{await loadShots(src,signal)}
@@ -248,6 +249,9 @@ const sequence=gsap.timeline({
 let catchUp=1;
 function followScroll(){
   if(ready)camera.time(sequence.time()*catchUp);
+  // Give immediate scroll feedback even on a cold connection.
+  if(!ready)for(const img of openingImages)img.style.scale=String(1+sequence.progress()*.18);
+  else if(poster.style.scale)for(const img of openingImages)img.style.removeProperty('scale');
 }
 
 const laptopDisplay=(()=>{
@@ -270,7 +274,19 @@ const laptopDisplay=(()=>{
 })();
 sequence.eventCallback('onUpdate',laptopDisplay.paint);
 laptopDisplay.paint();
-prepare();
+function loadIntro(){
+  if(location.hash==='#projects' && (scrollY>=sequence.scrollTrigger.end || document.documentElement.classList.contains('open-projects'))){
+    const onReturn=()=>{
+      if(scrollY>=sequence.scrollTrigger.end-1)return;
+      window.removeEventListener('scroll',onReturn);
+      prepare();
+    };
+    window.addEventListener('scroll',onReturn,{passive:true});
+    return;
+  }
+  prepare();
+}
+loadIntro();
 new MutationObserver(prepare).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 menuRoot.getElementById('portfolio').onclick = event => {
   event.preventDefault();
@@ -402,8 +418,8 @@ function paintGallery() {
     if(rect.top<height*.98 && rect.bottom>0 && !card.dataset.shown) {
       card.dataset.shown='true';
       if(sequence.time()>=projectsVisible && !reduced.matches && !location.hash.includes('research')){
-        card.animate([{opacity:0,translate:'0 36px'},{opacity:1,translate:'0 0'}],
-          {duration:680,easing:'cubic-bezier(.22,1,.36,1)',fill:'backwards',delay:rect.left>innerWidth*.45?95:0});
+        card.animate([{opacity:1,translate:'0 8px'},{opacity:1,translate:'0 0'}],
+          {duration:210,easing:'ease-out'});
       }
     }
   });

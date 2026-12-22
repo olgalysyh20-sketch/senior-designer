@@ -63,6 +63,8 @@
  const mini=block.firstChild
  const strip=document.createElement('div')
  strip.style.cssText='max-width:100%;min-width:0;overflow-x:auto'
+ // Let the page paint before importing the diagram.
+ if(!location.hash)await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
  const viewer=new BpmnJS({container:mini})
  await viewer.importXML(document.querySelector('#model').textContent.trim())
  const canvas=viewer.get('canvas'),tasks=viewer.get('elementRegistry').filter(e=>!e.labelTarget && ['bpmn:UserTask','bpmn:SendTask','bpmn:SubProcess','bpmn:ExclusiveGateway'].includes(e.type))
@@ -172,7 +174,12 @@
  }
  items.forEach((item,i)=>item.addEventListener('toggle',()=>{if(item.open)show(i);else if(item.contains(block))show(items.findIndex(d=>d.open))}))
  show(items.findIndex(d=>d.open))
- const refresh=()=>requestAnimationFrame(()=>show(items.findIndex(d=>d.open)))
+ let scheduled=false
+ const refresh=()=>{
+  if(scheduled)return
+  scheduled=true
+  requestAnimationFrame(()=>{scheduled=false;show(items.findIndex(d=>d.open))})
+ }
  const observer=new ResizeObserver(refresh)
  observer.observe(mini)
  observer.observe(strip)

@@ -1,8 +1,8 @@
-@font-face{font-family:Menu;src:url(assets/menu.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:FooterText;src:url(assets/footer.ttf);font-display:swap}
-@font-face{font-family:Montserrat;src:url(assets/menu.ttf);font-weight:700;font-display:swap}
-@font-face{font-family:Montserrat;src:url(assets/montserrat-medium.ttf);font-weight:500;font-display:swap}
-@font-face{font-family:Montserrat;src:url(assets/montserrat-semibold.ttf);font-weight:600;font-display:swap}
+@font-face{font-family:Menu;src:url(assets/menu98.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:FooterText;src:url(assets/footer98.woff2);font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/menu98.woff2);font-weight:700;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/montserrat-medium98.woff2);font-weight:500;font-display:swap}
+@font-face{font-family:Montserrat;src:url(assets/montserrat-semibold98.woff2);font-weight:600;font-display:swap}
 
 :root {
   --page-start:clamp(96px,8vw,150px);

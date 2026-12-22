@@ -381,18 +381,19 @@ function initWalkthrough(){
       caption.removeAttribute('aria-live');
       probe.setAttribute('aria-hidden','true');
       probe.style.cssText='position:absolute!important;visibility:hidden!important;pointer-events:none;top:0;left:0;min-height:0!important;width:'+width+'px!important';
-      figure.append(probe);
        const joinWord=/(?<=^|[\s(«“„"'—–])(?:а|и|но|да|или|либо|что|чтобы|как|если|когда|пока|хотя|зато|ведь|тоже|также|будто|словно|чем|поскольку|в|во|к|ко|с|со|о|об|обо|у|на|по|из|от|до|за|без|безо|для|при|про|под|подо|над|надо|перед|передо|после|между|через|из-за|из-под|вместо|около|вокруг|кроме|среди|вне|внутри|ради|помимо|вдоль|мимо|вопреки|благодаря|согласно|насчёт|сквозь|спустя|путём|and|or|but|nor|if|so|yet|as|when|while|than|that|because|though|unless|until|at|by|for|from|in|into|of|on|to|with|without|about|after|before|between|through|over|under|via|across|around|within|against|during|a|an|the) +(?=[^\s,.:;!?—–→↑↗])/giu;
       const local=(s='')=>(english()?window.portfolioEnglish?.[s.trim().replace(/\s+/g,' ')]||s:s).replace(joinWord,w=>w.trimEnd()+' ');
-      let height=0;
+      const probes=[];
       for(const [i,[title,desc]] of rows.entries()){
         hint.textContent=local(points[scene]?.[i]?.[english()?3:2]||'');
         hint.hidden=!hint.textContent;
         probe.querySelector('b').textContent=local(title);
         caption.querySelector('div').textContent=local(desc);
-        height=Math.max(height,Math.ceil(probe.getBoundingClientRect().height));
+        probes.push(probe.cloneNode(true));
       }
-      probe.remove();
+      figure.append(...probes);
+      const height=Math.ceil(Math.max(0,...probes.map(el=>el.getBoundingClientRect().height)));
+      probes.forEach(el=>el.remove());
       slot.style.setProperty('min-height',height+'px','important');
       measured=cap; key=next;
     }
@@ -401,6 +402,12 @@ function initWalkthrough(){
     }
     new ResizeObserver(()=>{sizeScreens();fitCaption()}).observe(figure);
     let warmKey='';
+    let nearReader=false;
+    const warmObserver=new IntersectionObserver(([entry])=>{
+      nearReader=entry.isIntersecting;
+      if(nearReader)refresh();
+    },{rootMargin:'700px 0px'});
+    warmObserver.observe(figure);
     function prepareScreens(img){
       if(!img.closest('.viewport')){
         const box=document.createElement('div');
@@ -411,7 +418,7 @@ function initWalkthrough(){
       sizeScreens();
       const index=Number(reader.dataset.step);
       const key=scene+'/'+index;
-      if(key===warmKey || !figure.clientWidth)return;
+      if(!nearReader || key===warmKey || !figure.clientWidth)return;
       warmKey=key;
       const seq=screens(scene);
       for(const i of [index+1,index-1]){

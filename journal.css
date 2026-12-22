@@ -23,12 +23,12 @@
 .progress:before{content:'';display:block;width:60%;height:100%;background:#2467e9;border-radius:inherit}
 .scene .pin{bottom:11%;left:5%;background:#092f79;color:white;padding:2cqw 3cqw;border-radius:8cqw}
 @media(prefers-reduced-motion:no-preference){
-.scene,.journal-cover>div:first-child{animation:appearLesson .8s both}
+
 .scene .pin{animation:floatLesson 3s ease-in-out infinite alternate}
 .progress:before{animation:fillLesson 1.5s .4s both}
 @keyframes fillLesson{from{width:0}}
 @keyframes floatLesson{to{translate:0 -8px}}
-@keyframes appearLesson{from{opacity:0;transform:translateY(25px)}}
+
 }
 #article-start,.part{scroll-margin-top:100px}
 :is(#lesson6,#lesson7,#process-reader):not([hidden]){display:grid;grid-template-columns:25% minmax(0,760px);gap:0 7%;align-items:start}

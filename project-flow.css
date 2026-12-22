@@ -1,6 +1,6 @@
 
-@font-face{font-family:Flow;src:url(assets/montserrat-semibold.ttf);font-weight:600}
-@font-face{font-family:Flow;src:url(assets/menu.ttf);font-weight:700}
+@font-face{font-display:swap;font-family:Flow;src:url(assets/montserrat-semibold98.woff2);font-weight:600}
+@font-face{font-display:swap;font-family:Flow;src:url(assets/menu98.woff2);font-weight:700}
 .flow-page :is(h1,h2,h3,a){font-family:Flow,Montserrat,sans-serif}
 .flow-page :is(h1,h2,h3){font-weight:700}
 body{background:#fff;color:#091c3a;margin:0}

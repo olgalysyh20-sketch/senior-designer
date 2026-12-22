@@ -160,7 +160,7 @@ if (backParent) {
   const index=projects.findIndex(([page])=>page+'.html'===currentPage)
   if(projectCover && index>=0){
     const light=document.createElement('style')
-    light.textContent='@font-face{font-family:ProjectLight;src:url("assets/montserrat-light.ttf") format("truetype");font-weight:300;font-display:swap}'
+    light.textContent='@font-face{font-family:ProjectLight;src:url("assets/montserrat-light98.woff2") format("woff2");font-weight:300;font-display:swap}'
     document.head.append(light)
     const previous=projects[(index+projects.length-1)%projects.length]
     const next=projects[(index+1)%projects.length]
@@ -251,7 +251,10 @@ function measureSky() {
   const labels = sky.querySelectorAll(
     ':is(h1,h2,h3,p,aside,header section div,small,.filters button,.editor summary,.editor li,.editor a):not(dialog *)'
   );
+  // Read geometry before changing any labels to avoid repeated layouts.
+  const ink=new Map();
   for (const label of labels) {
+    if (label.matches('.pitch *, .about header p, .course .editor *')) continue;
     const box = label.getBoundingClientRect();
     const style = getComputedStyle(label);
     const top = parseFloat(style.paddingTop) + parseFloat(style.borderTopWidth);
@@ -260,20 +263,22 @@ function measureSky() {
     if (label.matches('.about header h2')) {
       const range = document.createRange();
       range.selectNodeContents(label);
-      label.dataset.skyInk = range.getBoundingClientRect().bottom > boundary ? 'black' : 'light';
-      continue;
-    }
-    if (label.matches('.pitch *, .about header p, .course .editor *')) {
+      ink.set(label, [range.getBoundingClientRect().bottom > boundary ? 'black' : 'light']);
       continue;
     }
     const distance = boundary - box.top - top;
     const line = parseFloat(style.lineHeight);
     const split = Math.floor(distance / line + .1) * line;
     if (split > 0 && split < height - 1 && label.matches('.editor p,.editor li')) {
-      label.dataset.skyInk = 'split';
-      label.style.setProperty('--ink-break', (top + split) + 'px');
-    } else if (height > 0 && distance >= height) label.dataset.skyInk = 'light';
-    else if (height > 0 && distance > 0) label.dataset.skyInk = 'black';
+      ink.set(label, ['split', (top + split) + 'px']);
+    } else if (height > 0 && distance >= height) ink.set(label,['light']);
+    else if (height > 0 && distance > 0) ink.set(label,['black']);
+    else ink.set(label,[]);
+  }
+  for(const [label,[color,split]] of ink){
+    if(split)label.style.setProperty('--ink-break',split);
+    if(label.dataset.skyInk===color)continue;
+    if(color)label.dataset.skyInk=color;
     else delete label.dataset.skyInk;
   }
   updateMenuColor();
@@ -395,9 +400,9 @@ const titleObserver = new IntersectionObserver(entries => {
 function revealHeading(element) {
   if (!element || matchMedia('(prefers-reduced-motion: reduce)').matches) return;
   element.animate([
-    {clipPath:'inset(0 0 100% 0)',translate:'0 14px'},
+    {clipPath:'inset(0)',translate:'0 4px'},
     {clipPath:'inset(0)',translate:'0 0'}
-  ],{duration:620,easing:'cubic-bezier(.2,.7,.3,1)'});
+  ],{duration:180,easing:'cubic-bezier(.2,.7,.3,1)'});
 }
 document.querySelectorAll('.about header h1,.editor h1,#case .pitch h1').forEach(el=>titleObserver.observe(el));
 

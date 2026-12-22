@@ -116,7 +116,10 @@
   const limit=mobile.matches?toc.getBoundingClientRect().bottom+24:innerHeight*.38
   const idx=parts.reduce((v,s,i)=>s.getBoundingClientRect().top<limit?i:v,0)
   active=idx;label()
-  Array.from(links.children).forEach((a,i)=>i===idx?a.setAttribute('aria-current','location'):a.removeAttribute('aria-current'))
+  if(!links.children[idx]?.hasAttribute('aria-current')){
+    links.querySelector('[aria-current]')?.removeAttribute('aria-current')
+    links.children[idx]?.setAttribute('aria-current','location')
+  }
   if(motion&&scrollY<innerHeight)scene.style.setProperty('--shiftY',scrollY*.06+'px')
  }
  addEventListener('scroll',paint,{passive:true});paint()
