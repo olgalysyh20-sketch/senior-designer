@@ -265,6 +265,19 @@ function initWalkthrough(){
           cell.append(slide);
           track.append(cell);
         }
+        // Never uncover a blank cell while WebKit decodes or masks its image.
+        function revealTrack(){
+          const next=track.children[d.dx<0?2:0].firstElementChild;
+          const current=track.children[1].firstElementChild;
+          const ready=[current,next].every(el=>el.naturalWidth && el.complete && el.hasAttribute('data-reviewed'));
+          layer.style.opacity=ready?'1':'0';
+        }
+        layer.style.opacity='0';
+        const review=new MutationObserver(revealTrack);
+        review.observe(track,{subtree:true,attributes:true,attributeFilter:['data-reviewed']});
+        track.addEventListener('load',revealTrack,true);
+        d.revealTrack=revealTrack;
+        d.review=review;
         layer.append(track);
         (zoom?dialog:document.body).append(layer);
         Object.assign(d,{layer,track,width:box.width,index,scene:reader.dataset.scene});
@@ -281,6 +294,10 @@ function initWalkthrough(){
           startSlide(drag);
         }
         drag.dx=Math.max(drag.index===drag.count-1?0:-drag.width,Math.min(drag.index===0?0:drag.width,dx));
+        if(drag.direction!==Math.sign(drag.dx)){
+          drag.direction=Math.sign(drag.dx);
+          drag.revealTrack();
+        }
         drag.track.style.transform='translate3d('+(drag.dx-drag.width)+'px,0,0)';
       },true);
       function release(e){
@@ -301,6 +318,7 @@ function initWalkthrough(){
               rememberFrame(target,picture.closest('.viewport'));
             }
           }
+          d.review.disconnect();
           d.layer.remove();
           if(advance)stepBy(step,zoom);
         };
@@ -489,6 +507,11 @@ function initWalkthrough(){
       img.addEventListener('error',clear);
       queueMicrotask(finish);
     }
+    // Use the same privacy processing as the actual slides before a drag starts.
+    const warmFrames=document.createElement('div');
+    warmFrames.hidden=true;
+    warmFrames.setAttribute('aria-hidden','true');
+    document.body.append(warmFrames);
     let warmKey='';
     let nearReader=false;
     const warmObserver=new IntersectionObserver(([entry])=>{
@@ -508,12 +531,14 @@ function initWalkthrough(){
       const key=scene+'/'+index;
       if(!nearReader || key===warmKey || !figure.clientWidth)return;
       warmKey=key;
+      warmFrames.replaceChildren();
       const seq=screens(scene);
       for(const i of [index+1,index-1]){
         if(!seq[i])continue;
         const adjacent=new Image();
         adjacent.fetchPriority='low';
         adjacent.src=seq[i][0];
+        warmFrames.append(adjacent);
       }
     }
     document.addEventListener('toggle',e=>{
