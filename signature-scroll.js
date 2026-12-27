@@ -141,7 +141,7 @@ function extendSky(){
 poster.addEventListener('load',extendSky);
 if(poster.naturalWidth)extendSky();
 
-let activeSource, request, blobURL;
+let activeSource, request;
 async function prepare(){
   const night=document.documentElement.dataset.theme==='dark';
   const src=touchFrames ? (innerWidth<=600?'assets/mobile98-':'assets/hd-')+(night?'dark':'light')+'.bin' : night?'assets/hero-night-98.mp4':video.dataset.src;
@@ -164,23 +164,15 @@ async function prepare(){
     return;
   }
   video.poster=still;
-  let next;
-  try{
-    const response=await fetch(src,{signal});
-    if(!response.ok)throw Error(response.status);
-    const blob=await response.blob();
-    if(signal.aborted)return;
-    next=URL.createObjectURL(blob);
-  }catch{
-    if(signal.aborted)return;
-    next=src;
-  }
+  // Fast-start MP4 supports native range requests and seeks before download completes.
   ready=false;
-  video.src=next;
-  if(blobURL)URL.revokeObjectURL(blobURL);
-  blobURL=next.startsWith('blob:')?next:null;
-  if(video.readyState<2)await new Promise(resolve=>video.addEventListener('loadeddata',resolve,{once:true}));
-  if(signal.aborted)return;
+  video.src=src;
+  if(video.readyState<2)await new Promise(resolve=>{
+    video.addEventListener('loadeddata',resolve,{once:true,signal});
+    video.addEventListener('error',resolve,{once:true,signal});
+    signal.addEventListener('abort',resolve,{once:true});
+  });
+  if(signal.aborted||video.error||!Number.isFinite(video.duration))return;
   const start=Math.round(playhead.progress*(Math.round(video.duration*fps)-1));
   // Keep the full resolution photograph over the stationary first frame.
   const firstFrame=video.requestVideoFrameCallback && new Promise(resolve=>video.requestVideoFrameCallback(resolve));
@@ -221,11 +213,15 @@ function sizeRibbon() {
     ? title.offsetTop + title.offsetHeight
     : startTop()+.30*Math.max(hero.clientWidth*.564,hero.clientHeight-startTop()));
   // The card starts 390 px down in the 368 px wide source image.
+  // Fit the hanging card and signature above the scroll prompt.
+  const available=media.querySelector('.scroll-cue').offsetTop-bottom-30;
+  badge.style.setProperty('--badge-limit',Math.max(90,Math.floor(available/1.53))+'px');
   const gap = portraitCover.matches ? 10 : Math.max(22, badge.offsetWidth * .13);
   const extension = Math.max(0, bottom + gap - badge.offsetWidth * 390 / 368);
   badge.style.setProperty('--extension', extension + 'px');
 }
 sizeRibbon();
+document.body.classList.add('intro-sized');
 ScrollTrigger.addEventListener('refresh', sizeRibbon);
 // Fade the still layers together over the first two video frames.
 const openingImages=document.querySelectorAll('.opening img');
@@ -298,7 +294,7 @@ const laptopDisplay=(()=>{
       if(phase)requestAnimationFrame(scheduleGallery);
     }
     const p=(t-projectsStart)/projectsFade;
-    clip.style.opacity=phase==='tracking'?String(reveal(p)):'';
+    clip.style.opacity=phase==='tracking'?String(reveal(Math.min(1,Math.max(0,p)))):'';
     if(touchFrames){
       media.style.visibility=phase==='live'?'hidden':'';
       if(phase==='tracking')clip.style.background=getComputedStyle(document.body).backgroundColor;
