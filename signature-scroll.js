@@ -319,6 +319,7 @@ function loadIntro(){
 loadIntro();
 new MutationObserver(prepare).observe(document.documentElement,{attributes:true,attributeFilter:["data-theme"]});
 menuRoot.getElementById('portfolio').onclick = event => {
+  if (event.defaultPrevented || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return;
   event.preventDefault();
   window.scrollTo({
     top: sequence.scrollTrigger.end,
@@ -368,6 +369,8 @@ ScrollTrigger.addEventListener('refresh', () => {
     settleProjects();
   }
   previousEnd = end;
+  // Refresh can restore timeline progress without firing onUpdate.
+  if (!touchFrames) requestAnimationFrame(() => laptopDisplay.paint());
 });
 
 // Let the gallery continue in normal page scrolling after the pinned intro.

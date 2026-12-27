@@ -609,7 +609,7 @@ function initWalkthrough(){
           const id=ids[index]||ids[0];
           const prototype=project==='ECM' && (['route','tree','folder','version','compare','send','retry','sign','revise','reject'].includes(scene) || ["603:67695", "630:32178", "630:32095", "515:6753", "516:17250"].includes(id));
           const path=prototype?'design/pGOQBWSZt1WkBnuozvkpmj':'design/'+guide.dataset.key;
-          link.href='https://www.figma.com/'+path+'/Portfolio?node-id='+id.replace(':','-');
+          link.href='https://www.figma.com/'+path+'/?node-id='+id.replace(':','-');
         }else if(['Store','Assistant','Landing','Adaptation'].includes(project)){
           catalog ??= JSON.parse(document.getElementById('store-content').textContent);
           const example=catalog.examples[scene];

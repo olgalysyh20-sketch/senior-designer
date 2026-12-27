@@ -2,7 +2,7 @@
  const root=menuRoot, nav=menuNav, logo=nav.querySelector('.home'), links=nav.querySelector('.menu-links')
  const small=matchMedia('(max-width:1020px)'),motion=matchMedia('(prefers-reduced-motion:no-preference)')
  const style=document.createElement('link')
- style.rel='stylesheet';style.href='signature-nav.css?v=touch28';root.append(style)
+ style.rel='stylesheet';style.href='signature-nav.css?v=lys84';root.append(style)
  if(location.pathname.endsWith('/signature-preview.html'))logo.href='signature-preview.html'
  const iconOnly=matchMedia('(max-width:760px), (pointer:coarse) and (max-height:500px)')
  function menuLabel(){
@@ -73,7 +73,7 @@
    const creative=make('a','',panel)
    creative.href='https://www.behance.net/jewel993e3ea'
    creative.target='_blank'
-   creative.rel='noopener'
+   creative.rel='noopener noreferrer'
    creative.textContent=en?'Creative work':'Творческие работы'
    creative.onclick=close
    close()
@@ -81,10 +81,11 @@
   render()
   new MutationObserver(render).observe(document.documentElement,{attributes:true,attributeFilter:['lang','data-theme']})
   trigger.setAttribute('aria-controls',panel.id)
+  trigger.setAttribute('aria-expanded','false')
   trigger.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')open()})
   panel.onpointerenter=()=>clearTimeout(timer)
   for(const el of [trigger,panel])el.addEventListener('pointerleave',()=>{timer=setTimeout(close,180)})
-  trigger.addEventListener('click',e=>{if(!small.matches&&!e.ctrlKey&&!e.metaKey){e.preventDefault();open()}})
+  trigger.addEventListener('click',e=>{if(!small.matches&&!e.ctrlKey&&!e.metaKey&&!e.shiftKey&&!e.altKey){e.preventDefault();open()}})
   trigger.addEventListener('keydown',e=>{if(e.key==='ArrowDown'&&!small.matches){e.preventDefault();open();panel.firstChild.focus()}})
   root.addEventListener('keydown',e=>{if(!panel.hidden&&e.key==='Escape'){close();trigger.focus()}})
   document.addEventListener('pointerdown',e=>{if(!e.composedPath().includes(panel)&&!e.composedPath().includes(trigger))close()})
