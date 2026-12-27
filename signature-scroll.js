@@ -213,15 +213,15 @@ function sizeRibbon() {
     ? title.offsetTop + title.offsetHeight
     : startTop()+.30*Math.max(hero.clientWidth*.564,hero.clientHeight-startTop()));
   // The card starts 390 px down in the 368 px wide source image.
-  // Fit the hanging card and signature above the scroll prompt.
-  const available=media.querySelector('.scroll-cue').offsetTop-bottom-30;
-  badge.style.setProperty('--badge-limit',Math.max(90,Math.floor(available/1.53))+'px');
-  const gap = portraitCover.matches ? 10 : Math.max(22, badge.offsetWidth * .13);
-  const extension = Math.max(0, bottom + gap - badge.offsetWidth * 390 / 368);
-  badge.style.setProperty('--extension', extension + 'px');
+  const width=badge.offsetWidth;
+  const preferred=bottom+(portraitCover.matches?10:Math.max(22,width*.13))-width*390/368;
+  // Shorten the strap first. Leave room for the signature and hover scale.
+  const limit=media.querySelector('.scroll-cue').offsetTop-width*2.52-18;
+  const extension=Math.max(0,Math.min(preferred,limit));
+  badge.style.setProperty('--extension',extension+'px');
 }
 sizeRibbon();
-document.body.classList.add('intro-sized');
+
 ScrollTrigger.addEventListener('refresh', sizeRibbon);
 // Fade the still layers together over the first two video frames.
 const openingImages=document.querySelectorAll('.opening img');
@@ -230,7 +230,7 @@ const initialFraming={
   objectPosition:()=>portraitCover.matches?'36% 0%':'50% 0%'
 };
 const camera=gsap.timeline({paused:true})
-  .fromTo([poster,document.querySelector('.letter-layer')],{opacity:1},{opacity:0,duration:.02,ease:'sine.inOut'},0)
+  .fromTo(poster,{opacity:1},{opacity:0,duration:.02,ease:'sine.inOut'},0)
   .fromTo(video,initialFraming,{
     top:0,height:()=>hero.clientHeight,
     objectPosition:()=>portraitCover.matches?'41% 0%':'50% 0%',

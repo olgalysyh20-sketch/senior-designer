@@ -67,15 +67,6 @@
       .scroll-cue .cue-track{transform:rotate(180deg)}
       @keyframes cue-rise{0%,24%,78%,100%{transform:translateY(0)}48%{transform:translateY(-5px)}}
     }
-    .letter-layer {
-      position:fixed;inset:var(--cover-gutter) 0 0;pointer-events:none;z-index:41;overflow:hidden;
-    }
-    .letter-layer .opening {
-      inset-inline:var(--cover-gutter);
-      clip-path:inset(0 61% 60% 0);
-      filter:url(#letter-cutout);
-    }
-    @media(max-aspect-ratio:6/5) {.letter-layer{display:none}}
     @media(max-aspect-ratio: 6/5) {
       .intro-media > :is(video,.scroll-frames),.opening img {top:15%;height:85%;object-position:36% 0%}
       .opening span {
@@ -84,10 +75,10 @@
         background:linear-gradient(white,#84adfa);background-clip:text;color:transparent;
       }
     }
-    :root {--ribbon-x:max(16.5vw,calc(var(--page-edge) + max(130px,9vw)))}
+    :root {--ribbon-x:max(16.5vw,calc(var(--page-edge) + max(155px,10.5vw)))}
     .badge {
       position:fixed; z-index:40; left:var(--ribbon-x); top:-4px;
-      width:min(20vw,38vh,var(--badge-limit,38vh)); translate:-50% 0; pointer-events:none;
+      width:min(22vw,35vh); translate:-50% 0; pointer-events:none;
     }
 
     .badge a {
@@ -197,11 +188,10 @@
       .filters button,a.project h3::after{transition:none}
       a.project:is(:hover,:focus-visible) h3::after{transform:none}
     }
-    /* The fixed lettering lives outside main and can outlast video decoding. */
-    html.open-projects :is(.letter-layer,.intro-media),
+    html.open-projects .intro-media,
     main:has(.display-clip.tracking){background:var(--cover-navy)}
-    body:has(.display-clip.tracking) :is(.letter-layer,.intro-media), body:has(.display-clip.live) :is(.letter-layer,.intro-media) {opacity:0!important}
-    .badge:not(.art-loaded),body:not(.intro-sized) .letter-layer{opacity:0!important}
+    body:has(.display-clip.tracking) .intro-media, body:has(.display-clip.live) .intro-media {opacity:0!important}
+    .badge:not(.art-loaded){opacity:0!important}
     .badge:not(.art-loaded){visibility:hidden!important}
     html.open-projects .display-clip { visibility:visible }
     html.open-projects .display-plane { overflow:visible }
@@ -247,7 +237,7 @@ portfolio-footer{display:block}
   <script defer src="vendor/ScrollTrigger.min.js"></script>
   <script>if(location.hash==='#projects'){history.scrollRestoration='manual';document.documentElement.classList.add('open-projects')}</script>
   <link rel="preload" href="signature-nav.css?v=lys84" as="style"><script defer src="menu.js?v=perf98"></script><script defer src="back-to-top.js?v=1"></script><script defer src="signature-nav.js?v=perf98"></script>
-  <script defer src="signature-scroll.js?v=motion109"></script>
+  <script defer src="signature-scroll.js?v=motion110"></script>
   <link rel="stylesheet" href="sections.css?v=perf98">
 <link rel="stylesheet" href="gallery.css?v=frames7">
 <link rel="stylesheet" href="cover-motion.css"><script defer src="privacy-v1.js?v=brand42"></script><script defer src="cover-motion.js"></script><style>
@@ -309,14 +299,6 @@ portfolio-footer{display:block}
   </g>
 </g>
 </svg></a></div><svg class="signature" viewBox="0 0 310 96" aria-hidden="true"><path pathLength="1" d="M56 26C49 3 6 46 12 68S73 50 71 20C70 4 41 28 40 42S66 54 85 32C113 -7 94 0 83 21S58 87 90 53C112 27 109 40 98 54S107 59 115 42C102 87 76 101 81 82Q84 73 121 54C148 20 123 38 119 51S130 56 137 42Q126 67 157 47 M177 38C221 -2 210 4 192 35Q178 65 159 68C190 52 207 72 222 48Q207 65 213 47L218 40Q195 93 187 86T229 50Q246 31 230 42Q224 47 233 51T222 61Q249 52 268 12Q272 3 254 30L241 60Q270 30 255 54L251 61Q278 44 274 40Q248 58 289 55L303 49"/></svg></div>
-  <svg width="0" height="0" aria-hidden="true" style="position:absolute">
-    <defs>
-      <filter id="letter-cutout" color-interpolation-filters="sRGB" x="0%" y="0%" width="42%" height="40%">
-        <feColorMatrix type="matrix" values="1 0 0 0 0  0 1 0 0 0  0 0 1 0 0  10 0 0 0 -1.7"/>
-      </filter>
-    </defs>
-  </svg>
-  <div class="letter-layer" aria-hidden="true"><div class="opening"><img fetchpriority="high" alt=""></div></div>
   <main>
     <div class="intro-media">
     <video muted playsinline preload="auto"
