@@ -374,7 +374,8 @@ ScrollTrigger.addEventListener('refresh', () => {
 const gallery = document.querySelector('.projects');
 const space = document.querySelector('.gallery-space');
 function reserveGallerySpace() {
-  space.style.height = Math.max(0, gallery.offsetHeight - hero.offsetHeight) + 'px';
+  const height = Math.max(0, gallery.offsetHeight - hero.offsetHeight) + 'px';
+  if (space.style.height !== height) space.style.height = height;
 }
 if(touchFrames){
   const syncMobile=()=>{
@@ -392,7 +393,15 @@ if(touchFrames){
   document.addEventListener('visibilitychange',()=>{if(!document.hidden)requestAnimationFrame(syncMobile)});
   window.addEventListener('load',syncMobile);
 }
-new ResizeObserver(reserveGallerySpace).observe(gallery);
+// Updating the spacer also resizes the observed body. Finish this resize cycle first.
+let gallerySpaceFrame;
+new ResizeObserver(() => {
+  if (gallerySpaceFrame) return;
+  gallerySpaceFrame = requestAnimationFrame(() => {
+    gallerySpaceFrame = 0;
+    reserveGallerySpace();
+  });
+}).observe(gallery);
 reserveGallerySpace();
 const filters = gallery.querySelectorAll('[data-filter]');
 const cards = gallery.querySelector('.cards');
