@@ -111,9 +111,9 @@ dialog a:focus-visible,dialog button:focus-visible{outline:2px solid white;outli
 
 nav .menu-links .project-links:not([hidden]) {
  padding:5px!important;border-radius:12px;
- background:rgba(251,253,255,.93)!important;color:#10233e!important;
- -webkit-backdrop-filter:blur(22px) saturate(155%);
- backdrop-filter:blur(22px) saturate(155%);
+ background:rgba(251,253,255,var(--glass-opacity,.84))!important;color:#10233e!important;
+ -webkit-backdrop-filter:blur(42px) saturate(145%);
+ backdrop-filter:blur(42px) saturate(145%);
  border:1px solid #ffffffac;
  box-shadow:0 0 0 1px #0f24451c,0 10px 32px #071a3826,0 2px 6px #071a380d;
 }
@@ -133,3 +133,14 @@ nav .menu-links .project-links:not([hidden]) a:is(:focus-visible,:active) {backg
  nav .menu-links .project-links:not([hidden]) a:hover {background:#0668dc!important;color:white!important}
 }
 
+
+/* WebKit can skip backdrop compositing on scrollable popovers. */
+@supports (-webkit-backdrop-filter:blur(1px)) or (not (backdrop-filter:blur(1px))) {
+ nav .menu-links .project-links:not([hidden]) {
+  --glass-opacity:.985;
+  background-image:linear-gradient(140deg,#e1efff44,#ffffff18 50%,#c7ddff55)!important;
+ }
+}
+@media (prefers-reduced-transparency:reduce) {
+ nav .menu-links .project-links:not([hidden]) {--glass-opacity:1}
+}
