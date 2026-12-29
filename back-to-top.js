@@ -2,6 +2,25 @@
  const host=document.createElement('div');
  host.id='portfolio-top';
  document.body.append(host);
+ const visibility=document.createElement('style');
+ visibility.textContent=`
+  body:has(.scenario-select[aria-expanded="true"],.chapter-picker[aria-expanded="true"]) #portfolio-top,
+  #portfolio-top[hidden]{display:none}
+  @supports selector(select:open){
+   body:has(select:open) #portfolio-top{display:none}
+  }
+ `;
+ document.head.append(visibility);
+ // The projects menu lives inside a separate shadow tree.
+ function watchProjects(){
+  const trigger=document.querySelector('portfolio-menu')?.shadowRoot?.querySelector('[aria-controls="project-links"]');
+  if(!trigger)return;
+  const update=()=>{host.hidden=trigger.getAttribute('aria-expanded')==='true'};
+  new MutationObserver(update).observe(trigger,{attributes:true,attributeFilter:['aria-expanded']});
+  update();
+ }
+ if(document.readyState==='complete')watchProjects();
+ else addEventListener('DOMContentLoaded',watchProjects,{once:true});
  const root=host.attachShadow({mode:'open'});
  root.innerHTML=`<style>
  :host{position:fixed;bottom:32px;right:32px;z-index:500;pointer-events:none}
