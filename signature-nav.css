@@ -111,7 +111,7 @@ dialog a:focus-visible,dialog button:focus-visible{outline:2px solid white;outli
 
 nav .menu-links .project-links:not([hidden]) {
  padding:5px!important;border-radius:12px;
- background:rgba(251,253,255,.78)!important;color:#10233e!important;
+ background:rgba(251,253,255,.93)!important;color:#10233e!important;
  -webkit-backdrop-filter:blur(22px) saturate(155%);
  backdrop-filter:blur(22px) saturate(155%);
  border:1px solid #ffffffac;
