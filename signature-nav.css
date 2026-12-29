@@ -107,3 +107,25 @@ dialog a:focus-visible,dialog button:focus-visible{outline:2px solid white;outli
 @media(max-width:1020px){
  nav .theme-switch svg {position:relative;left:6px}
 }
+
+
+nav .menu-links .project-links:not([hidden]) {
+ padding:5px!important;border:1px solid #80808855;border-radius:12px;
+ box-shadow:0 10px 32px #0002,0 2px 6px #0001;
+}
+nav .menu-links .project-links:not([hidden]) a {
+ position:relative;display:flex;align-items:center;justify-content:flex-start;
+ padding:7px 12px 7px 30px!important;border:0!important;border-radius:7px;
+ text-align:left;text-decoration:none!important;box-sizing:border-box;
+ color:inherit!important;background:transparent!important;
+}
+nav .menu-links .project-links:not([hidden]) a::after {display:none!important}
+nav .menu-links .project-links:not([hidden]) a[aria-current]::before {
+ content:"✓";position:absolute;left:9px;top:50%;transform:translateY(-50%);
+ font:600 14px system-ui;color:inherit;
+}
+nav .menu-links .project-links:not([hidden]) a:is(:focus-visible,:active) {background:#0668dc!important;color:white!important}
+@media(hover:hover) {
+ nav .menu-links .project-links:not([hidden]) a:hover {background:#0668dc!important;color:white!important}
+}
+

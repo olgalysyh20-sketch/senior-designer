@@ -62,3 +62,27 @@ html[data-theme=dark] #case #directory details .scenario-divider{background:#506
  #case #directory .scenario-grid a{padding-block:4px!important;min-height:30px}
  #case #directory .scenario-group small{margin-bottom:3px}
 }
+
+
+#case #directory .scenario-sheet:not([hidden]) {
+ padding:5px!important;border:1px solid #80808855;border-radius:12px;
+ box-shadow:0 10px 32px #0002,0 2px 6px #0001;
+}
+#case #directory .scenario-sheet:not([hidden]) button.sheet-choice {
+ position:relative;display:flex;align-items:center;justify-content:flex-start;
+ padding:7px 12px 7px 30px!important;border:0!important;border-radius:7px;
+ text-align:left;text-decoration:none!important;box-sizing:border-box;
+ color:inherit!important;background:transparent!important;
+}
+#case #directory .scenario-sheet:not([hidden]) button.sheet-choice::after {display:none!important}
+#case #directory .scenario-sheet:not([hidden]) button.sheet-choice[aria-current=true]::before {
+ content:"✓";position:absolute;left:9px;top:50%;transform:translateY(-50%);
+ font:600 14px system-ui;color:inherit;
+}
+#case #directory .scenario-sheet:not([hidden]) button.sheet-choice:is(:focus-visible,:active) {background:#0668dc!important;color:white!important}
+@media(hover:hover) {
+ #case #directory .scenario-sheet:not([hidden]) button.sheet-choice:hover {background:#0668dc!important;color:white!important}
+}
+
+#case #directory .scenario-sheet small{margin:6px 12px 2px}
+

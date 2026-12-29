@@ -490,3 +490,51 @@ body.process #case #design #learning #process-reader .stage-map .bjs-powered-by 
  html[data-theme=dark] body.process #case #design #learning #process-reader .chapters.choosing .toc-links{background:#122842!important}
  body.process #case #design #learning #process-reader .toc-links a{min-height:44px;box-sizing:border-box;line-height:1.4;white-space:normal}
 }
+
+@media(max-width:980px),(pointer:coarse) and (max-height:500px){
+body.process #case #design #learning #process-reader .chapters.choosing .toc-links {
+ padding:5px!important;border:1px solid #80808855;border-radius:12px;
+ box-shadow:0 10px 32px #0002,0 2px 6px #0001;
+}
+body.process #case #design #learning #process-reader .chapters.choosing .toc-links a {
+ position:relative;display:flex;align-items:center;justify-content:flex-start;
+ padding:7px 12px 7px 30px!important;border:0!important;border-radius:7px;
+ text-align:left;text-decoration:none!important;box-sizing:border-box;
+ color:inherit!important;background:transparent!important;
+}
+body.process #case #design #learning #process-reader .chapters.choosing .toc-links a::after {display:none!important}
+body.process #case #design #learning #process-reader .chapters.choosing .toc-links a[aria-current]::before {
+ content:"✓";position:absolute;left:9px;top:50%;transform:translateY(-50%);
+ font:600 14px system-ui;color:inherit;
+}
+body.process #case #design #learning #process-reader .chapters.choosing .toc-links a:is(:focus-visible,:active) {background:#0668dc!important;color:white!important}
+@media(hover:hover) {
+ body.process #case #design #learning #process-reader .chapters.choosing .toc-links a:hover {background:#0668dc!important;color:white!important}
+}
+
+}
+:is(#case,#learning,#map,body) select,
+#case #directory .scenario-picker button.scenario-select,
+body.process #case #design #learning #process-reader button.chapter-picker {
+ appearance:none!important;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='18' height='20' fill='none' stroke='%23547fb9' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='M5 7l4-4 4 4M5 13l4 4 4-4'/%3E%3C/svg%3E")!important;
+ background-position:right 11px center!important;background-repeat:no-repeat!important;
+ padding-right:40px!important;text-overflow:ellipsis;
+}
+#case #directory .scenario-picker button.scenario-select:after,
+body.process #case #design #learning #process-reader button.chapter-picker:after{display:none!important}
+@supports (appearance:base-select){
+ :is(#case,#learning,#map,body) select,select::picker(select){appearance:base-select!important}
+ select::picker-icon{display:none}
+ select::picker(select){
+  color-scheme:light;background:Canvas;color:CanvasText;border:1px solid #80808855;
+  padding:5px;border-radius:12px;box-shadow:0 10px 32px #0002;
+  max-height:50dvh;max-width:95vw;overflow:auto;
+ }
+ html[data-theme=dark] select::picker(select){color-scheme:dark}
+ select option{padding:7px 10px;border-radius:7px;white-space:normal;min-height:32px;font:500 14px/1.4 Montserrat,sans-serif}
+ select option::checkmark{content:"✓";width:16px}
+ select option:not(:checked)::before{content:"";width:16px;flex:none}
+ select option:is(:hover,:focus-visible){background:#0668dc;color:white}
+}
+
