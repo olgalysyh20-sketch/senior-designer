@@ -487,14 +487,18 @@ body.process #case #design #learning #process-reader .stage-map .bjs-powered-by 
   margin:0;padding:4px 12px;border:1px solid #879bb7;border-radius:10px;
   box-shadow:0 10px 30px #030e2430
  }
- html[data-theme=dark] body.process #case #design #learning #process-reader .chapters.choosing .toc-links{background:#122842!important}
+ 
  body.process #case #design #learning #process-reader .toc-links a{min-height:44px;box-sizing:border-box;line-height:1.4;white-space:normal}
 }
 
 @media(max-width:980px),(pointer:coarse) and (max-height:500px){
 body.process #case #design #learning #process-reader .chapters.choosing .toc-links {
- padding:5px!important;border:1px solid #80808855;border-radius:12px;
- box-shadow:0 10px 32px #0002,0 2px 6px #0001;
+ padding:5px!important;border-radius:12px;
+ background:rgba(251,253,255,.78)!important;color:#10233e!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%);
+ backdrop-filter:blur(22px) saturate(155%);
+ border:1px solid #ffffffac;
+ box-shadow:0 0 0 1px #0f24451c,0 10px 32px #071a3826,0 2px 6px #071a380d;
 }
 body.process #case #design #learning #process-reader .chapters.choosing .toc-links a {
  position:relative;display:flex;align-items:center;justify-content:flex-start;
@@ -531,7 +535,13 @@ body.process #case #design #learning #process-reader button.chapter-picker:after
   padding:5px;border-radius:12px;box-shadow:0 10px 32px #0002;
   max-height:50dvh;max-width:95vw;overflow:auto;
  }
- html[data-theme=dark] select::picker(select){color-scheme:dark}
+ select::picker(select){
+ background:rgba(251,253,255,.78)!important;color:#10233e!important;
+ -webkit-backdrop-filter:blur(22px) saturate(155%);
+ backdrop-filter:blur(22px) saturate(155%);
+ border:1px solid #ffffffac;
+ box-shadow:0 0 0 1px #0f24451c,0 10px 32px #071a3826,0 2px 6px #071a380d;
+ }
  select option{padding:7px 10px;border-radius:7px;white-space:normal;min-height:32px;font:500 14px/1.4 Montserrat,sans-serif}
  select option::checkmark{content:"✓";width:16px}
  select option:not(:checked)::before{content:"";width:16px;flex:none}
